@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Terminal, Sparkles, Code, Cpu, ChevronDown, Compass, CheckCircle2 } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { InteractiveCanvas } from '../components/InteractiveCanvas';
+import avatarImg from '../assets/abdullah.jpg';
 
 export const HeroSection: React.FC = () => {
   return (
@@ -25,13 +26,30 @@ export const HeroSection: React.FC = () => {
             transition={{ duration: 0.6, ease: 'easeOut' }}
             className="lg:col-span-7 flex flex-col items-start z-10"
           >
-            {/* Status Badge */}
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium tracking-wide border border-cyan-500/30 bg-cyan-500/10 text-cyan-300 mb-6 shadow-sm shadow-cyan-950/40">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-              </span>
-              <span>{PERSONAL_INFO.badge}</span>
+            {/* Profile Avatar & Status Badge */}
+            <div className="flex items-center gap-3.5 mb-6">
+              <div className="relative group shrink-0">
+                <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl overflow-hidden border-2 border-cyan-400/40 p-0.5 bg-gradient-to-br from-indigo-500/30 to-cyan-500/30 shadow-lg shadow-cyan-950/40 group-hover:border-cyan-400 transition-all duration-300">
+                  <img
+                    src={avatarImg}
+                    alt="Muhammad Abdullah"
+                    className="w-full h-full object-cover object-top rounded-[13px]"
+                  />
+                </div>
+                <span className="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-[#05070B] shadow-sm shadow-emerald-950" title="Active Builder" />
+              </div>
+              <div className="flex flex-col">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium tracking-wide border border-cyan-500/30 bg-cyan-500/10 text-cyan-300 shadow-sm shadow-cyan-950/40 w-fit">
+                  <span className="relative flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                  </span>
+                  <span>{PERSONAL_INFO.badge}</span>
+                </div>
+                <span className="text-[11px] font-mono text-slate-400 mt-1 pl-1">
+                  Aspiring Software Engineer &amp; SaaS Builder
+                </span>
+              </div>
             </div>
 
             {/* Main Headline */}
@@ -139,7 +157,14 @@ export const HeroSection: React.FC = () => {
 
                 <div className="flex items-center justify-between">
                   <span className="text-slate-400">OPERATOR:</span>
-                  <span className="text-white font-semibold">Muhammad Abdullah</span>
+                  <span className="text-white font-semibold flex items-center gap-1.5">
+                    <img
+                      src={avatarImg}
+                      alt="Muhammad Abdullah"
+                      className="w-4 h-4 rounded-full object-cover object-top border border-cyan-400/60"
+                    />
+                    Muhammad Abdullah
+                  </span>
                 </div>
 
                 <div className="flex items-center justify-between">

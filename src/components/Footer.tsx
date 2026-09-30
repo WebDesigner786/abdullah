@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowUp, Mail } from 'lucide-react';
 import { SOCIAL_LINKS } from '../data/portfolioData';
 import { GithubIcon, LinkedinIcon, XTwitterIcon } from './BrandIcons';
+import avatarImg from '../assets/abdullah.jpg';
 
 export const Footer: React.FC = () => {
   const scrollToTop = () => {
@@ -27,7 +28,14 @@ export const Footer: React.FC = () => {
         <div className="flex flex-col md:flex-row items-center justify-between gap-8 mb-10">
           {/* Identity & Motto */}
           <div className="text-center md:text-left">
-            <h3 className="text-lg font-bold text-white tracking-tight flex items-center justify-center md:justify-start gap-2">
+            <h3 className="text-lg font-bold text-white tracking-tight flex items-center justify-center md:justify-start gap-2.5">
+              <div className="w-7 h-7 rounded-lg overflow-hidden border border-cyan-500/40 shrink-0">
+                <img
+                  src={avatarImg}
+                  alt="Muhammad Abdullah"
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
               Muhammad Abdullah
               <span className="text-xs font-mono font-normal px-2 py-0.5 rounded-full bg-white/[0.06] text-cyan-300 border border-white/[0.08]">
                 NUST SEECS

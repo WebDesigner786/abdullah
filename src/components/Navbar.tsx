@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Terminal, ArrowUpRight } from 'lucide-react';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { NAVIGATION_LINKS } from '../data/portfolioData';
+import avatarImg from '../assets/abdullah.jpg';
 
 export const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -85,8 +86,12 @@ export const Navbar: React.FC = () => {
           className="group flex items-center gap-2.5 text-white font-mono font-bold tracking-tight focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-lg p-1"
           aria-label="Muhammad Abdullah - Home"
         >
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500/20 to-cyan-500/20 border border-indigo-500/30 flex items-center justify-center text-cyan-300 group-hover:border-cyan-400/60 transition-all duration-300 shadow-sm shadow-indigo-500/10">
-            <Terminal className="w-4 h-4 text-cyan-400 group-hover:scale-110 transition-transform duration-300" />
+          <div className="relative w-9 h-9 rounded-xl overflow-hidden border border-cyan-500/40 group-hover:border-cyan-400/80 transition-all duration-300 shadow-md shadow-cyan-950/40 shrink-0">
+            <img
+              src={avatarImg}
+              alt="Muhammad Abdullah"
+              className="w-full h-full object-cover object-top"
+            />
           </div>
           <div className="flex flex-col">
             <span className="text-sm font-semibold tracking-normal text-slate-100 flex items-center gap-1.5">
@@ -167,6 +172,19 @@ export const Navbar: React.FC = () => {
             id="mobile-navigation"
             className="lg:hidden border-b border-white/[0.08] bg-[#080B12]/95 backdrop-blur-2xl px-6 py-6 overflow-hidden"
           >
+            <div className="flex items-center gap-3 pb-4 mb-3 border-b border-white/[0.08] px-1">
+              <div className="w-10 h-10 rounded-xl overflow-hidden border border-cyan-500/40 shadow-sm shrink-0">
+                <img
+                  src={avatarImg}
+                  alt="Muhammad Abdullah"
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+              <div className="flex flex-col">
+                <span className="text-sm font-semibold text-white">Muhammad Abdullah</span>
+                <span className="text-[11px] font-mono text-cyan-400">BSCS @ NUST SEECS</span>
+              </div>
+            </div>
             <nav className="flex flex-col space-y-1">
               {NAVIGATION_LINKS.map((link) => {
                 const targetId = link.href.replace('#', '');

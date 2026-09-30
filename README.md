@@ -83,6 +83,31 @@ npm run preview
 
 ---
 
+## 🌐 Deploying to GitHub & Vercel
+
+### Step 1: Push to GitHub
+1. Create a new repository on GitHub: [github.com/new](https://github.com/new)
+   - Repository name: `portfolio` (or `muhammad-abdullah-portfolio`)
+   - Keep it **Public**, and **do not** check "Add a README file" or ".gitignore" (these are already committed locally).
+2. Connect your local repository and push:
+   ```bash
+   git remote add origin https://github.com/WebDesigner786/<your-repo-name>.git
+   git branch -M main
+   git push -u origin main
+   ```
+
+### Step 2: Deploy to Vercel (Continuous Deployment)
+1. Go to [vercel.com](https://vercel.com) and log in with your GitHub account (`WebDesigner786`).
+2. Click **"Add New..."** → **"Project"**.
+3. Import your GitHub repository.
+4. Vercel automatically detects the configuration from `vercel.json`:
+   - **Framework Preset**: Vite
+   - **Build Command**: `npm run build`
+   - **Output Directory**: `dist`
+5. Click **Deploy**. Your portfolio will be live worldwide on a free `.vercel.app` domain (with free SSL) in under 60 seconds.
+
+---
+
 ## 🔗 Verified Authentic Links
 
 - **Flagship Project (Ab Hogi Parhai)**: [https://ab-hogi-parhai.netlify.app/](https://ab-hogi-parhai.netlify.app/)
