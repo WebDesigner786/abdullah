@@ -1,11 +1,54 @@
 import { 
-  Project, 
+  GitHubRepository,
   TimelineMilestone, 
   SkillCategory, 
   MindsetPrinciple, 
   FutureVisionStage, 
   SocialLink 
 } from '../types/portfolio';
+
+export const GITHUB_USERNAME = 'WebDesigner786';
+
+export const REPOSITORY_WEBSITE_OVERRIDES: Record<string, string> = {
+  'ab-hogi-parhai': 'https://ab-hogi-parhai.netlify.app/',
+};
+
+export const fetchGitHubRepositories = async (
+  signal?: AbortSignal,
+): Promise<GitHubRepository[]> => {
+  const repositories: GitHubRepository[] = [];
+  let page = 1;
+
+  while (true) {
+    const response = await fetch(
+      `https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100&page=${page}&sort=created&direction=desc`,
+      {
+        headers: {
+          Accept: 'application/vnd.github+json',
+          'X-GitHub-Api-Version': '2022-11-28',
+        },
+        signal,
+      },
+    );
+
+    if (!response.ok) {
+      if (response.status === 403 && response.headers.get('x-ratelimit-remaining') === '0') {
+        throw new Error('GitHub is temporarily limiting repository requests. Please try again later.');
+      }
+
+      throw new Error(`GitHub could not load repositories (HTTP ${response.status}). Please try again.`);
+    }
+
+    const pageRepositories: GitHubRepository[] = await response.json();
+    repositories.push(...pageRepositories.filter((repository) => !repository.fork));
+
+    if (pageRepositories.length < 100) {
+      return repositories;
+    }
+
+    page += 1;
+  }
+};
 
 export const PERSONAL_INFO = {
   name: 'Muhammad Abdullah',
@@ -27,75 +70,6 @@ export const PERSONAL_INFO = {
   intakeYear: '2026',
   currentYear: 'Currently Pursuing',
 };
-
-export const PROJECTS: Project[] = [
-  {
-    id: 'ab-hogi-parhai',
-    title: 'Ab Hogi Parhai',
-    tagline: 'AI-focused academic productivity & student workflow platform',
-    description: 'An AI-driven student productivity and project concept designed to help university and college students streamline assignments, lab tasks, documentation, and academic workflows. Born out of the real-world friction students face with repetitive documentation and study preparation.',
-    category: 'AI / SaaS',
-    tags: ['Generative AI', 'React', 'Tailwind CSS', 'Student Productivity', 'Automation'],
-    status: 'Live Prototype',
-    liveUrl: 'https://ab-hogi-parhai.netlify.app/',
-    featured: true,
-    highlights: [
-      'One of my first active AI/SaaS experiments, continuously being iterated on based on student feedback.',
-      'Tailored specifically for common college and university assignments, lab reports, and study workflows.',
-      'Explores how generative AI can act as a study copilot rather than a passive shortcut.',
-      'Responsive, lightweight client interface built with a fast-loading modern stack.'
-    ],
-    metricsOrState: 'Live & Iterating'
-  },
-  {
-    id: 'ai-developer-agent-lab',
-    title: 'DevAgent Lab (In Progress)',
-    tagline: 'Lightweight agentic workflow automation experiments',
-    description: 'An exploratory sandbox testing tool-calling patterns, automated multi-step prompt chains, and code snippet generation for developer workflows. Exploring local AI integration and lightweight web frontends.',
-    category: 'Experiment',
-    tags: ['AI Agents', 'Automation', 'Python', 'APIs', 'Experimentation'],
-    status: 'In the Lab',
-    featured: false,
-    highlights: [
-      'Experimenting with structured LLM outputs and schema-driven tool execution.',
-      'Focusing on zero-bloat developer utilities for repetitive coding tasks.',
-      'Documenting lessons learned on API latency and cost efficiency.'
-    ],
-    metricsOrState: 'Active Research'
-  },
-  {
-    id: 'saas-analytics-concept',
-    title: 'Micro-Metrics Concept',
-    tagline: 'Minimalist privacy-first telemetry for indie projects',
-    description: 'A planned micro-SaaS architecture study aimed at providing lightweight, cookie-less event tracking for early-stage builders and solo developers who need simple pageview and action counts without complex enterprise analytics overhead.',
-    category: 'AI / SaaS',
-    tags: ['System Design', 'SaaS Architecture', 'TypeScript', 'Node.js'],
-    status: 'Concept',
-    featured: false,
-    highlights: [
-      'Architectural exercise in scalable database schemas and time-series aggregation.',
-      'Focused on sub-1KB tracking script and low operational latency.',
-      'Developing knowledge of real-world multi-tenant data isolation.'
-    ],
-    metricsOrState: 'Design & Schema Phase'
-  },
-  {
-    id: 'dsa-interactive-canvas',
-    title: 'Algorithmic Visualizer',
-    tagline: 'Interactive DSA learning tool built for foundational mastery',
-    description: 'An interactive canvas utility being crafted to visualize graph traversal, sorting mechanics, and dynamic memory trees to reinforce core computer science fundamentals studied in the BSCS curriculum at NUST SEECS.',
-    category: 'University',
-    tags: ['Data Structures', 'Algorithms', 'JavaScript', 'Canvas', 'NUST Coursework'],
-    status: 'In the Lab',
-    featured: false,
-    highlights: [
-      'Step-by-step visual debugging of recursive tree and graph operations.',
-      'Directly aligned with core academic coursework in Data Structures & Algorithms.',
-      'Pure client-side physics and state machine implementation.'
-    ],
-    metricsOrState: 'Building Core Modules'
-  }
-];
 
 export const TIMELINE_MILESTONES: TimelineMilestone[] = [
   {
