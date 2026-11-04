@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { AlertCircle, ExternalLink, RefreshCw, Sparkles } from 'lucide-react';
+import { AlertCircle, ExternalLink, RefreshCw } from 'lucide-react';
 import { GithubIcon } from '../components/BrandIcons';
 import { SectionHeader } from '../components/SectionHeader';
 import { ProjectCard } from '../components/ProjectCard';
@@ -44,7 +44,7 @@ export const ProjectsSection: React.FC = () => {
           description="My public repositories, updated directly from GitHub. Each project links to its source, with website links shown when they’re listed in repository settings or a recognized deployment URL appears in the README."
         />
 
-        <div className="mb-8 flex flex-col gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mb-8 flex items-center gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] text-cyan-300">
               <GithubIcon className="h-5 w-5" />
@@ -67,14 +67,6 @@ export const ProjectsSection: React.FC = () => {
                 <ExternalLink className="h-3 w-3" />
               </a>
             </div>
-          </div>
-
-          <div className="flex items-start gap-2 text-xs leading-relaxed text-slate-400 sm:max-w-md">
-            <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-cyan-400" />
-            <p>
-              AI overviews are generated from each public repository’s description and README.
-              They run only as cards enter view and require a server-side <code className="text-cyan-200">GEMINI_API_KEY</code>.
-            </p>
           </div>
         </div>
 
