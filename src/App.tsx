@@ -12,6 +12,7 @@ import { FutureVisionSection } from './sections/FutureVisionSection';
 import { ContactSection } from './sections/ContactSection';
 import { Footer } from './components/Footer';
 import { Toast } from './components/Toast';
+import { MiniAbdullahChat } from './components/MiniAbdullahChat';
 
 export const App: React.FC = () => {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -62,6 +63,9 @@ export const App: React.FC = () => {
 
       {/* Interactive Toast Notifications */}
       <Toast message={toastMessage} isVisible={isToastVisible} />
+
+      {/* Portfolio chat assistant */}
+      <MiniAbdullahChat />
     </div>
   );
 };
