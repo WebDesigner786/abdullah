@@ -97,6 +97,12 @@ Push changes to the existing `WebDesigner786/abdullah` repository to trigger its
 - Optional Gemini descriptions use the `gemini-3.5-flash-lite` model with a server-side key. Add `GEMINI_API_KEY` in Vercel for Production and Preview, then redeploy. Never put this key in frontend code or commit it to GitHub.
 - `npm run dev` runs the Vite frontend but not Vercel Functions. To test the API locally, run the project's Vercel development server (`vercel dev`) with `GEMINI_API_KEY` in an untracked `.env.local` file.
 
+### Mini Abdullah chat
+
+- The floating chat assistant uses the same server-side `GEMINI_API_KEY` and `gemini-3.5-flash-lite` model. It receives the visitor's recent chat messages, verified portfolio facts, and public GitHub repository metadata; conversations are not stored by this application.
+- The endpoint limits message size, conversation history, and output length, and applies a best-effort limit of 10 requests per 10 minutes per visitor on each warm function instance. This in-memory limit is not shared across serverless instances; use Vercel Firewall or a shared rate-limit store if stronger production-wide protection is needed. The chat function allows up to 30 seconds for an upstream response.
+- Gemini quota and availability depend on the API key's Google AI Studio project. The assistant shows a recoverable error if its API is unavailable.
+
 ---
 
 ## 🔗 Verified Authentic Links

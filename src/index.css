@@ -77,6 +77,96 @@ body {
   -webkit-text-fill-color: transparent;
 }
 
+.mini-abdullah-avatar {
+  display: block;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.mini-abdullah-avatar__character {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: mini-avatar-bob 3.2s ease-in-out infinite;
+}
+
+.mini-abdullah-avatar__sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mini-avatar-twinkle 2.4s ease-in-out infinite;
+}
+
+.mini-abdullah-avatar__sparkle--delay {
+  animation-delay: 1.1s;
+}
+
+.mini-abdullah-avatar__eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mini-avatar-blink 4.8s ease-in-out infinite;
+}
+
+.mini-abdullah-avatar--thinking .mini-abdullah-avatar__character {
+  animation-duration: 1.8s;
+}
+
+.mini-abdullah-avatar--thinking .mini-abdullah-avatar__pupils {
+  animation: mini-avatar-thinking 1.3s ease-in-out infinite alternate;
+}
+
+.mini-abdullah-avatar--happy .mini-abdullah-avatar__character {
+  animation: mini-avatar-happy 1.1s ease-in-out 2;
+}
+
+.mini-abdullah-avatar--happy .mini-abdullah-avatar__mouth {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mini-avatar-smile .7s ease-out both;
+}
+
+.mini-abdullah-avatar--empathetic .mini-abdullah-avatar__character {
+  animation-duration: 4.6s;
+}
+
+.mini-abdullah-avatar--empathetic .mini-abdullah-avatar__mouth {
+  animation: mini-avatar-sympathetic 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes mini-avatar-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.5px); }
+}
+
+@keyframes mini-avatar-blink {
+  0%, 43%, 47%, 100% { transform: scaleY(1); }
+  45% { transform: scaleY(.1); }
+}
+
+@keyframes mini-avatar-twinkle {
+  0%, 100% { opacity: .48; transform: scale(.85); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+
+@keyframes mini-avatar-thinking {
+  from { transform: translateX(0); }
+  to { transform: translateX(3px); }
+}
+
+@keyframes mini-avatar-happy {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  35% { transform: translateY(-5px) rotate(-1deg); }
+  70% { transform: translateY(-2px) rotate(1deg); }
+}
+
+@keyframes mini-avatar-smile {
+  from { transform: scale(.7); }
+  to { transform: scale(1); }
+}
+
+@keyframes mini-avatar-sympathetic {
+  from { transform: translateY(0); }
+  to { transform: translateY(1px); }
+}
+
 /* Tech Grid Background Pattern */
 .bg-grid-pattern {
   background-size: 40px 40px;
