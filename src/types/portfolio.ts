@@ -1,16 +1,24 @@
-export interface Project {
-  id: string;
-  title: string;
-  tagline: string;
-  description: string;
-  category: 'AI / SaaS' | 'Web' | 'Experiment' | 'University';
-  tags: string[];
-  status: 'Live Prototype' | 'In the Lab' | 'Concept' | 'Active Exploration';
-  liveUrl?: string;
-  githubUrl?: string;
-  featured: boolean;
-  highlights: string[];
-  metricsOrState?: string;
+export interface GitHubRepository {
+  id: number;
+  name: string;
+  full_name: string;
+  html_url: string;
+  description: string | null;
+  homepage: string | null;
+  language: string | null;
+  topics: string[];
+  archived: boolean;
+  fork: boolean;
+  created_at: string;
+  pushed_at: string | null;
+}
+
+export type RepositorySummaryStatus = 'ready' | 'not-configured' | 'unavailable';
+
+export interface GitHubRepositoryDetails {
+  summary: string | null;
+  summaryStatus: RepositorySummaryStatus;
+  deploymentUrls: string[];
 }
 
 export interface TimelineMilestone {

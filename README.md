@@ -28,6 +28,8 @@ d:/m-abdullah/
 ├── tailwind.config.js         # Custom dark aesthetic theme & animation tokens
 ├── postcss.config.js          # PostCSS setup
 ├── README.md                  # Project documentation & run guide
+├── api/
+│   └── repo-summary.js        # Server-side GitHub README and Gemini summaries
 └── src/
     ├── main.tsx               # App entry point
     ├── App.tsx                # Master layout, section orchestrator, scroll progress
@@ -35,7 +37,7 @@ d:/m-abdullah/
     ├── types/
     │   └── portfolio.ts       # Type definitions for projects, timeline, skills, mindset
     ├── data/
-    │   └── portfolioData.ts   # Truthful, authentic data grounded in prompt specifications
+    │   └── portfolioData.ts   # Portfolio content and live GitHub repository loader
     ├── components/
     │   ├── Navbar.tsx         # Sticky translucent nav, scrollspy indicator, mobile drawer
     │   ├── Footer.tsx         # Minimal premium footer with copyright & social links
@@ -43,12 +45,12 @@ d:/m-abdullah/
     │   ├── SectionHeader.tsx  # Reusable section title with badge & description
     │   ├── Toast.tsx          # Copy to clipboard feedback alert
     │   ├── BrandIcons.tsx     # High-fidelity SVG icons for GitHub, LinkedIn, X
-    │   └── ProjectCard.tsx    # Card for real project & "In the Lab" experiments
+    │   └── ProjectCard.tsx    # GitHub repository and deployment-link card
     └── sections/
         ├── HeroSection.tsx    # Impactful headline, badges, CTAs, interactive tech visual
         ├── AboutSection.tsx   # Authentic bio, interests, Past->Learning->Building->Future cards
         ├── JourneySection.tsx # Scroll-animated timeline from 2024 to Future
-        ├── ProjectsSection.tsx# "Ab Hogi Parhai" spotlight + "In the Lab" roadmap cards
+        ├── ProjectsSection.tsx# Automatically loaded public GitHub repositories
         ├── SkillsSection.tsx  # Filterable/categorized skill matrices with learning indicators
         ├── EducationSection.tsx # NUST SEECS academic spotlight & focus areas
         ├── MindsetSection.tsx # "Build. Learn. Iterate." 8 core engineering principles
@@ -85,26 +87,16 @@ npm run preview
 
 ## 🌐 Deploying to GitHub & Vercel
 
-### Step 1: Push to GitHub
-1. Create a new repository on GitHub: [github.com/new](https://github.com/new)
-   - Repository name: `portfolio` (or `muhammad-abdullah-portfolio`)
-   - Keep it **Public**, and **do not** check "Add a README file" or ".gitignore" (these are already committed locally).
-2. Connect your local repository and push:
-   ```bash
-   git remote add origin https://github.com/WebDesigner786/<your-repo-name>.git
-   git branch -M main
-   git push -u origin main
-   ```
+Push changes to the existing `WebDesigner786/abdullah` repository to trigger its Vercel deployment. If connecting the project for the first time, import that existing repository in Vercel; its build and output settings are in `vercel.json`.
 
-### Step 2: Deploy to Vercel (Continuous Deployment)
-1. Go to [vercel.com](https://vercel.com) and log in with your GitHub account (`WebDesigner786`).
-2. Click **"Add New..."** → **"Project"**.
-3. Import your GitHub repository.
-4. Vercel automatically detects the configuration from `vercel.json`:
-   - **Framework Preset**: Vite
-   - **Build Command**: `npm run build`
-   - **Output Directory**: `dist`
-5. Click **Deploy**. Your portfolio will be live worldwide on a free `.vercel.app` domain (with free SSL) in under 60 seconds.
+### GitHub projects and AI overviews
+
+- The Projects section loads all public repositories from `WebDesigner786` and excludes forks. Private repositories are not available through the public GitHub API.
+- Add a deployed site to a repository's **GitHub → Settings → General → Website** field to list it as a website. Recognized deployment-host links in the README are also detected. A listed URL is not an uptime check; custom domains should be entered in the Website field.
+- AI overviews are generated from the public repository description and up to 8,000 characters of its README. They load as project cards enter view and are cached for up to an hour.
+- To enable AI overviews, create a Gemini API key and add it to the Vercel project as the `GEMINI_API_KEY` environment variable. Apply it to the Production and Preview environments you use, then redeploy. Never put this key in frontend code or commit it to GitHub.
+- Without that environment variable, the repository list and detected website links still work; cards use the GitHub description and indicate that AI summaries need configuration.
+- `npm run dev` runs the Vite frontend but not Vercel Functions. To test AI summaries locally, run the project's Vercel local development server (`vercel dev`) and set `GEMINI_API_KEY` in an untracked `.env.local` file.
 
 ---
 
