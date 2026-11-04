@@ -175,7 +175,13 @@ const generateReply = async (apiKey, messages, repositories) => {
     return { status: 502, reply: null };
   }
 
-  return { status: 200, reply: reply.slice(0, 3000) };
+  const portfolioUrl = miniAbdullahKnowledge.links.portfolio;
+  const currentPortfolioUrl = portfolioUrl.replace(/\/$/, '');
+  const normalizedReply = reply
+    .slice(0, 3000)
+    .replace(/https?:\/\/abdullah-weld-xi\.vercel\.app\/?/gi, `${currentPortfolioUrl}/`);
+
+  return { status: 200, reply: normalizedReply };
 };
 
 export default async function handler(request, response) {
