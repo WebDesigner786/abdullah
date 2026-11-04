@@ -13,7 +13,7 @@ export interface GitHubRepository {
   pushed_at: string | null;
 }
 
-export type RepositorySummaryStatus = 'ready' | 'not-configured' | 'unavailable';
+export type RepositorySummaryStatus = 'ready' | 'fallback';
 
 export interface GitHubRepositoryDetails {
   summary: string | null;

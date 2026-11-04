@@ -89,14 +89,13 @@ npm run preview
 
 Push changes to the existing `WebDesigner786/abdullah` repository to trigger its Vercel deployment. If connecting the project for the first time, import that existing repository in Vercel; its build and output settings are in `vercel.json`.
 
-### GitHub projects and AI overviews
+### GitHub projects and descriptions
 
 - The Projects section loads all public repositories from `WebDesigner786` and excludes forks. Private repositories are not available through the public GitHub API.
 - Add a deployed site to a repository's **GitHub → Settings → General → Website** field to list it as a website. Recognized deployment-host links in the README are also detected. A listed URL is not an uptime check; custom domains should be entered in the Website field.
-- AI overviews are generated from the public repository description and up to 8,000 characters of its README. They load as project cards enter view and are cached for up to an hour.
-- To enable AI overviews, create a Gemini API key and add it to the Vercel project as the `GEMINI_API_KEY` environment variable. Apply it to the Production and Preview environments you use, then redeploy. Never put this key in frontend code or commit it to GitHub.
-- Without that environment variable, the repository list and detected website links still work; cards use the GitHub description and indicate that AI summaries need configuration.
-- `npm run dev` runs the Vite frontend but not Vercel Functions. To test AI summaries locally, run the project's Vercel local development server (`vercel dev`) and set `GEMINI_API_KEY` in an untracked `.env.local` file.
+- Each project card loads its description and deployment links as it approaches the viewport. The GitHub description and README introduction are used if the Gemini service is unavailable.
+- Optional Gemini descriptions use the `gemini-3.5-flash-lite` model with a server-side key. Add `GEMINI_API_KEY` in Vercel for Production and Preview, then redeploy. Never put this key in frontend code or commit it to GitHub.
+- `npm run dev` runs the Vite frontend but not Vercel Functions. To test the API locally, run the project's Vercel development server (`vercel dev`) with `GEMINI_API_KEY` in an untracked `.env.local` file.
 
 ---
 

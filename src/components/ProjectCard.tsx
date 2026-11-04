@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Clock3, ExternalLink, Globe2, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Clock3, ExternalLink, Globe2 } from 'lucide-react';
 import { GithubIcon } from './BrandIcons';
 import { REPOSITORY_WEBSITE_OVERRIDES } from '../data/portfolioData';
-import { GitHubRepository, GitHubRepositoryDetails, RepositorySummaryStatus } from '../types/portfolio';
+import { GitHubRepository, GitHubRepositoryDetails } from '../types/portfolio';
 
 interface ProjectCardProps {
   repository: GitHubRepository;
@@ -41,7 +41,7 @@ const formatUpdatedDate = (date: string | null): string | null => {
 export const ProjectCard: React.FC<ProjectCardProps> = ({ repository, index }) => {
   const cardRef = useRef<HTMLElement | null>(null);
   const [details, setDetails] = useState<GitHubRepositoryDetails | null>(null);
-  const [summaryStatus, setSummaryStatus] = useState<RepositorySummaryStatus | 'idle' | 'loading'>('idle');
+  const [isLoadingDetails, setIsLoadingDetails] = useState(false);
 
   useEffect(() => {
     const card = cardRef.current;
@@ -53,7 +53,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ repository, index }) =
     const loadDetails = async () => {
       if (requestStarted) return;
       requestStarted = true;
-      setSummaryStatus('loading');
+      setIsLoadingDetails(true);
 
       try {
         const response = await fetch(
@@ -67,11 +67,10 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ repository, index }) =
 
         const repositoryDetails: GitHubRepositoryDetails = await response.json();
         setDetails(repositoryDetails);
-        setSummaryStatus(repositoryDetails.summaryStatus);
       } catch {
-        if (!controller.signal.aborted) {
-          setSummaryStatus('unavailable');
-        }
+        // The repository description remains visible if its overview cannot be loaded.
+      } finally {
+        if (!controller.signal.aborted) setIsLoadingDetails(false);
       }
     };
 
@@ -103,29 +102,16 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ repository, index }) =
   const deploymentUrls = [
     ...new Set([homepage, ...(details?.deploymentUrls ?? [])].filter((url): url is string => Boolean(url))),
   ];
-  const description =
-    details?.summary ??
-    repository.description ??
-    (summaryStatus === 'loading'
-      ? 'Preparing an overview from this repository’s public information…'
-      : summaryStatus === 'not-configured'
-        ? 'Add a GitHub description or README, or configure GEMINI_API_KEY to enable an AI overview.'
-        : summaryStatus === 'unavailable'
-          ? 'No GitHub description is available yet. The AI overview could not be loaded.'
-          : 'Loading the repository description…');
+  const description = details?.summary
+    ?? repository.description
+    ?? (isLoadingDetails
+      ? 'Loading the project description…'
+      : `A public${repository.language ? ` ${repository.language}` : ''} project. Visit the source repository for implementation details.`);
   const updatedDate = formatUpdatedDate(repository.pushed_at);
-  const summaryLabel =
-    summaryStatus === 'ready'
-      ? 'AI overview'
-      : summaryStatus === 'not-configured'
-        ? 'AI setup needed'
-        : summaryStatus === 'unavailable'
-          ? 'Overview unavailable'
-          : 'Generating overview';
   const linkLabel =
     deploymentUrls.length > 0
       ? 'Website link listed'
-      : summaryStatus === 'loading'
+      : isLoadingDetails
         ? 'Checking for a website link'
         : 'No deployment link listed';
 
@@ -184,18 +170,14 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ repository, index }) =
           )}
         </div>
 
-        <div className="mb-5 flex items-center justify-between gap-3 border-t border-white/[0.06] pt-4 text-[11px] font-mono text-slate-400">
-          <span className="inline-flex items-center gap-1.5">
-            <Sparkles className="h-3.5 w-3.5 text-cyan-400" />
-            {summaryLabel}
-          </span>
-          {updatedDate && (
+        {updatedDate && (
+          <div className="mb-5 flex items-center justify-end gap-1.5 border-t border-white/[0.06] pt-4 text-[11px] font-mono text-slate-400">
             <span className="inline-flex items-center gap-1.5">
               <Clock3 className="h-3.5 w-3.5" />
               Updated {updatedDate}
             </span>
-          )}
-        </div>
+          </div>
+        )}
 
         {details && deploymentUrls.length > 1 && (
           <div className="mb-5 flex flex-wrap gap-2">
