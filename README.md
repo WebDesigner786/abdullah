@@ -22,6 +22,11 @@ Built with **React 19**, **Vite**, **TypeScript**, **Tailwind CSS**, and **Frame
 ```
 d:/m-abdullah/
 ├── index.html                 # SEO metadata, Open Graph, Twitter cards, modern font imports
+├── public/
+│   ├── abdullah.jpg           # Profile portrait
+│   ├── og-image.jpg           # Social sharing preview image
+│   ├── robots.txt             # Crawler directives and sitemap location
+│   └── sitemap.xml            # Canonical public page for search engines
 ├── package.json               # Dependencies & build scripts
 ├── vite.config.ts             # Vite configuration
 ├── tsconfig.json              # TypeScript strict configuration
@@ -102,6 +107,12 @@ Push changes to the existing `WebDesigner786/abdullah` repository to trigger its
 - The floating chat assistant uses the same server-side `GEMINI_API_KEY` and `gemini-3.5-flash-lite` model. It receives the visitor's recent chat messages, verified portfolio facts, and public GitHub repository metadata; conversations are not stored by this application.
 - The endpoint limits message size, conversation history, and output length, and applies a best-effort limit of 10 requests per 10 minutes per visitor on each warm function instance. This in-memory limit is not shared across serverless instances; use Vercel Firewall or a shared rate-limit store if stronger production-wide protection is needed. The chat function allows up to 30 seconds for an upstream response.
 - Gemini quota and availability depend on the API key's Google AI Studio project. The assistant shows a recoverable error if its API is unavailable.
+
+### Search engine setup
+
+- The site publishes a canonical URL, social preview metadata, Person/WebSite structured data, `robots.txt`, and an XML sitemap.
+- After deployment, add and verify `https://www.m-abdullah.me/` as a Domain property in Google Search Console and Bing Webmaster Tools. Submit `https://www.m-abdullah.me/sitemap.xml` and request indexing for the homepage. Indexing and ranking are controlled by each search engine and are not guaranteed.
+- Keep your name, education, location, project details, and profile links accurate and consistent across this site and your public profiles. Add real project case studies and earn relevant mentions/links over time; avoid keyword stuffing or fabricated structured data.
 
 ---
 
