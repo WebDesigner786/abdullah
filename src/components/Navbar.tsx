@@ -1,191 +1,193 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { ArrowRight, Menu, X } from 'lucide-react';
 import { NAVIGATION_LINKS } from '../data/portfolioData';
-import avatarImg from '../assets/abdullah.jpg';
+import { ButtonLink } from './ui/Button';
 
 export const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState('hero');
+  const [isHidden, setIsHidden] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Monitor scroll for compact navbar styling
+  const lastScrollYRef = useRef(0);
+  const headerRef = useRef<HTMLElement | null>(null);
+  const dialogRef = useRef<HTMLDialogElement | null>(null);
+  const sheetRef = useRef<HTMLDivElement | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const navRef = useRef<HTMLElement | null>(null);
+
+  // Scroll direction hide/show + 8px glass border threshold
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      const currentY = window.scrollY;
+      setIsScrolled(currentY > 8);
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const focusInsideHeader = headerRef.current?.contains(document.activeElement);
+
+      if (prefersReducedMotion || mobileMenuOpen || focusInsideHeader || currentY <= 64) {
+        setIsHidden(false);
+      } else if (currentY > lastScrollYRef.current + 6) {
+        setIsHidden(true);
+      } else if (currentY < lastScrollYRef.current - 6) {
+        setIsHidden(false);
+      }
+
+      lastScrollYRef.current = currentY;
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [mobileMenuOpen]);
 
-  // IntersectionObserver for active section highlight (Scrollspy)
+  // Scrollspy: native CSS scroll-target-group where supported + IntersectionObserver fallback
   useEffect(() => {
-    const sectionIds = NAVIGATION_LINKS.map(link => link.href.replace('#', ''));
+    const supportsScrollTargetGroup =
+      typeof CSS !== 'undefined' && CSS.supports('scroll-target-group: auto');
 
-    const observerCallback: IntersectionObserverCallback = (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          setActiveSection(entry.target.id);
+    if (supportsScrollTargetGroup) {
+      const syncNativeTargetCurrent = () => {
+        const currentLink = navRef.current?.querySelector<HTMLAnchorElement>('a:target-current');
+        const currentId = currentLink?.getAttribute('href')?.replace('#', '') ?? '';
+        setActiveSection(currentId);
+      };
+
+      syncNativeTargetCurrent();
+      document.addEventListener('scrollend', syncNativeTargetCurrent, { passive: true });
+      window.addEventListener('hashchange', syncNativeTargetCurrent);
+      return () => {
+        document.removeEventListener('scrollend', syncNativeTargetCurrent);
+        window.removeEventListener('hashchange', syncNativeTargetCurrent);
+      };
+    }
+
+    const sectionIds = NAVIGATION_LINKS.map((link) => link.href.replace('#', ''));
+    const visibleMap = new Map<string, number>();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            visibleMap.set(entry.target.id, entry.intersectionRatio);
+          } else {
+            visibleMap.delete(entry.target.id);
+          }
+        });
+
+        if (window.scrollY < 160) {
+          setActiveSection('');
+          return;
         }
-      });
-    };
 
-    const observerOptions = {
-      rootMargin: '-30% 0px -50% 0px',
-      threshold: 0,
-    };
-
-    const observer = new IntersectionObserver(observerCallback, observerOptions);
+        for (const id of sectionIds) {
+          if (visibleMap.has(id)) {
+            setActiveSection(id);
+            return;
+          }
+        }
+      },
+      {
+        rootMargin: '-25% 0px -55% 0px',
+        threshold: [0, 0.25, 0.5],
+      },
+    );
 
     sectionIds.forEach((id) => {
-      const element = document.getElementById(id);
-      if (element) {
-        observer.observe(element);
-      }
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
     });
 
     return () => observer.disconnect();
   }, []);
 
-  // Close mobile menu on Escape key
+  const closeDrawer = useCallback((restoreFocus = true) => {
+    const dialog = dialogRef.current;
+    if (dialog?.open) {
+      dialog.close();
+    }
+    setMobileMenuOpen(false);
+    document.body.style.overflow = '';
+    if (restoreFocus) {
+      requestAnimationFrame(() => triggerRef.current?.focus());
+    }
+  }, []);
+
+  const openDrawer = useCallback(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    setMobileMenuOpen(true);
+    setIsHidden(false);
+    document.body.style.overflow = 'hidden';
+    if (!dialog.open) {
+      dialog.showModal();
+    }
+    requestAnimationFrame(() => closeBtnRef.current?.focus());
+  }, []);
+
+  // Sync dialog native cancel (Escape) and close events
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && mobileMenuOpen) {
-        setMobileMenuOpen(false);
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    const handleCancel = (event: Event) => {
+      event.preventDefault();
+      closeDrawer(true);
+    };
+
+    const handleDialogClick = (event: MouseEvent) => {
+      if (sheetRef.current && !sheetRef.current.contains(event.target as Node)) {
+        closeDrawer(true);
       }
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [mobileMenuOpen]);
 
-  // Prevent background scroll when mobile menu is open
-  useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
+    dialog.addEventListener('cancel', handleCancel);
+    dialog.addEventListener('click', handleDialogClick);
     return () => {
-      document.body.style.overflow = 'unset';
+      dialog.removeEventListener('cancel', handleCancel);
+      dialog.removeEventListener('click', handleDialogClick);
+      document.body.style.overflow = '';
     };
-  }, [mobileMenuOpen]);
+  }, [closeDrawer]);
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-        isScrolled
-          ? 'py-3.5 bg-[#05070B]/85 backdrop-blur-xl border-b border-white/[0.08] shadow-lg shadow-black/40'
-          : 'py-5 bg-transparent'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-        {/* Brand Logo */}
-        <a
-          href="#hero"
-          className="group flex items-center gap-2.5 text-white font-mono font-bold tracking-tight focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-lg p-1"
-          aria-label="Muhammad Abdullah - Home"
-        >
-          <div className="relative w-9 h-9 rounded-xl overflow-hidden border border-cyan-500/40 group-hover:border-cyan-400/80 transition-all duration-300 shadow-md shadow-cyan-950/40 shrink-0">
-            <img
-              src={avatarImg}
-              alt="Muhammad Abdullah"
-              className="w-full h-full object-cover object-top"
-            />
-          </div>
-          <div className="flex flex-col">
-            <span className="text-sm font-semibold tracking-normal text-slate-100 flex items-center gap-1.5">
-              M. Abdullah
-              <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" title="Building Active" />
-            </span>
-            <span className="text-[10px] font-mono text-slate-400 font-normal tracking-wide">
-              NUST SEECS
-            </span>
-          </div>
-        </a>
-
-        {/* Desktop Navigation Links */}
-        <nav
-          className="hidden lg:flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.06] backdrop-blur-md"
-          aria-label="Main Navigation"
-        >
-          {NAVIGATION_LINKS.map((link) => {
-            const targetId = link.href.replace('#', '');
-            const isActive = activeSection === targetId;
-
-            return (
-              <a
-                key={link.name}
-                href={link.href}
-                aria-current={isActive ? 'page' : undefined}
-                className={`relative px-3.5 py-1.5 text-xs font-medium tracking-wide rounded-full transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
-                  isActive
-                    ? 'text-white'
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-white/[0.04]'
-                }`}
+    <>
+      <header
+        ref={headerRef}
+        className={`fixed inset-x-0 top-0 z-40 transition-transform duration-[240ms] ease-[var(--ease-out)] ${
+          isHidden ? '-translate-y-full' : 'translate-y-0'
+        }`}
+      >
+        <div className="mx-auto w-full max-w-[1200px] px-4 pt-3 sm:px-5 lg:px-8 lg:pt-4">
+          <div
+            className={`mx-auto flex items-center justify-between rounded-pill px-4 py-2 transition-[background-color,border-color,box-shadow] duration-[var(--dur-fast)] ease-[var(--ease-out)] md:max-w-[760px] md:px-5 ${
+              isScrolled
+                ? 'glass-nav border-[var(--border-strong)] shadow-xl shadow-black/40'
+                : 'border border-[var(--border)] bg-[rgba(11,15,25,0.45)] backdrop-blur-md'
+            }`}
+          >
+            {/* Wordmark (folds Home link) */}
+            <a
+              href="#hero"
+              aria-label="Muhammad Abdullah — Back to top"
+              className="group inline-flex min-h-[44px] items-center gap-2.5 rounded-pill pr-2 text-sm font-semibold tracking-tight text-[var(--text)] transition-colors hover:text-white"
+            >
+              <span
+                aria-hidden="true"
+                className="flex h-7 w-7 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--surface-2)] font-mono text-xs font-semibold text-[var(--text)] transition-colors group-hover:border-[var(--accent)]"
               >
-                {isActive && (
-                  <motion.span
-                    layoutId="activeNavIndicator"
-                    className="absolute inset-0 rounded-full bg-indigo-500/20 border border-indigo-500/40 -z-10 shadow-sm shadow-indigo-500/20"
-                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                  />
-                )}
-                {link.name}
-              </a>
-            );
-          })}
-        </nav>
+                MA
+              </span>
+              <span className="whitespace-nowrap">M. Abdullah</span>
+            </a>
 
-        {/* Action Button */}
-        <div className="hidden sm:flex items-center gap-3">
-          <a
-            href="#contact"
-            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-mono font-medium tracking-wide text-white bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.12] hover:border-cyan-400/40 rounded-xl transition-all duration-200 group focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-          >
-            <span>Let's Connect</span>
-            <ArrowUpRight className="w-3.5 h-3.5 text-cyan-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-          </a>
-        </div>
-
-        {/* Mobile Hamburger Button */}
-        <button
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          type="button"
-          className="lg:hidden p-2 rounded-xl bg-white/[0.04] border border-white/[0.08] text-slate-300 hover:text-white hover:bg-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-          aria-expanded={mobileMenuOpen}
-          aria-controls="mobile-navigation"
-          aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-        >
-          {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
-      </div>
-
-      {/* Mobile Menu Drawer */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25, ease: 'easeInOut' }}
-            id="mobile-navigation"
-            className="lg:hidden border-b border-white/[0.08] bg-[#080B12]/95 backdrop-blur-2xl px-6 py-6 overflow-hidden"
-          >
-            <div className="flex items-center gap-3 pb-4 mb-3 border-b border-white/[0.08] px-1">
-              <div className="w-10 h-10 rounded-xl overflow-hidden border border-cyan-500/40 shadow-sm shrink-0">
-                <img
-                  src={avatarImg}
-                  alt="Muhammad Abdullah"
-                  className="w-full h-full object-cover object-top"
-                />
-              </div>
-              <div className="flex flex-col">
-                <span className="text-sm font-semibold text-white">Muhammad Abdullah</span>
-                <span className="text-[11px] font-mono text-cyan-400">BSCS @ NUST SEECS</span>
-              </div>
-            </div>
-            <nav className="flex flex-col space-y-1">
+            {/* Primary Navigation (4 links) */}
+            <nav
+              ref={navRef}
+              aria-label="Primary"
+              className="scrollspy-nav hidden items-center gap-1 md:flex"
+            >
               {NAVIGATION_LINKS.map((link) => {
                 const targetId = link.href.replace('#', '');
                 const isActive = activeSection === targetId;
@@ -194,36 +196,146 @@ export const Navbar: React.FC = () => {
                   <a
                     key={link.name}
                     href={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    aria-current={isActive ? 'page' : undefined}
-                    className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
+                    aria-current={isActive ? 'true' : undefined}
+                    className={`scrollspy-link relative inline-flex min-h-[40px] items-center gap-2 rounded-pill px-3.5 py-2 text-sm font-medium transition-colors duration-[var(--dur-fast)] ${
                       isActive
-                        ? 'bg-indigo-500/15 border border-indigo-500/30 text-white font-semibold'
-                        : 'text-slate-300 hover:text-white hover:bg-white/[0.04]'
+                        ? 'target-current text-[var(--text)]'
+                        : 'text-[var(--text-muted)] hover:text-[var(--text)]'
                     }`}
                   >
+                    <span
+                      aria-hidden="true"
+                      className={`scrollspy-dot h-1.5 w-1.5 rounded-full bg-[var(--accent)] transition-[opacity,transform] duration-[var(--dur-fast)] ${
+                        isActive ? 'scale-100 opacity-100' : 'scale-0 opacity-0'
+                      }`}
+                    />
                     <span>{link.name}</span>
-                    {isActive && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
-                    )}
                   </a>
                 );
               })}
-
-              <div className="pt-4 mt-2 border-t border-white/[0.08]">
-                <a
-                  href="#contact"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center justify-center gap-2 w-full py-3 text-sm font-medium text-white bg-indigo-600/80 hover:bg-indigo-600 rounded-xl transition-colors"
-                >
-                  <span>Connect With Me</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </a>
-              </div>
             </nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </header>
+
+            {/* Primary CTA Pill (desktop) + Mobile Drawer Trigger */}
+            <div className="flex items-center gap-2">
+              <ButtonLink
+                href="#contact"
+                variant="primary"
+                size="sm"
+                className="hidden md:inline-flex"
+              >
+                <span>Let&apos;s talk</span>
+                <ArrowRight
+                  aria-hidden="true"
+                  className="h-3.5 w-3.5 transition-transform duration-[var(--dur-fast)] ease-[var(--ease-out)] group-hover:translate-x-0.5"
+                />
+              </ButtonLink>
+
+              <button
+                ref={triggerRef}
+                type="button"
+                onClick={openDrawer}
+                aria-expanded={mobileMenuOpen}
+                aria-controls="mobile-navigation-drawer"
+                aria-label="Open navigation menu"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-pill border border-[var(--border)] bg-[var(--surface-1)] text-[var(--text)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)] md:hidden"
+              >
+                <Menu className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Accessible Top-Layer Mobile Navigation Drawer */}
+      <dialog
+        ref={dialogRef}
+        id="mobile-navigation-drawer"
+        aria-modal="true"
+        aria-label="Mobile navigation"
+        className="nav-drawer-dialog"
+      >
+        <div className="flex h-full w-full justify-end">
+          <div
+            ref={sheetRef}
+            className="flex h-full w-[min(20rem,86vw)] flex-col justify-between border-l border-[var(--border-strong)] bg-[var(--bg)] p-6 shadow-2xl shadow-black/70"
+          >
+            <div>
+              <div className="flex items-center justify-between border-b border-[var(--border)] pb-4">
+                <a
+                  href="#hero"
+                  onClick={() => closeDrawer(false)}
+                  className="inline-flex min-h-[44px] items-center gap-2.5 text-sm font-semibold text-[var(--text)]"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--surface-2)] font-mono text-xs font-semibold"
+                  >
+                    MA
+                  </span>
+                  <span>Muhammad Abdullah</span>
+                </a>
+                <button
+                  ref={closeBtnRef}
+                  type="button"
+                  onClick={() => closeDrawer(true)}
+                  aria-label="Close navigation menu"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-pill border border-[var(--border)] bg-[var(--surface-1)] text-[var(--text-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text)]"
+                >
+                  <X className="h-5 w-5" aria-hidden="true" />
+                </button>
+              </div>
+
+              <nav aria-label="Mobile primary" className="mt-6 flex flex-col gap-1.5">
+                {NAVIGATION_LINKS.map((link) => {
+                  const targetId = link.href.replace('#', '');
+                  const isActive = activeSection === targetId;
+
+                  return (
+                    <a
+                      key={link.name}
+                      href={link.href}
+                      onClick={() => closeDrawer(false)}
+                      aria-current={isActive ? 'true' : undefined}
+                      className={`flex min-h-[48px] items-center justify-between rounded-md px-4 text-base font-medium transition-colors ${
+                        isActive
+                          ? 'border border-[var(--border-strong)] bg-[var(--surface-2)] text-[var(--text)]'
+                          : 'border border-transparent text-[var(--text-muted)] hover:bg-[var(--surface-1)] hover:text-[var(--text)]'
+                      }`}
+                    >
+                      <span>{link.name}</span>
+                      <span
+                        aria-hidden="true"
+                        className={`h-2 w-2 rounded-full bg-[var(--accent)] transition-opacity ${
+                          isActive ? 'opacity-100' : 'opacity-0'
+                        }`}
+                      />
+                    </a>
+                  );
+                })}
+              </nav>
+            </div>
+
+            <div className="border-t border-[var(--border)] pt-5">
+              <ButtonLink
+                href="#contact"
+                variant="primary"
+                size="lg"
+                onClick={() => closeDrawer(false)}
+                className="w-full"
+              >
+                <span>Let&apos;s talk</span>
+                <ArrowRight
+                  aria-hidden="true"
+                  className="h-4 w-4 transition-transform duration-[var(--dur-fast)] group-hover:translate-x-0.5"
+                />
+              </ButtonLink>
+              <p className="type-mono mt-4 text-center text-xs text-[var(--text-muted)]">
+                BSCS @ NUST SEECS · Islamabad
+              </p>
+            </div>
+          </div>
+        </div>
+      </dialog>
+    </>
   );
 };
