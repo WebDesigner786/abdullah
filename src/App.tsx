@@ -2,9 +2,9 @@ import React, { useCallback, useRef, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './sections/HeroSection';
+import { ProjectsSection } from './sections/ProjectsSection';
 import { AboutSection } from './sections/AboutSection';
 import { JourneySection } from './sections/JourneySection';
-import { ProjectsSection } from './sections/ProjectsSection';
 import { SkillsSection } from './sections/SkillsSection';
 import { EducationSection } from './sections/EducationSection';
 import { MindsetSection } from './sections/MindsetSection';
@@ -43,13 +43,15 @@ export const App: React.FC = () => {
 
         <main id="main" tabIndex={-1} className="outline-none">
           <HeroSection />
+          <ProjectsSection />
           <AboutSection />
           <JourneySection />
-          <ProjectsSection />
-          <SkillsSection />
           <EducationSection />
           <MindsetSection />
           <FutureVisionSection />
+          <div id="stack" tabIndex={-1} className="outline-none">
+            <SkillsSection />
+          </div>
           <ContactSection onNotify={showToast} />
         </main>
 

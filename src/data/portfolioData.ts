@@ -349,13 +349,8 @@ export const SOCIAL_LINKS: SocialLink[] = [
 ];
 
 export const NAVIGATION_LINKS = [
-  { name: 'Home', href: '#hero' },
-  { name: 'About', href: '#about' },
-  { name: 'Journey', href: '#journey' },
   { name: 'Projects', href: '#projects' },
-  { name: 'Skills', href: '#skills' },
-  { name: 'Education', href: '#education' },
-  { name: 'Mindset', href: '#mindset' },
-  { name: 'Vision', href: '#vision' },
+  { name: 'About', href: '#about' },
+  { name: 'Stack', href: '#stack' },
   { name: 'Contact', href: '#contact' },
 ];
