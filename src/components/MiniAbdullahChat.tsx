@@ -380,7 +380,7 @@ export const MiniAbdullahChat: React.FC = () => {
         onClick={() => setIsOpen((open) => !open)}
         aria-expanded={isOpen}
         aria-controls="mini-abdullah-chat-panel"
-        aria-label={isOpen ? 'Close Mini Abdullah chat' : 'Chat with Mini Abdullah'}
+        aria-label={isOpen ? 'Mini Abdullah — Close chat' : 'Mini Abdullah — Open chat'}
         className="group flex min-h-[48px] items-center gap-2.5 rounded-pill border border-[var(--border-strong)] bg-[var(--surface-2)] py-1.5 pl-1.5 pr-4 text-left shadow-xl shadow-black/50 transition-[background-color,border-color,transform] duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:border-[rgba(34,211,238,0.4)] active:scale-[0.97]"
       >
         <span className="relative block h-10 w-10 shrink-0 overflow-hidden rounded-full border border-[var(--border-strong)] bg-[var(--bg)]">
@@ -392,7 +392,7 @@ export const MiniAbdullahChat: React.FC = () => {
         </span>
         <span className="flex flex-col">
           <span className="text-xs font-semibold text-[var(--text)]">Mini Abdullah</span>
-          <span className="mt-0.5 flex items-center gap-1 text-xs text-[var(--text-muted)]">
+          <span aria-hidden="true" className="mt-0.5 flex items-center gap-1 text-xs text-[var(--text-muted)]">
             <MessageCircle className="h-3 w-3 text-[var(--accent)]" aria-hidden="true" />
             Ask me
           </span>
