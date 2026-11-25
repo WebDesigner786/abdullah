@@ -1,35 +1,59 @@
 import React from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { CheckCircle2 } from 'lucide-react';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { CheckCircle2, AlertCircle } from 'lucide-react';
+
+export type ToastVariant = 'success' | 'error';
 
 interface ToastProps {
   message: string | null;
   isVisible: boolean;
+  variant?: ToastVariant;
   onClose?: () => void;
 }
 
-export const Toast: React.FC<ToastProps> = ({ message, isVisible }) => {
+export const Toast: React.FC<ToastProps> = ({
+  message,
+  isVisible,
+  variant = 'success',
+}) => {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
-    <AnimatePresence>
-      {isVisible && message && (
-        <motion.div
-          initial={{ opacity: 0, y: 30, scale: 0.95 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 20, scale: 0.95 }}
-          transition={{ duration: 0.25, ease: 'easeOut' }}
-          className="fixed bottom-6 right-6 z-50 flex items-center gap-3 px-4 py-3 rounded-xl glass-panel border border-cyan-500/30 shadow-2xl shadow-cyan-950/40 text-slate-100 font-medium text-sm"
-          role="status"
-          aria-live="polite"
-        >
-          <div className="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-300 flex items-center justify-center shrink-0">
-            <CheckCircle2 className="w-4 h-4" />
-          </div>
-          <div>
-            <p className="text-white text-xs font-mono uppercase tracking-wider text-slate-400">System Notification</p>
-            <p className="text-slate-200">{message}</p>
-          </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <div
+      className="pointer-events-none fixed bottom-6 left-5 z-50 sm:left-6"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    >
+      <AnimatePresence>
+        {isVisible && message && (
+          <motion.div
+            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
+            animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="pointer-events-auto flex max-w-sm items-center gap-3 rounded-lg border border-[var(--border-strong)] bg-[var(--surface-2)] px-4 py-3 text-sm text-[var(--text)] shadow-2xl shadow-black/50"
+          >
+            <span
+              className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-md ${
+                variant === 'error'
+                  ? 'bg-rose-500/15 text-rose-300'
+                  : 'bg-[rgba(16,185,129,0.14)] text-[var(--success)]'
+              }`}
+              aria-hidden="true"
+            >
+              {variant === 'error' ? (
+                <AlertCircle className="h-4 w-4" />
+              ) : (
+                <CheckCircle2 className="h-4 w-4" />
+              )}
+            </span>
+            <p className="text-sm font-medium leading-snug text-[var(--text)]">
+              {message}
+            </p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
   );
 };
