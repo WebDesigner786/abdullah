@@ -4,11 +4,7 @@ import { Navbar } from './components/Navbar';
 import { HeroSection } from './sections/HeroSection';
 import { ProjectsSection } from './sections/ProjectsSection';
 import { AboutSection } from './sections/AboutSection';
-import { JourneySection } from './sections/JourneySection';
 import { SkillsSection } from './sections/SkillsSection';
-import { EducationSection } from './sections/EducationSection';
-import { MindsetSection } from './sections/MindsetSection';
-import { FutureVisionSection } from './sections/FutureVisionSection';
 import { ContactSection } from './sections/ContactSection';
 import { Footer } from './components/Footer';
 import { Toast, ToastVariant } from './components/Toast';
@@ -58,13 +54,7 @@ export const App: React.FC = () => {
             onRetry={githubRepos.retry}
           />
           <AboutSection />
-          <JourneySection />
-          <EducationSection />
-          <MindsetSection />
-          <FutureVisionSection />
-          <div id="stack" tabIndex={-1} className="outline-none">
-            <SkillsSection />
-          </div>
+          <SkillsSection />
           <ContactSection onNotify={showToast} />
         </main>
 
