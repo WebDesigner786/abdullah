@@ -1,5 +1,5 @@
 import React, { FormEvent, KeyboardEvent, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, MessageCircle, RotateCcw, Send, X } from 'lucide-react';
 import { MiniAbdullahAvatar } from './MiniAbdullahAvatar';
 import type { MiniAbdullahExpression } from './MiniAbdullahAvatar';
@@ -56,9 +56,10 @@ const renderMessageText = (text: string) => {
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          className="break-all text-cyan-300 underline decoration-cyan-300/40 underline-offset-2 hover:text-cyan-200"
+          className="break-all text-[var(--text)] underline decoration-[var(--accent)] underline-offset-2 hover:opacity-85"
         >
           {url}
+          <span className="visually-hidden"> (opens in new tab)</span>
         </a>
         {trailingText}
       </React.Fragment>
@@ -78,6 +79,7 @@ export const MiniAbdullahChat: React.FC = () => {
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
   const toggleButtonRef = useRef<HTMLButtonElement | null>(null);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
     if (!isOpen) return;
@@ -95,8 +97,11 @@ export const MiniAbdullahChat: React.FC = () => {
   }, [isOpen]);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
-  }, [messages, isSending, errorMessage]);
+    messagesEndRef.current?.scrollIntoView({
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      block: 'end',
+    });
+  }, [messages, isSending, errorMessage, prefersReducedMotion]);
 
   const sendMessage = async (rawText: string, retry = false) => {
     const text = rawText.trim();
@@ -124,7 +129,7 @@ export const MiniAbdullahChat: React.FC = () => {
     const history = historySource
       .filter((message) => !message.isWelcome)
       .map((message) => ({
-        role: message.role === 'assistant' ? 'model' as const : 'user' as const,
+        role: message.role === 'assistant' ? ('model' as const) : ('user' as const),
         text: message.text,
       }));
 
@@ -154,7 +159,11 @@ export const MiniAbdullahChat: React.FC = () => {
       ]);
       setExpression(replyExpression === 'empathetic' ? 'empathetic' : 'happy');
     } catch (error) {
-      setErrorMessage(error instanceof Error ? error.message : 'Mini Abdullah couldn’t answer just now. Please try again.');
+      setErrorMessage(
+        error instanceof Error
+          ? error.message
+          : 'Mini Abdullah couldn’t answer just now. Please try again.',
+      );
       setFailedPrompt(text);
       setExpression('empathetic');
     } finally {
@@ -170,7 +179,7 @@ export const MiniAbdullahChat: React.FC = () => {
   };
 
   const handleInputKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
-    if (event.key === 'Enter' && !event.shiftKey) {
+    if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
       event.preventDefault();
       void sendMessage(input);
     }
@@ -196,27 +205,27 @@ export const MiniAbdullahChat: React.FC = () => {
       <AnimatePresence>
         {isOpen && (
           <motion.section
-            initial={{ opacity: 0, y: 14, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 12, scale: 0.98 }}
-            transition={{ duration: 0.18, ease: 'easeOut' }}
+            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
+            animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
+            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
             id="mini-abdullah-chat-panel"
             role="dialog"
             aria-modal="false"
             aria-labelledby="mini-abdullah-chat-title"
-            className="absolute bottom-[calc(100%+0.75rem)] right-0 flex h-[min(38rem,calc(100dvh-7rem))] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl border border-white/[0.12] bg-[#090d15] shadow-2xl shadow-black/60"
+            className="absolute bottom-[calc(100%+0.75rem)] right-0 flex h-[min(38rem,calc(100dvh-7rem))] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] shadow-2xl shadow-black/70"
           >
-            <header className="flex items-center justify-between border-b border-white/[0.08] bg-[#0d121d] px-4 py-3.5">
+            <header className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--surface-1)] px-4 py-3.5">
               <div className="flex min-w-0 items-center gap-3">
-                <div className="h-11 w-11 shrink-0 overflow-hidden rounded-2xl border border-cyan-400/30 bg-[#0876eb]">
+                <div className="h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-[var(--border-strong)] bg-[var(--surface-2)]">
                   <MiniAbdullahAvatar expression={currentExpression} className="h-full w-full" />
                 </div>
                 <div className="min-w-0">
-                  <h2 id="mini-abdullah-chat-title" className="truncate text-sm font-bold text-white">
+                  <h2 id="mini-abdullah-chat-title" className="truncate text-sm font-semibold text-[var(--text)]">
                     Mini Abdullah
                   </h2>
-                  <p className="mt-0.5 flex items-center gap-1.5 text-xs text-slate-400">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                  <p className="mt-0.5 flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--success)]" aria-hidden="true" />
                     {isSending && expression === 'thinking'
                       ? 'Thinking…'
                       : expression === 'curious'
@@ -236,17 +245,17 @@ export const MiniAbdullahChat: React.FC = () => {
                   disabled={isSending}
                   aria-label="Start a new conversation"
                   title="New conversation"
-                  className="flex h-9 w-9 items-center justify-center rounded-xl text-slate-400 transition-colors hover:bg-white/[0.06] hover:text-white disabled:cursor-not-allowed disabled:opacity-40 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                  className="flex h-11 w-11 items-center justify-center rounded-md text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)] disabled:cursor-not-allowed disabled:opacity-40"
                 >
-                  <RotateCcw className="h-4 w-4" />
+                  <RotateCcw className="h-4 w-4" aria-hidden="true" />
                 </button>
                 <button
                   type="button"
                   onClick={() => setIsOpen(false)}
                   aria-label="Close Mini Abdullah chat"
-                  className="flex h-9 w-9 items-center justify-center rounded-xl text-slate-400 transition-colors hover:bg-white/[0.06] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                  className="flex h-11 w-11 items-center justify-center rounded-md text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-2)] hover:text-[var(--text)]"
                 >
-                  <X className="h-4 w-4" />
+                  <X className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
             </header>
@@ -264,15 +273,15 @@ export const MiniAbdullahChat: React.FC = () => {
                   className={`flex items-end gap-2.5 ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
                 >
                   {message.role === 'assistant' && (
-                    <div className="mb-0.5 h-7 w-7 shrink-0 overflow-hidden rounded-lg border border-cyan-400/20 bg-[#0876eb]">
+                    <div className="mb-0.5 h-7 w-7 shrink-0 overflow-hidden rounded-sm border border-[var(--border)] bg-[var(--surface-2)]">
                       <MiniAbdullahAvatar expression={currentExpression} className="h-full w-full" />
                     </div>
                   )}
                   <div
-                    className={`max-w-[84%] whitespace-pre-wrap break-words rounded-2xl px-3.5 py-3 text-[13px] leading-relaxed ${
+                    className={`max-w-[84%] whitespace-pre-wrap break-words rounded-lg px-3.5 py-3 text-sm leading-relaxed ${
                       message.role === 'user'
-                        ? 'rounded-br-md bg-indigo-600/90 text-white'
-                        : 'rounded-bl-md border border-white/[0.08] bg-white/[0.045] text-slate-200'
+                        ? 'rounded-br-sm bg-[var(--accent)] font-medium text-[var(--accent-ink)]'
+                        : 'rounded-bl-sm border border-[var(--border)] bg-[var(--surface-1)] text-[var(--text)]'
                     }`}
                   >
                     {renderMessageText(message.text)}
@@ -287,7 +296,7 @@ export const MiniAbdullahChat: React.FC = () => {
                       key={question}
                       type="button"
                       onClick={() => void sendMessage(question)}
-                      className="rounded-full border border-white/[0.09] bg-white/[0.025] px-3 py-2 text-left text-xs text-slate-300 transition-colors hover:border-cyan-400/30 hover:bg-cyan-400/[0.05] hover:text-cyan-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                      className="rounded-pill border border-[var(--border)] bg-[var(--surface-1)] px-3 py-2 text-left text-xs text-[var(--text-muted)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]"
                     >
                       {question}
                     </button>
@@ -297,25 +306,31 @@ export const MiniAbdullahChat: React.FC = () => {
 
               {isSending && (
                 <div className="flex items-end gap-2.5">
-                  <div className="h-7 w-7 shrink-0 overflow-hidden rounded-lg border border-cyan-400/20 bg-[#0876eb]">
+                  <div className="h-7 w-7 shrink-0 overflow-hidden rounded-sm border border-[var(--border)] bg-[var(--surface-2)]">
                     <MiniAbdullahAvatar expression="thinking" className="h-full w-full" />
                   </div>
-                  <div className="flex items-center gap-1 rounded-2xl rounded-bl-md border border-white/[0.08] bg-white/[0.045] px-4 py-3.5" aria-label="Mini Abdullah is replying">
-                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-cyan-300" />
-                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-cyan-300 [animation-delay:150ms]" />
-                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-cyan-300 [animation-delay:300ms]" />
+                  <div
+                    className="flex items-center gap-1 rounded-lg rounded-bl-sm border border-[var(--border)] bg-[var(--surface-1)] px-4 py-3.5"
+                    aria-label="Mini Abdullah is replying"
+                  >
+                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)] status-dot-pulse" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)] status-dot-pulse [animation-delay:150ms]" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)] status-dot-pulse [animation-delay:300ms]" />
                   </div>
                 </div>
               )}
 
               {errorMessage && (
-                <div className="ml-9 rounded-xl border border-rose-400/20 bg-rose-400/[0.06] px-3.5 py-3 text-xs leading-relaxed text-rose-100" role="alert">
+                <div
+                  className="ml-9 rounded-md border border-rose-400/25 bg-rose-500/10 px-3.5 py-3 text-xs leading-relaxed text-rose-100"
+                  role="alert"
+                >
                   <p>{errorMessage}</p>
                   {failedPrompt && (
                     <button
                       type="button"
                       onClick={() => void sendMessage(failedPrompt, true)}
-                      className="mt-2 font-semibold text-rose-200 underline underline-offset-2 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-300"
+                      className="mt-2 font-semibold text-rose-200 underline underline-offset-2 hover:text-white"
                     >
                       Try again
                     </button>
@@ -325,8 +340,11 @@ export const MiniAbdullahChat: React.FC = () => {
               <div ref={messagesEndRef} />
             </div>
 
-            <div className="border-t border-white/[0.08] bg-[#0b1019] p-3.5">
-              <form onSubmit={handleSubmit} className="flex items-end gap-2 rounded-2xl border border-white/[0.1] bg-[#070a10] p-2 focus-within:border-cyan-400/40">
+            <div className="border-t border-[var(--border)] bg-[var(--surface-1)] p-3.5">
+              <form
+                onSubmit={handleSubmit}
+                className="flex items-end gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] p-2 focus-within:border-[var(--accent)]"
+              >
                 <textarea
                   ref={inputRef}
                   value={input}
@@ -336,20 +354,20 @@ export const MiniAbdullahChat: React.FC = () => {
                   rows={1}
                   aria-label="Ask Mini Abdullah a question"
                   placeholder="Ask me something…"
-                  className="max-h-24 min-h-10 flex-1 resize-y bg-transparent px-2 py-2 text-sm leading-5 text-white placeholder:text-slate-500 focus:outline-none"
+                  className="max-h-24 min-h-10 flex-1 resize-y bg-transparent px-2 py-2 text-sm leading-5 text-[var(--text)] placeholder:text-[var(--text-faint)] focus:outline-none"
                 />
                 <button
                   type="submit"
                   disabled={!input.trim() || isSending}
                   aria-label="Send message"
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-cyan-600 text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-[var(--accent)] text-[var(--accent-ink)] transition-colors hover:bg-[var(--accent-strong)] disabled:cursor-not-allowed disabled:opacity-40"
                 >
-                  <Send className="h-4 w-4" />
+                  <Send className="h-4 w-4" aria-hidden="true" />
                 </button>
               </form>
-              <div className="mt-2 flex items-center justify-between px-1 text-[10px] text-slate-500">
-                <span>A virtual portfolio assistant. Replies may be imperfect.</span>
-                <span>{input.length}/{MAX_CHAT_MESSAGE_LENGTH}</span>
+              <div className="mt-2 flex items-center justify-between px-1 text-xs text-[var(--text-muted)]">
+                <span>Virtual portfolio assistant.</span>
+                <span className="type-mono text-xs">{input.length}/{MAX_CHAT_MESSAGE_LENGTH}</span>
               </div>
             </div>
           </motion.section>
@@ -363,20 +381,26 @@ export const MiniAbdullahChat: React.FC = () => {
         aria-expanded={isOpen}
         aria-controls="mini-abdullah-chat-panel"
         aria-label={isOpen ? 'Close Mini Abdullah chat' : 'Chat with Mini Abdullah'}
-        className="group flex items-center gap-2.5 rounded-full border border-cyan-300/25 bg-[#101725] py-2 pl-2 pr-4 text-left shadow-xl shadow-black/35 transition-all hover:-translate-y-0.5 hover:border-cyan-300/45 hover:bg-[#151f30] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+        className="group flex min-h-[48px] items-center gap-2.5 rounded-pill border border-[var(--border-strong)] bg-[var(--surface-2)] py-1.5 pl-1.5 pr-4 text-left shadow-xl shadow-black/50 transition-[background-color,border-color,transform] duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:border-[rgba(34,211,238,0.4)] active:scale-[0.97]"
       >
-        <span className="relative block h-11 w-11 shrink-0 overflow-hidden rounded-full border border-cyan-300/40 bg-[#0876eb]">
+        <span className="relative block h-10 w-10 shrink-0 overflow-hidden rounded-full border border-[var(--border-strong)] bg-[var(--bg)]">
           <MiniAbdullahAvatar expression="friendly" className="h-full w-full" />
-          <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-[#101725] bg-emerald-400" />
+          <span
+            aria-hidden="true"
+            className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-[var(--surface-2)] bg-[var(--success)]"
+          />
         </span>
         <span className="flex flex-col">
-          <span className="text-xs font-bold text-white">Mini Abdullah</span>
-          <span className="mt-0.5 flex items-center gap-1 text-[10px] text-slate-400">
-            <MessageCircle className="h-3 w-3 text-cyan-300" />
-            Ask me anything
+          <span className="text-xs font-semibold text-[var(--text)]">Mini Abdullah</span>
+          <span className="mt-0.5 flex items-center gap-1 text-xs text-[var(--text-muted)]">
+            <MessageCircle className="h-3 w-3 text-[var(--accent)]" aria-hidden="true" />
+            Ask me
           </span>
         </span>
-        <ArrowUpRight className="ml-1 h-3.5 w-3.5 text-cyan-300 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        <ArrowUpRight
+          aria-hidden="true"
+          className="ml-0.5 h-3.5 w-3.5 text-[var(--text-muted)] transition-transform duration-[var(--dur-fast)] group-hover:translate-x-0.5 group-hover:text-[var(--text)]"
+        />
       </button>
     </div>
   );

@@ -4,79 +4,353 @@
 
 :root {
   color-scheme: dark;
-  --bg-primary: #05070B;
-  --bg-secondary: #0B0F17;
-  --bg-card: #111622;
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --accent-cyan: #22d3ee;
-  --accent-indigo: #6366f1;
+
+  /* Surfaces */
+  --bg:            #0B0F19;
+  --surface-1:     #121212;
+  --surface-2:     #161B26;
+  --border:        rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  /* Text */
+  --text:          #F8FAFC;
+  --text-muted:    #94A3B8;
+  --text-faint:    #64748B;
+
+  /* Accent (Cyan primary) */
+  --accent:        #22D3EE;
+  --accent-strong: #06B6D4;
+  --accent-ink:    #04141A;
+  --accent-glow:   rgba(34, 211, 238, 0.14);
+  --success:       #10B981;
+
+  /* Radius / blur */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 24px;
+  --r-pill: 999px;
+  --blur-nav: 14px;
+  --blur-card: 8px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 180ms;
+  --dur-base: 280ms;
+  --dur-slow: 400ms;
+
+  /* Fluid typography scale */
+  --fs-display: clamp(2.5rem, 1.6rem + 4.5vw, 5rem);
+  --fs-h2:      clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
+  --fs-h3:      clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
+  --fs-body:    clamp(0.95rem, 0.9rem + 0.25vw, 1.0625rem);
+  --fs-mono:    0.8125rem;
+
+  /* Scrollbar tokens */
+  --scrollbar-thumb: #26304a;
+  --scrollbar-track: transparent;
 }
 
-*{
-  user-select: none !important;
-}
-
+/* Base document & scrollbar */
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  background-color: var(--bg);
+  color: var(--text);
+  scroll-padding-top: 6rem;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  scrollbar-width: thin;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@supports not (scrollbar-color: auto) {
+  html {
+    scrollbar-width: auto;
+  }
+  html::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  html::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  html::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 999px;
+  }
 }
 
 body {
-  background-color: var(--bg-primary);
-  color: #f1f5f9;
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-  overflow-x: hidden;
-  background-image: 
-    radial-gradient(at 10% 20%, rgba(99, 102, 241, 0.04) 0px, transparent 50%),
-    radial-gradient(at 90% 80%, rgba(34, 211, 238, 0.04) 0px, transparent 50%);
-  background-attachment: fixed;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Geist Variable', 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  overflow-x: clip;
 }
 
-/* Glassmorphism Styles */
-.glass-panel {
-  background: rgba(17, 22, 34, 0.65);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+::selection {
+  background: rgba(34, 211, 238, 0.28);
+  color: var(--text);
 }
 
-.glass-panel-hover {
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+/* Accessible Focus Ring */
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: inherit;
 }
 
-.glass-panel-hover:hover {
-  background: rgba(22, 29, 46, 0.85);
-  border-color: rgba(99, 102, 241, 0.3);
-  transform: translateY(-2px);
-  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.5), 0 0 20px -5px rgba(99, 102, 241, 0.15);
+/* Skip link & screen-reader utilities */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: 'Geist Mono Variable', 'Geist Mono', monospace;
+  font-size: var(--fs-mono);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-160%);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* Fluid Typography Utilities */
+.type-display {
+  font-size: var(--fs-display);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--text);
+}
+
+.type-h2 {
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.type-h3 {
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.type-body {
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  max-width: 65ch;
+  color: var(--text-muted);
+}
+
+.type-mono {
+  font-family: 'Geist Mono Variable', 'Geist Mono', 'JetBrains Mono', ui-monospace, monospace;
+  font-size: var(--fs-mono);
+}
+
+.type-mono-upper {
+  font-family: 'Geist Mono Variable', 'Geist Mono', 'JetBrains Mono', ui-monospace, monospace;
+  font-size: var(--fs-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Surfaces */
+.surface-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .glass-nav {
-  background: rgba(5, 7, 11, 0.82);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(11, 15, 25, 0.7);
+  backdrop-filter: blur(var(--blur-nav)) saturate(140%);
+  -webkit-backdrop-filter: blur(var(--blur-nav)) saturate(140%);
+  border: 1px solid var(--border);
 }
 
-/* Subtle Gradient Text */
-.gradient-text-subtle {
-  background: linear-gradient(135deg, #ffffff 30%, #94a3b8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+@supports not (backdrop-filter: blur(1px)) {
+  .glass-nav {
+    background: var(--bg);
+  }
 }
 
-.gradient-text-accent {
-  background: linear-gradient(135deg, #ffffff 20%, #38bdf8 70%, #818cf8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* Bento Card: Spotlight + 1px gradient mask-composite border */
+.bento-card {
+  position: relative;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  isolation: isolate;
+  transition: background-color var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out);
 }
 
-.gradient-text-cyan {
-  background: linear-gradient(135deg, #38bdf8 0%, #22d3ee 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.bento-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 50%),
+    var(--accent-glow),
+    transparent 70%
+  );
+  transition: opacity var(--dur-base) var(--ease-out);
 }
 
+.bento-card::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  background: linear-gradient(
+    135deg,
+    var(--border-strong),
+    rgba(34, 211, 238, 0.36)
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.bento-card:hover,
+.bento-card:focus-within {
+  background: var(--surface-2);
+}
+
+.bento-card:hover::before,
+.bento-card:focus-within::before,
+.bento-card:hover::after,
+.bento-card:focus-within::after {
+  opacity: 1;
+}
+
+.bento-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+@media (hover: none) {
+  .bento-card::before {
+    display: none;
+  }
+}
+
+/* Hero-only 1px grid pattern (3.5% opacity) */
+.hero-grid-bg {
+  background-size: 48px 48px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 45%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 45%, transparent 100%);
+}
+
+/* Scrollspy native CSS support + fallback class via :is() */
+.scrollspy-nav {
+  scroll-target-group: auto;
+}
+
+.scrollspy-link:is(:target-current, .target-current) {
+  color: var(--text);
+}
+
+.scrollspy-link:is(:target-current, .target-current) .scrollspy-dot {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Status pulse dot */
+@keyframes status-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+
+.status-dot-pulse {
+  animation: status-pulse 2.4s var(--ease-in-out) infinite;
+}
+
+/* Form validation: show errors only after user interaction */
+.field-error-msg {
+  display: none;
+}
+
+.field-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #f87171;
+}
+
+.field-input:is(:user-invalid, .user-invalid-fallback) + .field-error-msg {
+  display: flex;
+}
+
+/* Navigation drawer (top-layer <dialog>) */
+.nav-drawer-dialog {
+  inset: 0;
+  width: 100vw;
+  height: 100svh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  overflow: hidden;
+}
+
+.nav-drawer-dialog::backdrop {
+  background: rgba(4, 8, 16, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* Mini Abdullah Avatar Animations (preserved) */
 .mini-abdullah-avatar {
   display: block;
   overflow: hidden;
@@ -120,7 +394,7 @@ body {
 .mini-abdullah-avatar--happy .mini-abdullah-avatar__mouth {
   transform-box: fill-box;
   transform-origin: center;
-  animation: mini-avatar-smile .7s ease-out both;
+  animation: mini-avatar-smile 0.7s ease-out both;
 }
 
 .mini-abdullah-avatar--empathetic .mini-abdullah-avatar__character {
@@ -138,11 +412,11 @@ body {
 
 @keyframes mini-avatar-blink {
   0%, 43%, 47%, 100% { transform: scaleY(1); }
-  45% { transform: scaleY(.1); }
+  45% { transform: scaleY(0.1); }
 }
 
 @keyframes mini-avatar-twinkle {
-  0%, 100% { opacity: .48; transform: scale(.85); }
+  0%, 100% { opacity: 0.48; transform: scale(0.85); }
   50% { opacity: 1; transform: scale(1.12); }
 }
 
@@ -158,7 +432,7 @@ body {
 }
 
 @keyframes mini-avatar-smile {
-  from { transform: scale(.7); }
+  from { transform: scale(0.7); }
   to { transform: scale(1); }
 }
 
@@ -167,41 +441,31 @@ body {
   to { transform: translateY(1px); }
 }
 
-/* Tech Grid Background Pattern */
-.bg-grid-pattern {
-  background-size: 40px 40px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-}
-
-/* Custom modern scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #05070B;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #1e293b;
-  border-radius: 4px;
-  border: 2px solid #05070B;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #334155;
-}
-
-/* Prefers-reduced-motion support */
+/* Reduced Motion: disable transforms, stagger, spotlight tracking & keyframe pulses */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .bento-card::before {
+    display: none !important;
+  }
+
+  .status-dot-pulse,
+  .mini-abdullah-avatar__character,
+  .mini-abdullah-avatar__sparkle,
+  .mini-abdullah-avatar__eyes,
+  .mini-abdullah-avatar__pupils,
+  .mini-abdullah-avatar__mouth {
+    animation: none !important;
+  }
+
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    transition-property: color, background-color, border-color, opacity !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
   }
 }
