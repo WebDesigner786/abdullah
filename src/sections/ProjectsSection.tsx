@@ -1,8 +1,10 @@
 import React from 'react';
-import { AlertCircle, ExternalLink, RefreshCw } from 'lucide-react';
+import { AlertCircle, ArrowUpRight, RefreshCw } from 'lucide-react';
 import { GithubIcon } from '../components/BrandIcons';
-import { SectionHeader } from '../components/SectionHeader';
 import { ProjectCard } from '../components/ProjectCard';
+import { Section } from '../components/ui/Section';
+import { Button, ButtonLink } from '../components/ui/Button';
+import { Card } from '../components/ui/Card';
 import { GITHUB_USERNAME } from '../data/portfolioData';
 import { GitHubRepository } from '../types/portfolio';
 
@@ -13,87 +15,90 @@ interface ProjectsSectionProps {
   onRetry: () => void;
 }
 
+const getBentoSpanClass = (index: number): string => {
+  if (index === 0) return 'sm:col-span-2 lg:col-span-7 lg:row-span-2';
+  if (index === 1 || index === 2) return 'sm:col-span-1 lg:col-span-5';
+  return 'sm:col-span-1 lg:col-span-4';
+};
+
 export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
   repositories,
   isLoading,
   errorMessage,
   onRetry,
 }) => {
-
   return (
-    <section id="projects" className="py-24 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          badge="GitHub Projects"
-          title="What I’m"
-          highlightedWord="Building"
-          description="My public repositories, updated directly from GitHub. Each project links to its source, with website links shown when they’re listed in repository settings or a recognized deployment URL appears in the README."
-        />
-
-        <div className="mb-8 flex items-center gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] text-cyan-300">
-              <GithubIcon className="h-5 w-5" />
-            </div>
-            <div>
-              <p className="text-sm font-semibold text-white">
-                {isLoading
-                  ? 'Loading public repositories…'
-                  : errorMessage
-                    ? 'Repositories could not be loaded'
-                    : `${repositories.length} public ${repositories.length === 1 ? 'repository' : 'repositories'}`}
-              </p>
-              <a
-                href={`https://github.com/${GITHUB_USERNAME}?tab=repositories`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-1 inline-flex items-center gap-1 text-xs text-slate-400 transition-colors hover:text-cyan-300"
-              >
-                github.com/{GITHUB_USERNAME}
-                <ExternalLink className="h-3 w-3" />
-              </a>
-            </div>
+    <Section
+      id="projects"
+      eyebrow="Featured Projects"
+      title="What I’m Building"
+      description="Public repositories synced directly from GitHub. Each card links to source code, with a Live link shown only when a deployment URL is configured."
+      headerRight={
+        <ButtonLink
+          href={`https://github.com/${GITHUB_USERNAME}?tab=repositories`}
+          external
+          variant="secondary"
+          size="sm"
+        >
+          <GithubIcon className="h-4 w-4" />
+          <span>github.com/{GITHUB_USERNAME}</span>
+          <ArrowUpRight
+            aria-hidden="true"
+            className="h-3.5 w-3.5 transition-transform duration-[var(--dur-fast)] group-hover:translate-x-0.5"
+          />
+        </ButtonLink>
+      }
+    >
+      {errorMessage ? (
+        <Card className="p-8 text-center">
+          <AlertCircle
+            className="mx-auto mb-3 h-6 w-6 text-rose-300"
+            aria-hidden="true"
+          />
+          <p className="text-sm text-[var(--text)]">{errorMessage}</p>
+          <div className="mt-5 flex justify-center">
+            <Button variant="secondary" size="sm" onClick={onRetry}>
+              <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Try again</span>
+            </Button>
           </div>
+        </Card>
+      ) : isLoading ? (
+        <div
+          className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:gap-5"
+          aria-busy="true"
+          aria-label="Loading GitHub repositories"
+        >
+          <div className="surface-card h-72 animate-pulse sm:col-span-2 lg:col-span-7 lg:row-span-2 lg:h-auto" />
+          <div className="surface-card h-52 animate-pulse lg:col-span-5" />
+          <div className="surface-card h-52 animate-pulse lg:col-span-5" />
+          <div className="surface-card h-52 animate-pulse lg:col-span-4" />
+          <div className="surface-card h-52 animate-pulse lg:col-span-4" />
+          <div className="surface-card h-52 animate-pulse lg:col-span-4" />
         </div>
+      ) : repositories.length > 0 ? (
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:gap-5">
+          {repositories.map((repository, index) => (
+            <ProjectCard
+              key={repository.id}
+              repository={repository}
+              index={index}
+              featured={index === 0}
+              className={getBentoSpanClass(index)}
+            />
+          ))}
+        </div>
+      ) : (
+        <Card className="p-8 text-center">
+          <p className="text-sm text-[var(--text-muted)]">
+            There are no public, non-fork repositories to show yet.
+          </p>
+        </Card>
+      )}
 
-        {errorMessage ? (
-          <div className="rounded-2xl border border-rose-500/20 bg-rose-500/[0.05] p-6 text-center">
-            <AlertCircle className="mx-auto mb-3 h-6 w-6 text-rose-300" />
-            <p className="text-sm text-slate-200">{errorMessage}</p>
-            <button
-              type="button"
-              onClick={onRetry}
-              className="mt-4 inline-flex items-center gap-2 rounded-xl border border-white/[0.1] bg-white/[0.04] px-4 py-2.5 text-xs font-medium text-slate-200 transition-colors hover:bg-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-            >
-              <RefreshCw className="h-3.5 w-3.5" />
-              Try again
-            </button>
-          </div>
-        ) : isLoading ? (
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {[0, 1, 2].map((item) => (
-              <div
-                key={item}
-                className="h-64 animate-pulse rounded-2xl border border-white/[0.06] bg-white/[0.02]"
-              />
-            ))}
-          </div>
-        ) : repositories.length > 0 ? (
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {repositories.map((repository, index) => (
-              <ProjectCard key={repository.id} repository={repository} index={index} />
-            ))}
-          </div>
-        ) : (
-          <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-8 text-center">
-            <p className="text-sm text-slate-300">There are no public, non-fork repositories to show yet.</p>
-          </div>
-        )}
-
-        <p className="mt-8 text-center text-xs leading-relaxed text-slate-400">
-          Forks are excluded. A listed website link comes from the repository’s GitHub Homepage or a recognized hosting domain in its README; link presence does not verify that a deployment is currently online.
-        </p>
-      </div>
-    </section>
+      <p className="type-mono mt-8 text-xs text-[var(--text-muted)]">
+        Forks are excluded. Website links come from each repository’s GitHub Homepage or recognized deployment links in its README.
+      </p>
+    </Section>
   );
 };
