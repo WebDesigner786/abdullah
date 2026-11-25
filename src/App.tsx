@@ -13,12 +13,14 @@ import { ContactSection } from './sections/ContactSection';
 import { Footer } from './components/Footer';
 import { Toast, ToastVariant } from './components/Toast';
 import { MiniAbdullahChat } from './components/MiniAbdullahChat';
+import { useGitHubRepositories } from './hooks/useGitHubRepositories';
 
 export const App: React.FC = () => {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [toastVariant, setToastVariant] = useState<ToastVariant>('success');
   const [isToastVisible, setIsToastVisible] = useState(false);
   const toastTimerRef = useRef<number | null>(null);
+  const githubRepos = useGitHubRepositories();
 
   const showToast = useCallback((message: string, variant: ToastVariant = 'success') => {
     setToastMessage(message);
@@ -42,8 +44,19 @@ export const App: React.FC = () => {
         <Navbar />
 
         <main id="main" tabIndex={-1} className="outline-none">
-          <HeroSection />
-          <ProjectsSection />
+          <HeroSection
+            repositoryCount={
+              !githubRepos.isLoading && !githubRepos.errorMessage
+                ? githubRepos.repositories.length
+                : null
+            }
+          />
+          <ProjectsSection
+            repositories={githubRepos.repositories}
+            isLoading={githubRepos.isLoading}
+            errorMessage={githubRepos.errorMessage}
+            onRetry={githubRepos.retry}
+          />
           <AboutSection />
           <JourneySection />
           <EducationSection />

@@ -1,38 +1,24 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { AlertCircle, ExternalLink, RefreshCw } from 'lucide-react';
 import { GithubIcon } from '../components/BrandIcons';
 import { SectionHeader } from '../components/SectionHeader';
 import { ProjectCard } from '../components/ProjectCard';
-import { fetchGitHubRepositories, GITHUB_USERNAME } from '../data/portfolioData';
+import { GITHUB_USERNAME } from '../data/portfolioData';
 import { GitHubRepository } from '../types/portfolio';
 
-export const ProjectsSection: React.FC = () => {
-  const [repositories, setRepositories] = useState<GitHubRepository[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [reloadKey, setReloadKey] = useState(0);
+interface ProjectsSectionProps {
+  repositories: GitHubRepository[];
+  isLoading: boolean;
+  errorMessage: string | null;
+  onRetry: () => void;
+}
 
-  useEffect(() => {
-    const controller = new AbortController();
-    setIsLoading(true);
-    setErrorMessage(null);
-
-    fetchGitHubRepositories(controller.signal)
-      .then(setRepositories)
-      .catch((error: unknown) => {
-        if (controller.signal.aborted) return;
-        setErrorMessage(
-          error instanceof Error ? error.message : 'GitHub repositories could not be loaded.',
-        );
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) {
-          setIsLoading(false);
-        }
-      });
-
-    return () => controller.abort();
-  }, [reloadKey]);
+export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
+  repositories,
+  isLoading,
+  errorMessage,
+  onRetry,
+}) => {
 
   return (
     <section id="projects" className="py-24 relative overflow-hidden">
@@ -76,7 +62,7 @@ export const ProjectsSection: React.FC = () => {
             <p className="text-sm text-slate-200">{errorMessage}</p>
             <button
               type="button"
-              onClick={() => setReloadKey((key) => key + 1)}
+              onClick={onRetry}
               className="mt-4 inline-flex items-center gap-2 rounded-xl border border-white/[0.1] bg-white/[0.04] px-4 py-2.5 text-xs font-medium text-slate-200 transition-colors hover:bg-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
               <RefreshCw className="h-3.5 w-3.5" />
