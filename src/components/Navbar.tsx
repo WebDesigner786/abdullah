@@ -170,7 +170,7 @@ export const Navbar: React.FC = () => {
             {/* Wordmark (folds Home link) */}
             <a
               href="#hero"
-              aria-label="Muhammad Abdullah — Back to top"
+              aria-label="M. Abdullah — Back to top"
               className="group inline-flex min-h-[44px] items-center gap-2.5 rounded-pill pr-2 text-sm font-semibold tracking-tight text-[var(--text)] transition-colors hover:text-white"
             >
               <span

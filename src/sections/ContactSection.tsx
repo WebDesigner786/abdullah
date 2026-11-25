@@ -273,7 +273,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onNotify }) => {
                       href={profile.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={profile.label}
                       title={profile.name}
                       className="inline-flex h-11 min-w-[44px] items-center justify-center gap-2 rounded-md border border-[var(--border)] bg-[var(--bg)] px-3.5 text-sm text-[var(--text-muted)] transition-colors duration-[var(--dur-fast)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]"
                     >
