@@ -15,7 +15,7 @@ import {
   PERSONAL_INFO,
   TIMELINE_MILESTONES,
 } from '../data/portfolioData';
-import avatarImg from '../assets/abdullah.jpg';
+import avatarImg from '../assets/abdullah.webp';
 import { Section } from '../components/ui/Section';
 import { BentoCard, Card } from '../components/ui/Card';
 import { Badge } from '../components/ui/Badge';
