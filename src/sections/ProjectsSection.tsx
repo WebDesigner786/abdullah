@@ -5,7 +5,7 @@ import { ProjectCard } from '../components/ProjectCard';
 import { Section } from '../components/ui/Section';
 import { Button, ButtonLink } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
-import { GITHUB_USERNAME } from '../data/portfolioData';
+import { GITHUB_ACCOUNTS } from '../data/portfolioData';
 import { GitHubRepository } from '../types/portfolio';
 
 interface ProjectsSectionProps {
@@ -18,20 +18,40 @@ interface ProjectsSectionProps {
 /** Number of repositories shown in the bento grid before "Show all". */
 const FEATURED_COUNT = 6;
 
+const LG_SPAN_BY_ROW_COUNT: Record<number, string> = {
+  1: 'lg:col-span-12',
+  2: 'lg:col-span-6',
+  3: 'lg:col-span-4',
+};
+
 /**
- * Bento layout for the first six cards: one tall featured card with two
- * stacked beside it, then a row of three. The sixth card spans both columns
- * on the 2-column tablet grid so no row is left with a gap.
+ * Gap-free bento layout for up to six cards. Desktop: a tall featured card
+ * with two cards stacked beside it, then rows of three where the last row
+ * stretches to fill the width. Tablet (2 columns): the featured card spans
+ * both columns and a leftover final card does too.
  */
 const getBentoSpanClass = (index: number, total: number): string => {
+  const classes: string[] = [];
+
+  // Tablet
+  const isLastOdd = index === total - 1 && (total - 1) % 2 === 1;
+  classes.push(index === 0 || isLastOdd ? 'sm:col-span-2' : 'sm:col-span-1');
+
+  // Desktop
   if (index === 0) {
-    return total >= 3
-      ? 'sm:col-span-2 lg:col-span-7 lg:row-span-2'
-      : 'sm:col-span-2 lg:col-span-12';
+    if (total === 1) classes.push('lg:col-span-12');
+    else if (total === 2) classes.push('lg:col-span-7');
+    else classes.push('lg:col-span-7 lg:row-span-2');
+  } else if (index <= 2) {
+    classes.push('lg:col-span-5');
+  } else {
+    const remaining = total - 3;
+    const lastRowCount = remaining % 3 || 3;
+    const isInLastRow = index >= total - lastRowCount;
+    classes.push(LG_SPAN_BY_ROW_COUNT[isInLastRow ? lastRowCount : 3]);
   }
-  if (index === 1 || index === 2) return 'sm:col-span-1 lg:col-span-5';
-  if (index === total - 1 && total % 2 === 0) return 'sm:col-span-2 lg:col-span-4';
-  return 'sm:col-span-1 lg:col-span-4';
+
+  return classes.join(' ');
 };
 
 export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
@@ -49,21 +69,26 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
       id="projects"
       eyebrow="Featured Projects"
       title="What I’m Building"
-      description="Selected work, synced live from GitHub. Each card links to the source code, plus a Live link when the project is deployed."
+      description="My strongest work, picked automatically from GitHub. Projects are ranked on working deployments, documentation, commit history and activity, and only verified live demos get a Live link."
       headerRight={
-        <ButtonLink
-          href={`https://github.com/${GITHUB_USERNAME}?tab=repositories`}
-          external
-          variant="secondary"
-          size="sm"
-        >
-          <GithubIcon className="h-4 w-4" />
-          <span>github.com/{GITHUB_USERNAME}</span>
-          <ArrowUpRight
-            aria-hidden="true"
-            className="h-3.5 w-3.5 transition-transform duration-[var(--dur-fast)] group-hover:translate-x-0.5"
-          />
-        </ButtonLink>
+        <div className="flex flex-wrap gap-2">
+          {GITHUB_ACCOUNTS.map((account) => (
+            <ButtonLink
+              key={account}
+              href={`https://github.com/${account}?tab=repositories`}
+              external
+              variant="secondary"
+              size="sm"
+            >
+              <GithubIcon className="h-4 w-4" />
+              <span>{account}</span>
+              <ArrowUpRight
+                aria-hidden="true"
+                className="h-3.5 w-3.5 transition-transform duration-[var(--dur-fast)] group-hover:translate-x-0.5"
+              />
+            </ButtonLink>
+          ))}
+        </div>
       }
     >
       {errorMessage ? (
@@ -98,7 +123,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:gap-5">
             {featuredRepositories.map((repository, index) => (
               <ProjectCard
-                key={repository.id}
+                key={repository.full_name}
                 repository={repository}
                 index={index}
                 featured={index === 0}
@@ -116,7 +141,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
               >
                   {moreRepositories.map((repository, index) => (
                     <ProjectCard
-                      key={repository.id}
+                      key={repository.full_name}
                       repository={repository}
                       index={index}
                     />
@@ -150,13 +175,13 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
       ) : (
         <Card className="p-8 text-center">
           <p className="text-sm text-[var(--text-muted)]">
-            There are no public, non-fork repositories to show yet.
+            No projects meet the showcase bar yet. Browse everything on GitHub.
           </p>
         </Card>
       )}
 
       <p className="type-mono mt-8 text-xs text-[var(--text-muted)]">
-        Forks and test repositories are excluded. Live links come from each repository’s GitHub website field or deployment links in its README.
+        Forks, coursework, experiments and repositories without working code or documentation are left out. The full list is on GitHub.
       </p>
     </Section>
   );

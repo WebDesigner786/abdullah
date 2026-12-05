@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Clock3 } from 'lucide-react';
 import { GithubIcon } from './BrandIcons';
-import { REPOSITORY_WEBSITE_OVERRIDES, getRepositoryDisplayName } from '../data/portfolioData';
+import { GITHUB_USERNAME, getRepositoryDisplayName } from '../data/portfolioData';
 import { GitHubRepository, GitHubRepositoryDetails } from '../types/portfolio';
 import { BentoCard } from './ui/Card';
 import { Badge } from './ui/Badge';
@@ -21,12 +21,8 @@ const getSafeWebsiteUrl = (value: string | null): string | null => {
   try {
     const url = new URL(value.includes('://') ? value : `https://${value}`);
     if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
-    if (
-      url.hostname.toLowerCase() === 'github.com' &&
-      url.pathname.replace(/\/+$/, '').toLowerCase() === '/webdesigner786'
-    ) {
-      return null;
-    }
+    // A link back to GitHub is not a deployment.
+    if (url.hostname.toLowerCase() === 'github.com') return null;
 
     return url.toString();
   } catch {
@@ -67,7 +63,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
 
       try {
         const response = await fetch(
-          `/api/repo-summary?repo=${encodeURIComponent(repository.name)}`,
+          `/api/repo-summary?owner=${encodeURIComponent(repository.owner ?? GITHUB_USERNAME)}&repo=${encodeURIComponent(repository.name)}`,
           { signal: controller.signal },
         );
 
@@ -105,17 +101,12 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
       observer.disconnect();
       controller.abort();
     };
-  }, [details, repository.name]);
+  }, [details, repository.name, repository.owner]);
 
-  const homepage =
-    getSafeWebsiteUrl(repository.homepage) ??
-    getSafeWebsiteUrl(REPOSITORY_WEBSITE_OVERRIDES[repository.name] ?? null);
-  const deploymentUrls = [
-    ...new Set(
-      [homepage, ...(details?.deploymentUrls ?? [])].filter((url): url is string => Boolean(url)),
-    ),
-  ];
-  const liveUrl = deploymentUrls[0] ?? null;
+  // Live links come only from the repository's website field. From
+  // /api/repositories that field is already verified to respond; README links
+  // are not checked, so they never produce a Live badge.
+  const liveUrl = getSafeWebsiteUrl(repository.homepage);
   const description =
     details?.summary ??
     repository.description ??
@@ -196,25 +187,6 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                 <Badge key={tag} variant="neutral">
                   {tag}
                 </Badge>
-              ))}
-            </div>
-          )}
-
-          {/* Extra recognized deployment links if multiple exist */}
-          {deploymentUrls.length > 1 && (
-            <div className="mt-4 flex flex-wrap gap-3">
-              {deploymentUrls.slice(1, 3).map((url) => (
-                <a
-                  key={url}
-                  href={url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="type-mono inline-flex items-center gap-1 text-[var(--text-muted)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:text-[var(--text)] hover:decoration-[var(--accent)]"
-                >
-                  <span>{new URL(url).hostname}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span className="visually-hidden"> (opens in new tab)</span>
-                </a>
               ))}
             </div>
           )}

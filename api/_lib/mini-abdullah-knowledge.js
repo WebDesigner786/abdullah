@@ -34,6 +34,7 @@ export const miniAbdullahKnowledge = {
   links: {
     portfolio: 'https://www.m-abdullah.me/',
     github: 'https://github.com/WebDesigner786',
+    secondaryGithub: 'https://github.com/itxmeabdullah',
     linkedin: 'https://www.linkedin.com/in/muhammad-abdullah-97020624b/',
     x: 'https://x.com/WebDesigners786',
     email: 'webmasterskp338@gmail.com',
