@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   AlertCircle,
   ArrowUpRight,
@@ -26,6 +26,32 @@ interface FieldErrors {
   email?: string;
   message?: string;
 }
+
+/** Copies text, falling back to a hidden textarea where the async Clipboard API is unavailable. */
+const copyText = async (text: string): Promise<boolean> => {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    // fall through to the legacy path
+  }
+  try {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.select();
+    const ok = document.execCommand('copy');
+    textarea.remove();
+    return ok;
+  } catch {
+    return false;
+  }
+};
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -84,14 +110,22 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onNotify }) => {
   const emailInputRef = useRef<HTMLInputElement | null>(null);
   const messageInputRef = useRef<HTMLTextAreaElement | null>(null);
 
+  const copiedTimerRef = useRef<number | null>(null);
+  useEffect(
+    () => () => {
+      if (copiedTimerRef.current !== null) window.clearTimeout(copiedTimerRef.current);
+    },
+    [],
+  );
+
   const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(primaryEmail);
+    if (await copyText(primaryEmail)) {
       setEmailCopied(true);
       onNotify('Email copied to clipboard', 'success');
-      window.setTimeout(() => setEmailCopied(false), 2500);
-    } catch {
-      onNotify('Unable to access clipboard. Use Send Email instead.', 'error');
+      if (copiedTimerRef.current !== null) window.clearTimeout(copiedTimerRef.current);
+      copiedTimerRef.current = window.setTimeout(() => setEmailCopied(false), 2500);
+    } else {
+      onNotify(`Couldn’t copy automatically. The address is ${primaryEmail}`, 'error');
     }
   };
 
@@ -194,8 +228,15 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onNotify }) => {
                   Whether you want to talk about software engineering, AI/SaaS products, internships, or hackathons, pick the fastest channel below.
                 </p>
 
-                {/* Primary one-click actions (no raw phone/emails displayed in text) */}
-                <div className="mt-6 flex flex-col gap-3 sm:flex-row lg:flex-col">
+                <a
+                  href={`mailto:${primaryEmail}`}
+                  className="type-mono mt-5 inline-block break-all text-[var(--text)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--accent)]"
+                >
+                  {primaryEmail}
+                </a>
+
+                {/* Primary one-click actions */}
+                <div className="mt-5 flex flex-col gap-3 sm:flex-row lg:flex-col">
                   <Button
                     variant="primary"
                     size="lg"
@@ -237,16 +278,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onNotify }) => {
 
                 {/* Direct mailto shortcuts without rendering multiple emails in plain text */}
                 <div className="mt-4 flex flex-wrap gap-2">
-                  <ButtonLink
-                    href={`mailto:${primaryEmail}`}
-                    variant="ghost"
-                    size="sm"
-                    className="border border-[var(--border)]"
-                  >
-                    <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Open mail app</span>
-                  </ButtonLink>
-
                   {academicEmailUrl && (
                     <ButtonLink
                       href={academicEmailUrl}

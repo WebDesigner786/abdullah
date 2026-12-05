@@ -15,7 +15,6 @@ export const Navbar: React.FC = () => {
   const sheetRef = useRef<HTMLDivElement | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
-  const navRef = useRef<HTMLElement | null>(null);
 
   // Scroll direction hide/show + 8px glass border threshold
   useEffect(() => {
@@ -42,64 +41,39 @@ export const Navbar: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [mobileMenuOpen]);
 
-  // Scrollspy: native CSS scroll-target-group where supported + IntersectionObserver fallback
+  // Scrollspy: the active link is the last section whose top has crossed
+  // 35% of the viewport. Cleared while the hero is in view.
   useEffect(() => {
-    const supportsScrollTargetGroup =
-      typeof CSS !== 'undefined' && CSS.supports('scroll-target-group: auto');
-
-    if (supportsScrollTargetGroup) {
-      const syncNativeTargetCurrent = () => {
-        const currentLink = navRef.current?.querySelector<HTMLAnchorElement>('a:target-current');
-        const currentId = currentLink?.getAttribute('href')?.replace('#', '') ?? '';
-        setActiveSection(currentId);
-      };
-
-      syncNativeTargetCurrent();
-      document.addEventListener('scrollend', syncNativeTargetCurrent, { passive: true });
-      window.addEventListener('hashchange', syncNativeTargetCurrent);
-      return () => {
-        document.removeEventListener('scrollend', syncNativeTargetCurrent);
-        window.removeEventListener('hashchange', syncNativeTargetCurrent);
-      };
-    }
-
     const sectionIds = NAVIGATION_LINKS.map((link) => link.href.replace('#', ''));
-    const visibleMap = new Map<string, number>();
+    let frame: number | null = null;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            visibleMap.set(entry.target.id, entry.intersectionRatio);
-          } else {
-            visibleMap.delete(entry.target.id);
-          }
-        });
+    const update = () => {
+      frame = null;
+      const probeLine = window.innerHeight * 0.35;
+      let current = '';
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= probeLine) current = id;
+      }
+      // At the very bottom, the last section may never cross the probe line.
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (atBottom && window.scrollY > 0) current = sectionIds[sectionIds.length - 1];
+      setActiveSection(current);
+    };
 
-        if (window.scrollY < 160) {
-          setActiveSection('');
-          return;
-        }
+    const schedule = () => {
+      if (frame === null) frame = requestAnimationFrame(update);
+    };
 
-        for (const id of sectionIds) {
-          if (visibleMap.has(id)) {
-            setActiveSection(id);
-            return;
-          }
-        }
-      },
-      {
-        rootMargin: '-25% 0px -55% 0px',
-        threshold: [0, 0.25, 0.5],
-      },
-    );
-
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-
-    return () => observer.disconnect();
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    return () => {
+      if (frame !== null) cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
   }, []);
 
   const closeDrawer = useCallback((restoreFocus = true) => {
@@ -184,9 +158,8 @@ export const Navbar: React.FC = () => {
 
             {/* Primary Navigation (4 links) */}
             <nav
-              ref={navRef}
               aria-label="Primary"
-              className="scrollspy-nav hidden items-center gap-1 md:flex"
+              className="hidden items-center gap-1 md:flex"
             >
               {NAVIGATION_LINKS.map((link) => {
                 const targetId = link.href.replace('#', '');
@@ -196,16 +169,16 @@ export const Navbar: React.FC = () => {
                   <a
                     key={link.name}
                     href={link.href}
-                    aria-current={isActive ? 'true' : undefined}
-                    className={`scrollspy-link relative inline-flex min-h-[40px] items-center gap-2 rounded-pill px-3.5 py-2 text-sm font-medium transition-colors duration-[var(--dur-fast)] ${
+                    aria-current={isActive ? 'location' : undefined}
+                    className={`relative inline-flex min-h-[40px] items-center gap-2 rounded-pill px-3.5 py-2 text-sm font-medium transition-colors duration-[var(--dur-fast)] ${
                       isActive
-                        ? 'target-current text-[var(--text)]'
+                        ? 'text-[var(--text)]'
                         : 'text-[var(--text-muted)] hover:text-[var(--text)]'
                     }`}
                   >
                     <span
                       aria-hidden="true"
-                      className={`scrollspy-dot h-1.5 w-1.5 rounded-full bg-[var(--accent)] transition-[opacity,transform] duration-[var(--dur-fast)] ${
+                      className={`h-1.5 w-1.5 rounded-full bg-[var(--accent)] transition-[opacity,transform] duration-[var(--dur-fast)] ${
                         isActive ? 'scale-100 opacity-100' : 'scale-0 opacity-0'
                       }`}
                     />
@@ -295,7 +268,7 @@ export const Navbar: React.FC = () => {
                       key={link.name}
                       href={link.href}
                       onClick={() => closeDrawer(false)}
-                      aria-current={isActive ? 'true' : undefined}
+                      aria-current={isActive ? 'location' : undefined}
                       className={`flex min-h-[48px] items-center justify-between rounded-md px-4 text-base font-medium transition-colors ${
                         isActive
                           ? 'border border-[var(--border-strong)] bg-[var(--surface-2)] text-[var(--text)]'

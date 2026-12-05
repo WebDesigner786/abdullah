@@ -286,20 +286,6 @@ body {
   -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 45%, transparent 100%);
 }
 
-/* Scrollspy native CSS support + fallback class via :is() */
-.scrollspy-nav {
-  scroll-target-group: auto;
-}
-
-.scrollspy-link:is(:target-current, .target-current) {
-  color: var(--text);
-}
-
-.scrollspy-link:is(:target-current, .target-current) .scrollspy-dot {
-  opacity: 1;
-  transform: scale(1);
-}
-
 /* Status pulse dot */
 @keyframes status-pulse {
   0%, 100% {

@@ -5,6 +5,8 @@ import { MiniAbdullahAvatar } from './MiniAbdullahAvatar';
 import type { MiniAbdullahExpression } from './MiniAbdullahAvatar';
 
 const MAX_CHAT_MESSAGE_LENGTH = 1600;
+const CHAT_TIMEOUT_MS = 30000;
+const DEFAULT_CHAT_ERROR = 'Mini Abdullah couldn’t answer just now. Please try again.';
 
 const getMessageExpression = (text: string): MiniAbdullahExpression => {
   if (/\b(thanks?|thank you|awesome|great|love|amazing|well done|congrats|happy)\b/i.test(text)) {
@@ -80,6 +82,16 @@ export const MiniAbdullahChat: React.FC = () => {
   const toggleButtonRef = useRef<HTMLButtonElement | null>(null);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
   const prefersReducedMotion = useReducedMotion();
+  const abortRef = useRef<AbortController | null>(null);
+  const isMountedRef = useRef(true);
+
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+      abortRef.current?.abort();
+    };
+  }, []);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -141,16 +153,23 @@ export const MiniAbdullahChat: React.FC = () => {
     if (boundedHistory[0]?.role === 'model') boundedHistory.shift();
     const conversation = [...boundedHistory, { role: 'user' as const, text }];
 
+    const controller = new AbortController();
+    abortRef.current = controller;
+    const timeoutId = window.setTimeout(() => controller.abort(), CHAT_TIMEOUT_MS);
+
     try {
       const response = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ messages: conversation }),
+        signal: controller.signal,
       });
 
-      const result: ChatResponse = await response.json();
+      // Timeouts, gateway errors and missing local API routes return non-JSON bodies.
+      const isJson = (response.headers.get('content-type') ?? '').includes('application/json');
+      const result: ChatResponse = isJson ? await response.json().catch(() => ({})) : {};
       if (!response.ok || !result.reply) {
-        throw new Error(result.error || 'Mini Abdullah couldn’t answer just now. Please try again.');
+        throw new Error(result.error || DEFAULT_CHAT_ERROR);
       }
 
       setMessages((currentMessages) => [
@@ -159,15 +178,21 @@ export const MiniAbdullahChat: React.FC = () => {
       ]);
       setExpression(replyExpression === 'empathetic' ? 'empathetic' : 'happy');
     } catch (error) {
+      if (!isMountedRef.current) return;
+      const timedOut = error instanceof DOMException && error.name === 'AbortError';
       setErrorMessage(
-        error instanceof Error
-          ? error.message
-          : 'Mini Abdullah couldn’t answer just now. Please try again.',
+        timedOut
+          ? 'That took too long to answer. Please try again.'
+          : error instanceof Error && error.message
+            ? error.message
+            : DEFAULT_CHAT_ERROR,
       );
       setFailedPrompt(text);
       setExpression('empathetic');
     } finally {
+      window.clearTimeout(timeoutId);
       window.clearTimeout(thinkingTimer);
+      if (abortRef.current === controller) abortRef.current = null;
       sendingRef.current = false;
       setIsSending(false);
     }
@@ -381,7 +406,7 @@ export const MiniAbdullahChat: React.FC = () => {
         aria-expanded={isOpen}
         aria-controls="mini-abdullah-chat-panel"
         aria-label={isOpen ? 'Mini Abdullah — Close chat' : 'Mini Abdullah — Open chat'}
-        className="group flex min-h-[48px] items-center gap-2.5 rounded-pill border border-[var(--border-strong)] bg-[var(--surface-2)] py-1.5 pl-1.5 pr-4 text-left shadow-xl shadow-black/50 transition-[background-color,border-color,transform] duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:border-[rgba(34,211,238,0.4)] active:scale-[0.97]"
+        className="group flex min-h-[48px] items-center gap-2.5 rounded-pill border border-[var(--border-strong)] bg-[var(--surface-2)] p-1.5 text-left sm:pr-4 shadow-xl shadow-black/50 transition-[background-color,border-color,transform] duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:border-[rgba(34,211,238,0.4)] active:scale-[0.97]"
       >
         <span className="relative block h-10 w-10 shrink-0 overflow-hidden rounded-full border border-[var(--border-strong)] bg-[var(--bg)]">
           <MiniAbdullahAvatar expression="friendly" className="h-full w-full" />
@@ -390,7 +415,7 @@ export const MiniAbdullahChat: React.FC = () => {
             className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-[var(--surface-2)] bg-[var(--success)]"
           />
         </span>
-        <span className="flex flex-col">
+        <span className="hidden flex-col sm:flex">
           <span className="text-xs font-semibold text-[var(--text)]">Mini Abdullah</span>
           <span aria-hidden="true" className="mt-0.5 flex items-center gap-1 text-xs text-[var(--text-muted)]">
             <MessageCircle className="h-3 w-3 text-[var(--accent)]" aria-hidden="true" />
@@ -399,7 +424,7 @@ export const MiniAbdullahChat: React.FC = () => {
         </span>
         <ArrowUpRight
           aria-hidden="true"
-          className="ml-0.5 h-3.5 w-3.5 text-[var(--text-muted)] transition-transform duration-[var(--dur-fast)] group-hover:translate-x-0.5 group-hover:text-[var(--text)]"
+          className="ml-0.5 hidden h-3.5 w-3.5 text-[var(--text-muted)] transition-transform sm:block duration-[var(--dur-fast)] group-hover:translate-x-0.5 group-hover:text-[var(--text)]"
         />
       </button>
     </div>
