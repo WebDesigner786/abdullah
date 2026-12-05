@@ -1,4 +1,4 @@
-import React, { useCallback, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './sections/HeroSection';
@@ -17,6 +17,35 @@ export const App: React.FC = () => {
   const [isToastVisible, setIsToastVisible] = useState(false);
   const toastTimerRef = useRef<number | null>(null);
   const githubRepos = useGitHubRepositories();
+  const userScrolledRef = useRef(false);
+
+  // The browser tries to jump to a URL hash (e.g. /#contact) before React has
+  // rendered, so it lands at the top. Scroll once the sections exist, and again
+  // after the project grid finishes loading and shifts the layout, unless the
+  // visitor has already started scrolling themselves.
+  useEffect(() => {
+    const markScrolled = () => {
+      userScrolledRef.current = true;
+    };
+    window.addEventListener('wheel', markScrolled, { passive: true, once: true });
+    window.addEventListener('touchmove', markScrolled, { passive: true, once: true });
+    window.addEventListener('keydown', markScrolled, { once: true });
+    return () => {
+      window.removeEventListener('wheel', markScrolled);
+      window.removeEventListener('touchmove', markScrolled);
+      window.removeEventListener('keydown', markScrolled);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (userScrolledRef.current) return;
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    const frame = requestAnimationFrame(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'auto', block: 'start' });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [githubRepos.isLoading]);
 
   const showToast = useCallback((message: string, variant: ToastVariant = 'success') => {
     setToastMessage(message);

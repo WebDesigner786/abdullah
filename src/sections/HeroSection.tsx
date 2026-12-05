@@ -108,12 +108,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ repositoryCount }) => 
               ))}
 
               {typeof repositoryCount === 'number' && repositoryCount > 0 && (
-                <>
-                  <span
-                    aria-hidden="true"
-                    className="hidden h-3.5 w-px bg-[var(--border-strong)] sm:inline-block"
-                  />
-                  <a
+                <a
                     href="#projects"
                     className="type-mono inline-flex items-center gap-1.5 text-[var(--text)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--accent)]"
                   >
@@ -122,8 +117,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ repositoryCount }) => 
                       className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]"
                     />
                     {repositoryCount} public {repositoryCount === 1 ? 'repository' : 'repositories'}
-                  </a>
-                </>
+                </a>
               )}
             </div>
           </div>

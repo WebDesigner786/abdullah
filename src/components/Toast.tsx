@@ -20,7 +20,7 @@ export const Toast: React.FC<ToastProps> = ({
 
   return (
     <div
-      className="pointer-events-none fixed bottom-6 left-5 z-50 sm:left-6"
+      className="pointer-events-none fixed inset-x-4 bottom-24 z-[70] flex justify-center sm:inset-x-auto sm:bottom-6 sm:left-6 sm:justify-start"
       role="status"
       aria-live="polite"
       aria-atomic="true"
