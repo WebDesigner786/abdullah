@@ -13,6 +13,91 @@ export const REPOSITORY_WEBSITE_OVERRIDES: Record<string, string> = {
   'ab-hogi-parhai': 'https://ab-hogi-parhai.netlify.app/',
 };
 
+/**
+ * Repositories shown first, in this order. The first entry becomes the large
+ * featured card. Names are matched case-insensitively; missing names are skipped.
+ */
+export const FEATURED_REPOSITORIES = [
+  'ab-hogi-parhai',
+  'wasooli',
+  'signalmend',
+  'findost-ai',
+  'hooklabs-ai',
+  'nust-concordia-app',
+];
+
+/** Display names for repositories whose slug doesn't read well as a title. */
+export const REPOSITORY_DISPLAY_NAMES: Record<string, string> = {
+  'ab-hogi-parhai': 'Ab Hogi Parhai',
+  wasooli: 'Wasooli',
+  signalmend: 'SignalMend',
+  'findost-ai': 'FinDost AI',
+  'hooklabs-ai': 'HookLabs AI',
+  'nust-concordia-app': 'NUST Concordia',
+  'WebDesigner786.github.io': 'WebDesigner786.github.io',
+};
+
+const UPPERCASE_WORDS = new Set(['ai', 'api', 'nust', 'seecs', 'hms', 'ict', 'ui', 'ux', 'saas', 'css', 'html']);
+
+/** Turns a repository slug such as "python-learning-journey" into "Python Learning Journey". */
+export const getRepositoryDisplayName = (name: string): string => {
+  const override = REPOSITORY_DISPLAY_NAMES[name];
+  if (override) return override;
+  return name
+    .split(/[-_\s]+/)
+    .filter(Boolean)
+    .map((word) => {
+      if (UPPERCASE_WORDS.has(word.toLowerCase())) return word.toUpperCase();
+      if (/[A-Z]/.test(word.slice(1))) return word; // keep existing camel/Pascal case
+      return word.charAt(0).toUpperCase() + word.slice(1);
+    })
+    .join(' ');
+};
+
+/** Repositories that should never appear in the portfolio (tests, profile config). */
+export const HIDDEN_REPOSITORIES = ['autopilot-live-test', 'WebDesigner786'];
+
+const THROWAWAY_DESCRIPTION_PATTERN = /\b(throwaway|temporary test|test repo(sitory)?)\b/i;
+
+const isListedRepository = (repository: GitHubRepository): boolean => {
+  const name = repository.name.toLowerCase();
+  if (repository.fork) return false;
+  if (HIDDEN_REPOSITORIES.some((hidden) => hidden.toLowerCase() === name)) return false;
+  if (repository.description && THROWAWAY_DESCRIPTION_PATTERN.test(repository.description)) {
+    return false;
+  }
+  return true;
+};
+
+const getTimestamp = (value: string | null): number => {
+  const time = value ? Date.parse(value) : NaN;
+  return Number.isNaN(time) ? 0 : time;
+};
+
+/**
+ * Filters out non-portfolio repositories and orders the rest: featured
+ * repositories first, then ones with a website, then by most recent push.
+ */
+export const curateRepositories = (repositories: GitHubRepository[]): GitHubRepository[] => {
+  const featuredOrder = FEATURED_REPOSITORIES.map((name) => name.toLowerCase());
+  const rank = (repository: GitHubRepository): number => {
+    const featuredIndex = featuredOrder.indexOf(repository.name.toLowerCase());
+    if (featuredIndex !== -1) return featuredIndex;
+    const hasWebsite =
+      Boolean(repository.homepage) || Boolean(REPOSITORY_WEBSITE_OVERRIDES[repository.name]);
+    return featuredOrder.length + (hasWebsite ? 0 : 1);
+  };
+
+  return repositories
+    .filter(isListedRepository)
+    .sort(
+      (a, b) =>
+        rank(a) - rank(b) ||
+        Number(a.archived) - Number(b.archived) ||
+        getTimestamp(b.pushed_at) - getTimestamp(a.pushed_at),
+    );
+};
+
 export const fetchGitHubRepositories = async (
   signal?: AbortSignal,
 ): Promise<GitHubRepository[]> => {
@@ -40,10 +125,13 @@ export const fetchGitHubRepositories = async (
     }
 
     const pageRepositories: GitHubRepository[] = await response.json();
-    repositories.push(...pageRepositories.filter((repository) => !repository.fork));
+    if (!Array.isArray(pageRepositories)) {
+      throw new Error('GitHub returned an unexpected response. Please try again.');
+    }
+    repositories.push(...pageRepositories);
 
     if (pageRepositories.length < 100) {
-      return repositories;
+      return curateRepositories(repositories);
     }
 
     page += 1;

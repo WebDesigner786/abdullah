@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Clock3 } from 'lucide-react';
 import { GithubIcon } from './BrandIcons';
-import { REPOSITORY_WEBSITE_OVERRIDES } from '../data/portfolioData';
+import { REPOSITORY_WEBSITE_OVERRIDES, getRepositoryDisplayName } from '../data/portfolioData';
 import { GitHubRepository, GitHubRepositoryDetails } from '../types/portfolio';
 import { BentoCard } from './ui/Card';
 import { Badge } from './ui/Badge';
@@ -123,6 +123,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
       ? 'Loading project summary…'
       : `Public${repository.language ? ` ${repository.language}` : ''} repository on GitHub.`);
   const updatedDate = formatUpdatedDate(repository.pushed_at);
+  const displayName = getRepositoryDisplayName(repository.name);
+  const liveHostname = liveUrl ? new URL(liveUrl).hostname.replace(/^www\./, '') : null;
 
   const stackTags = [
     ...(repository.language ? [repository.language] : []),
@@ -137,11 +139,11 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
       <BentoCard
         as="article"
         innerRef={cardRef}
-        className={`flex h-full flex-col justify-between ${
+        className={`flex h-full flex-col ${
           featured ? 'p-7 lg:p-9' : 'p-6'
         }`}
       >
-        <div>
+        <div className={featured ? '' : 'flex-1'}>
           {/* Top metadata row: Live badge ONLY when liveUrl exists */}
           <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
@@ -173,7 +175,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                 : 'type-h3'
             }`}
           >
-            {repository.name}
+            {displayName}
           </h3>
 
           {/* Description (existing text, trimmed via CSS line-clamp) */}
@@ -199,7 +201,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           )}
 
           {/* Extra recognized deployment links if multiple exist */}
-          {details && deploymentUrls.length > 1 && (
+          {deploymentUrls.length > 1 && (
             <div className="mt-4 flex flex-wrap gap-3">
               {deploymentUrls.slice(1, 3).map((url) => (
                 <a
@@ -218,6 +220,28 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           )}
         </div>
 
+        {/* Featured preview strip: fills the tall card with the deployment address */}
+        {featured && (
+          <div
+            aria-hidden="true"
+            className="mt-6 hidden min-h-[120px] flex-1 flex-col overflow-hidden rounded-md border border-[var(--border)] bg-[var(--bg)] lg:flex"
+          >
+            <div className="flex items-center gap-1.5 border-b border-[var(--border)] px-3 py-2">
+              <span className="h-2 w-2 rounded-full bg-[var(--border-strong)]" />
+              <span className="h-2 w-2 rounded-full bg-[var(--border-strong)]" />
+              <span className="h-2 w-2 rounded-full bg-[var(--border-strong)]" />
+              <span className="type-mono ml-2 truncate text-xs text-[var(--text-faint)]">
+                {liveHostname ?? `github.com/${repository.full_name}`}
+              </span>
+            </div>
+            <div className="hero-grid-bg relative flex flex-1 items-center justify-center p-6">
+              <span className="select-none text-center text-[clamp(1.75rem,1rem+2vw,2.75rem)] font-semibold tracking-tight text-[var(--text-faint)]">
+                {displayName}
+              </span>
+            </div>
+          </div>
+        )}
+
         {/* Direct Actions: Live (only if URL exists) + GitHub */}
         <div className="mt-6 flex flex-wrap items-center gap-2.5 border-t border-[var(--border)] pt-5">
           {liveUrl && (
@@ -228,6 +252,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
               size="sm"
             >
               <span>Live</span>
+              <span className="visually-hidden"> site for {displayName}</span>
               <ArrowUpRight
                 aria-hidden="true"
                 className="h-3.5 w-3.5 transition-transform duration-[var(--dur-fast)] ease-[var(--ease-out)] group-hover:translate-x-0.5"
@@ -242,6 +267,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           >
             <GithubIcon className="h-3.5 w-3.5" />
             <span>GitHub</span>
+            <span className="visually-hidden"> source for {displayName}</span>
           </ButtonLink>
         </div>
       </BentoCard>
