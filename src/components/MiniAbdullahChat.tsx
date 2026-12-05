@@ -1,5 +1,5 @@
 import React, { FormEvent, KeyboardEvent, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, MessageCircle, RotateCcw, Send, X } from 'lucide-react';
 import { MiniAbdullahAvatar } from './MiniAbdullahAvatar';
 import type { MiniAbdullahExpression } from './MiniAbdullahAvatar';
@@ -229,7 +229,7 @@ export const MiniAbdullahChat: React.FC = () => {
     <div className="fixed bottom-5 right-4 z-[60] sm:bottom-6 sm:right-6">
       <AnimatePresence>
         {isOpen && (
-          <motion.section
+          <m.section
             initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
             animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
@@ -395,7 +395,7 @@ export const MiniAbdullahChat: React.FC = () => {
                 <span className="type-mono text-xs">{input.length}/{MAX_CHAT_MESSAGE_LENGTH}</span>
               </div>
             </div>
-          </motion.section>
+          </m.section>
         )}
       </AnimatePresence>
 

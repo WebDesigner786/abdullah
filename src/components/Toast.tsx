@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { m, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { CheckCircle2, AlertCircle } from 'lucide-react';
 
 export type ToastVariant = 'success' | 'error';
@@ -27,7 +27,7 @@ export const Toast: React.FC<ToastProps> = ({
     >
       <AnimatePresence>
         {isVisible && message && (
-          <motion.div
+          <m.div
             initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
             animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
@@ -51,7 +51,7 @@ export const Toast: React.FC<ToastProps> = ({
             <p className="text-sm font-medium leading-snug text-[var(--text)]">
               {message}
             </p>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>

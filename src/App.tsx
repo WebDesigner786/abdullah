@@ -1,5 +1,5 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { MotionConfig } from 'framer-motion';
+import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
+import { LazyMotion, MotionConfig, domAnimation } from 'framer-motion';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './sections/HeroSection';
 import { ProjectsSection } from './sections/ProjectsSection';
@@ -8,8 +8,12 @@ import { SkillsSection } from './sections/SkillsSection';
 import { ContactSection } from './sections/ContactSection';
 import { Footer } from './components/Footer';
 import { Toast, ToastVariant } from './components/Toast';
-import { MiniAbdullahChat } from './components/MiniAbdullahChat';
 import { useGitHubRepositories } from './hooks/useGitHubRepositories';
+
+// The chat widget isn't needed for first paint; load it as a separate chunk.
+const MiniAbdullahChat = lazy(() =>
+  import('./components/MiniAbdullahChat').then((module) => ({ default: module.MiniAbdullahChat })),
+);
 
 export const App: React.FC = () => {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -60,44 +64,48 @@ export const App: React.FC = () => {
   }, []);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-[var(--bg)] text-[var(--text)]">
-        <a href="#main" className="skip-link">
-          Skip to content
-        </a>
+    <LazyMotion features={domAnimation} strict>
+      <MotionConfig reducedMotion="user">
+        <div className="relative min-h-screen bg-[var(--bg)] text-[var(--text)]">
+          <a href="#main" className="skip-link">
+            Skip to content
+          </a>
 
-        <Navbar />
+          <Navbar />
 
-        <main id="main" tabIndex={-1} className="outline-none">
-          <HeroSection
-            repositoryCount={
-              !githubRepos.isLoading && !githubRepos.errorMessage
-                ? githubRepos.repositories.length
-                : null
-            }
+          <main id="main" tabIndex={-1} className="outline-none">
+            <HeroSection
+              repositoryCount={
+                !githubRepos.isLoading && !githubRepos.errorMessage
+                  ? githubRepos.repositories.length
+                  : null
+              }
+            />
+            <ProjectsSection
+              repositories={githubRepos.repositories}
+              isLoading={githubRepos.isLoading}
+              errorMessage={githubRepos.errorMessage}
+              onRetry={githubRepos.retry}
+            />
+            <AboutSection />
+            <SkillsSection />
+            <ContactSection onNotify={showToast} />
+          </main>
+
+          <Footer />
+
+          <Toast
+            message={toastMessage}
+            variant={toastVariant}
+            isVisible={isToastVisible}
           />
-          <ProjectsSection
-            repositories={githubRepos.repositories}
-            isLoading={githubRepos.isLoading}
-            errorMessage={githubRepos.errorMessage}
-            onRetry={githubRepos.retry}
-          />
-          <AboutSection />
-          <SkillsSection />
-          <ContactSection onNotify={showToast} />
-        </main>
 
-        <Footer />
-
-        <Toast
-          message={toastMessage}
-          variant={toastVariant}
-          isVisible={isToastVisible}
-        />
-
-        <MiniAbdullahChat />
-      </div>
-    </MotionConfig>
+          <Suspense fallback={null}>
+            <MiniAbdullahChat />
+          </Suspense>
+        </div>
+      </MotionConfig>
+    </LazyMotion>
   );
 };
 
