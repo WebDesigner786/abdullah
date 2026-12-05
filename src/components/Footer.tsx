@@ -96,7 +96,7 @@ export const Footer: React.FC = () => {
 
         <div className="mt-8 flex flex-col items-start justify-between gap-2 border-t border-[var(--border)] pt-6 sm:flex-row sm:items-center">
           <p className="type-mono text-xs text-[var(--text-muted)]">
-            © 2026 {PERSONAL_INFO.name}. All rights reserved.
+            © {new Date().getFullYear()} {PERSONAL_INFO.name}. All rights reserved.
           </p>
           <p className="type-mono text-xs text-[var(--text-muted)]">
             Islamabad, Pakistan
