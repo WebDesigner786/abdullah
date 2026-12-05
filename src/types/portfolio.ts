@@ -1,6 +1,8 @@
 export interface GitHubRepository {
-  id: number;
+  id: number | string;
   name: string;
+  /** Account login that owns the repository. */
+  owner?: string;
   full_name: string;
   html_url: string;
   description: string | null;
@@ -11,6 +13,12 @@ export interface GitHubRepository {
   fork: boolean;
   created_at: string;
   pushed_at: string | null;
+  /** Repository size in KB (GitHub REST only). */
+  size?: number;
+  /** True when `homepage` was checked and answered successfully (from /api/repositories). */
+  live_verified?: boolean;
+  /** Quality score from /api/repositories. */
+  score?: number;
 }
 
 export type RepositorySummaryStatus = 'ready' | 'fallback';

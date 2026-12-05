@@ -1,6 +1,7 @@
 import {
   GEMINI_MODEL,
   GITHUB_USERNAME,
+  findAccount,
   getGeminiText,
   getGitHubHeaders,
   isListedRepository,
@@ -153,9 +154,9 @@ const getFallbackSummary = (repository, readme) => {
   return `A public${language} software repository. Visit the source repository for implementation details.`;
 };
 
-const fetchReadme = async (repoName) => {
+const fetchReadme = async (owner, repoName) => {
   const response = await fetch(
-    `https://api.github.com/repos/${GITHUB_USERNAME}/${encodeURIComponent(repoName)}/readme`,
+    `https://api.github.com/repos/${owner}/${encodeURIComponent(repoName)}/readme`,
     {
       headers: getGitHubHeaders('application/vnd.github.raw+json'),
       signal: AbortSignal.timeout(GITHUB_TIMEOUT_MS),
@@ -260,7 +261,12 @@ export default async function handler(request, response) {
     return sendError(response, 400, 'Provide a valid public repository name.');
   }
 
-  const cacheKey = repoName.toLowerCase();
+  const owner = request.query.owner === undefined ? GITHUB_USERNAME : findAccount(request.query.owner);
+  if (!owner) {
+    return sendError(response, 400, 'Provide a valid repository owner.');
+  }
+
+  const cacheKey = `${owner}/${repoName}`.toLowerCase();
   const cached = readMemoryCache(cacheKey);
   if (cached) {
     response.setHeader('Cache-Control', RESPONSE_CACHE);
@@ -270,7 +276,7 @@ export default async function handler(request, response) {
   let repository;
   try {
     const repositoryResponse = await fetch(
-      `https://api.github.com/repos/${GITHUB_USERNAME}/${encodeURIComponent(repoName)}`,
+      `https://api.github.com/repos/${owner}/${encodeURIComponent(repoName)}`,
       {
         headers: getGitHubHeaders(),
         signal: AbortSignal.timeout(GITHUB_TIMEOUT_MS),
@@ -292,7 +298,7 @@ export default async function handler(request, response) {
   }
 
   if (
-    repository.owner?.login?.toLowerCase() !== GITHUB_USERNAME.toLowerCase() ||
+    repository.owner?.login?.toLowerCase() !== owner.toLowerCase() ||
     !isListedRepository(repository)
   ) {
     return sendError(response, 404, 'This public repository was not found.');
@@ -300,7 +306,7 @@ export default async function handler(request, response) {
 
   let readme = '';
   try {
-    readme = await fetchReadme(repoName);
+    readme = await fetchReadme(owner, repoName);
   } catch (error) {
     console.error(`GitHub README for ${repoName} could not be loaded.`, error);
   }

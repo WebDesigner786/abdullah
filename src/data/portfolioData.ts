@@ -7,24 +7,18 @@ import {
   SocialLink 
 } from '../types/portfolio';
 
+/** Primary GitHub account (profile links). */
 export const GITHUB_USERNAME = 'WebDesigner786';
 
-export const REPOSITORY_WEBSITE_OVERRIDES: Record<string, string> = {
-  'ab-hogi-parhai': 'https://ab-hogi-parhai.netlify.app/',
-};
+/** Every GitHub account whose public repositories can appear in Projects. */
+export const GITHUB_ACCOUNTS = ['WebDesigner786', 'itxmeabdullah'];
 
-/**
- * Repositories shown first, in this order. The first entry becomes the large
- * featured card. Names are matched case-insensitively; missing names are skipped.
+/*
+ * Which projects appear, and in what order, is decided by /api/repositories
+ * (api/_lib/ranking.js): it scores every public repository on deployment
+ * health, README, commits, size and activity, and drops low-quality ones.
+ * Pins, hidden repositories and deployment overrides live in api/_lib/github.js.
  */
-export const FEATURED_REPOSITORIES = [
-  'ab-hogi-parhai',
-  'wasooli',
-  'signalmend',
-  'findost-ai',
-  'hooklabs-ai',
-  'nust-concordia-app',
-];
 
 /** Display names for repositories whose slug doesn't read well as a title. */
 export const REPOSITORY_DISPLAY_NAMES: Record<string, string> = {
@@ -34,7 +28,9 @@ export const REPOSITORY_DISPLAY_NAMES: Record<string, string> = {
   'findost-ai': 'FinDost AI',
   'hooklabs-ai': 'HookLabs AI',
   'nust-concordia-app': 'NUST Concordia',
-  'WebDesigner786.github.io': 'WebDesigner786.github.io',
+  'social-autopilot': 'Social Autopilot',
+  NUST_SEECS_HMS: 'NUST SEECS HMS',
+  thesisCraft: 'ThesisCraft',
 };
 
 const UPPERCASE_WORDS = new Set(['ai', 'api', 'nust', 'seecs', 'hms', 'ict', 'ui', 'ux', 'saas', 'css', 'html']);
@@ -54,88 +50,86 @@ export const getRepositoryDisplayName = (name: string): string => {
     .join(' ');
 };
 
-/** Repositories that should never appear in the portfolio (tests, profile config). */
-export const HIDDEN_REPOSITORIES = ['autopilot-live-test', 'WebDesigner786'];
-
-const THROWAWAY_DESCRIPTION_PATTERN = /\b(throwaway|temporary test|test repo(sitory)?)\b/i;
-
-const isListedRepository = (repository: GitHubRepository): boolean => {
-  const name = repository.name.toLowerCase();
-  if (repository.fork) return false;
-  if (HIDDEN_REPOSITORIES.some((hidden) => hidden.toLowerCase() === name)) return false;
-  if (repository.description && THROWAWAY_DESCRIPTION_PATTERN.test(repository.description)) {
-    return false;
-  }
-  return true;
-};
-
-const getTimestamp = (value: string | null): number => {
-  const time = value ? Date.parse(value) : NaN;
-  return Number.isNaN(time) ? 0 : time;
-};
-
 /**
- * Filters out non-portfolio repositories and orders the rest: featured
- * repositories first, then ones with a website, then by most recent push.
+ * Shown only when /api/repositories is unreachable (e.g. `npm run dev` without
+ * Vercel Functions, or a GitHub outage). A snapshot of the ranked showcase, so
+ * the fallback never surfaces unvetted repositories or unchecked live links.
+ * Update it when the ranking changes noticeably.
  */
-export const curateRepositories = (repositories: GitHubRepository[]): GitHubRepository[] => {
-  const featuredOrder = FEATURED_REPOSITORIES.map((name) => name.toLowerCase());
-  const rank = (repository: GitHubRepository): number => {
-    const featuredIndex = featuredOrder.indexOf(repository.name.toLowerCase());
-    if (featuredIndex !== -1) return featuredIndex;
-    const hasWebsite =
-      Boolean(repository.homepage) || Boolean(REPOSITORY_WEBSITE_OVERRIDES[repository.name]);
-    return featuredOrder.length + (hasWebsite ? 0 : 1);
-  };
+const FALLBACK_SHOWCASE: { fullName: string; website?: string }[] = [
+  { fullName: 'WebDesigner786/wasooli' },
+  { fullName: 'WebDesigner786/ab-hogi-parhai', website: 'https://ab-hogi-parhai.netlify.app/' },
+  { fullName: 'WebDesigner786/signalmend' },
+  { fullName: 'WebDesigner786/hooklabs-ai' },
+  { fullName: 'WebDesigner786/social-autopilot' },
+];
 
-  return repositories
-    .filter(isListedRepository)
-    .sort(
-      (a, b) =>
-        rank(a) - rank(b) ||
-        Number(a.archived) - Number(b.archived) ||
-        getTimestamp(b.pushed_at) - getTimestamp(a.pushed_at),
+const filterFallbackRepositories = (repositories: GitHubRepository[]): GitHubRepository[] =>
+  FALLBACK_SHOWCASE.flatMap(({ fullName, website }) => {
+    const repository = repositories.find(
+      (candidate) => candidate.full_name.toLowerCase() === fullName.toLowerCase(),
     );
+    return repository ? [{ ...repository, homepage: website ?? repository.homepage }] : [];
+  });
+
+const fetchRankedRepositories = async (signal?: AbortSignal): Promise<GitHubRepository[] | null> => {
+  try {
+    const response = await fetch('/api/repositories', { signal });
+    const isJson = (response.headers.get('content-type') ?? '').includes('application/json');
+    if (!response.ok || !isJson) return null;
+    const result: { repositories?: GitHubRepository[] } = await response.json();
+    return Array.isArray(result.repositories) ? result.repositories : null;
+  } catch (error) {
+    if (signal?.aborted) throw error;
+    return null;
+  }
+};
+
+const fetchAccountRepositories = async (
+  account: string,
+  signal?: AbortSignal,
+): Promise<GitHubRepository[]> => {
+  const response = await fetch(
+    `https://api.github.com/users/${account}/repos?per_page=100&type=owner&sort=pushed`,
+    {
+      headers: { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' },
+      signal,
+    },
+  );
+  if (!response.ok) {
+    if (response.status === 403 && response.headers.get('x-ratelimit-remaining') === '0') {
+      throw new Error('GitHub is temporarily limiting repository requests. Please try again later.');
+    }
+    throw new Error(`GitHub could not load repositories (HTTP ${response.status}). Please try again.`);
+  }
+  type RawRepository = Omit<GitHubRepository, 'owner'> & { owner: { login: string } };
+  const repositories: RawRepository[] = await response.json();
+  if (!Array.isArray(repositories)) {
+    throw new Error('GitHub returned an unexpected response. Please try again.');
+  }
+  return repositories.map((repository) => ({
+    ...repository,
+    owner: repository.owner.login,
+  }));
 };
 
 export const fetchGitHubRepositories = async (
   signal?: AbortSignal,
 ): Promise<GitHubRepository[]> => {
-  const repositories: GitHubRepository[] = [];
-  let page = 1;
+  const ranked = await fetchRankedRepositories(signal);
+  if (ranked) return ranked;
 
-  while (true) {
-    const response = await fetch(
-      `https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100&page=${page}&sort=created&direction=desc`,
-      {
-        headers: {
-          Accept: 'application/vnd.github+json',
-          'X-GitHub-Api-Version': '2022-11-28',
-        },
-        signal,
-      },
-    );
-
-    if (!response.ok) {
-      if (response.status === 403 && response.headers.get('x-ratelimit-remaining') === '0') {
-        throw new Error('GitHub is temporarily limiting repository requests. Please try again later.');
-      }
-
-      throw new Error(`GitHub could not load repositories (HTTP ${response.status}). Please try again.`);
-    }
-
-    const pageRepositories: GitHubRepository[] = await response.json();
-    if (!Array.isArray(pageRepositories)) {
-      throw new Error('GitHub returned an unexpected response. Please try again.');
-    }
-    repositories.push(...pageRepositories);
-
-    if (pageRepositories.length < 100) {
-      return curateRepositories(repositories);
-    }
-
-    page += 1;
+  const results = await Promise.allSettled(
+    GITHUB_ACCOUNTS.map((account) => fetchAccountRepositories(account, signal)),
+  );
+  const repositories = results.flatMap((result) => (result.status === 'fulfilled' ? result.value : []));
+  if (repositories.length === 0) {
+    const failure = results.find((result) => result.status === 'rejected');
+    throw failure?.status === 'rejected' && failure.reason instanceof Error
+      ? failure.reason
+      : new Error('GitHub repositories could not be loaded.');
   }
+  return filterFallbackRepositories(repositories);
 };
 
 export const PERSONAL_INFO = {

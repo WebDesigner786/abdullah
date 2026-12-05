@@ -116,7 +116,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ repositoryCount }) => 
                       aria-hidden="true"
                       className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]"
                     />
-                    {repositoryCount} public {repositoryCount === 1 ? 'repository' : 'repositories'}
+                    {repositoryCount} featured {repositoryCount === 1 ? 'project' : 'projects'}
                 </a>
               )}
             </div>
