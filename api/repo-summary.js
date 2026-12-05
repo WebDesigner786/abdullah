@@ -1,7 +1,22 @@
-const GITHUB_USERNAME = 'WebDesigner786';
-const GEMINI_MODEL = 'gemini-3.5-flash-lite';
+import {
+  GEMINI_MODEL,
+  GITHUB_USERNAME,
+  getGeminiText,
+  getGitHubHeaders,
+  isListedRepository,
+} from './_lib/github.js';
+
 const MAX_README_LENGTH = 5000;
-const RESPONSE_CACHE = 'public, s-maxage=300, stale-while-revalidate=900';
+const GITHUB_TIMEOUT_MS = 8000;
+const GEMINI_TIMEOUT_MS = 15000;
+// Successful summaries are cached at the CDN for 1 hour (served stale for a day
+// while revalidating) and in memory on warm instances, so Gemini is rarely called.
+const RESPONSE_CACHE = 'public, s-maxage=3600, stale-while-revalidate=86400';
+const FALLBACK_CACHE = 'public, s-maxage=300, stale-while-revalidate=900';
+const MEMORY_CACHE_MS = 60 * 60 * 1000;
+const MAX_MEMORY_ENTRIES = 200;
+const memoryCache = new Map();
+export const config = { maxDuration: 30 };
 const DEPLOYMENT_HOSTS = [
   'vercel.app',
   'netlify.app',
@@ -28,6 +43,28 @@ const DEPLOYMENT_HOSTS = [
 ];
 
 const sendJson = (response, status, body) => response.status(status).json(body);
+
+const sendError = (response, status, error) => {
+  response.setHeader('Cache-Control', 'no-store');
+  return sendJson(response, status, { error });
+};
+
+const readMemoryCache = (key) => {
+  const entry = memoryCache.get(key);
+  if (!entry) return null;
+  if (entry.expiresAt <= Date.now()) {
+    memoryCache.delete(key);
+    return null;
+  }
+  return entry.body;
+};
+
+const writeMemoryCache = (key, body) => {
+  if (memoryCache.size >= MAX_MEMORY_ENTRIES) {
+    memoryCache.delete(memoryCache.keys().next().value);
+  }
+  memoryCache.set(key, { body, expiresAt: Date.now() + MEMORY_CACHE_MS });
+};
 
 const normalizeWebsiteUrl = (value) => {
   if (typeof value !== 'string' || value.length > 2048) return null;
@@ -120,11 +157,8 @@ const fetchReadme = async (repoName) => {
   const response = await fetch(
     `https://api.github.com/repos/${GITHUB_USERNAME}/${encodeURIComponent(repoName)}/readme`,
     {
-      headers: {
-        Accept: 'application/vnd.github.raw+json',
-        'X-GitHub-Api-Version': '2022-11-28',
-        'User-Agent': 'Muhammad-Abdullah-Portfolio',
-      },
+      headers: getGitHubHeaders('application/vnd.github.raw+json'),
+      signal: AbortSignal.timeout(GITHUB_TIMEOUT_MS),
     },
   );
 
@@ -191,6 +225,7 @@ const generateSummary = async (apiKey, repository, readme) => {
           maxOutputTokens: 512,
         },
       }),
+      signal: AbortSignal.timeout(GEMINI_TIMEOUT_MS),
     },
   );
 
@@ -201,12 +236,9 @@ const generateSummary = async (apiKey, repository, readme) => {
   }
 
   const result = await response.json();
-  const summary = result.candidates?.[0]?.content?.parts
-    ?.map((part) => part.text ?? '')
-    .join(' ')
-    .trim();
+  const summary = getGeminiText(result);
 
-  if (typeof summary !== 'string' || summary.length === 0) {
+  if (!summary) {
     console.error('Gemini repository summary response did not contain text.', {
       finishReason: result.candidates?.[0]?.finishReason,
       blockReason: result.promptFeedback?.blockReason,
@@ -218,16 +250,21 @@ const generateSummary = async (apiKey, repository, readme) => {
 };
 
 export default async function handler(request, response) {
-  response.setHeader('Cache-Control', RESPONSE_CACHE);
-
   if (request.method !== 'GET') {
     response.setHeader('Allow', 'GET');
-    return sendJson(response, 405, { error: 'Only GET requests are supported.' });
+    return sendError(response, 405, 'Only GET requests are supported.');
   }
 
   const repoName = request.query.repo;
   if (typeof repoName !== 'string' || !/^[A-Za-z0-9._-]{1,100}$/.test(repoName) || repoName === '.' || repoName === '..') {
-    return sendJson(response, 400, { error: 'Provide a valid public repository name.' });
+    return sendError(response, 400, 'Provide a valid public repository name.');
+  }
+
+  const cacheKey = repoName.toLowerCase();
+  const cached = readMemoryCache(cacheKey);
+  if (cached) {
+    response.setHeader('Cache-Control', RESPONSE_CACHE);
+    return sendJson(response, 200, cached);
   }
 
   let repository;
@@ -235,30 +272,30 @@ export default async function handler(request, response) {
     const repositoryResponse = await fetch(
       `https://api.github.com/repos/${GITHUB_USERNAME}/${encodeURIComponent(repoName)}`,
       {
-        headers: {
-          Accept: 'application/vnd.github+json',
-          'X-GitHub-Api-Version': '2022-11-28',
-          'User-Agent': 'Muhammad-Abdullah-Portfolio',
-        },
+        headers: getGitHubHeaders(),
+        signal: AbortSignal.timeout(GITHUB_TIMEOUT_MS),
       },
     );
 
     if (repositoryResponse.status === 404) {
-      return sendJson(response, 404, { error: 'This public repository was not found.' });
+      return sendError(response, 404, 'This public repository was not found.');
     }
     if (!repositoryResponse.ok) {
       console.error(`GitHub repository request failed (HTTP ${repositoryResponse.status}).`);
-      return sendJson(response, 502, { error: 'GitHub repository details are temporarily unavailable.' });
+      return sendError(response, 502, 'GitHub repository details are temporarily unavailable.');
     }
 
     repository = await repositoryResponse.json();
   } catch (error) {
     console.error('GitHub repository request could not be completed.', error);
-    return sendJson(response, 502, { error: 'GitHub repository details are temporarily unavailable.' });
+    return sendError(response, 502, 'GitHub repository details are temporarily unavailable.');
   }
 
-  if (repository.owner?.login?.toLowerCase() !== GITHUB_USERNAME.toLowerCase() || repository.fork || repository.private) {
-    return sendJson(response, 404, { error: 'This public repository was not found.' });
+  if (
+    repository.owner?.login?.toLowerCase() !== GITHUB_USERNAME.toLowerCase() ||
+    !isListedRepository(repository)
+  ) {
+    return sendError(response, 404, 'This public repository was not found.');
   }
 
   let readme = '';
@@ -270,28 +307,28 @@ export default async function handler(request, response) {
 
   const deploymentUrls = getDeploymentUrls(repository.homepage, readme);
   const fallbackSummary = getFallbackSummary(repository, readme);
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) {
+  const sendFallback = () => {
+    response.setHeader('Cache-Control', FALLBACK_CACHE);
     return sendJson(response, 200, {
       summary: fallbackSummary,
       summaryStatus: 'fallback',
       deploymentUrls,
     });
-  }
+  };
+
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) return sendFallback();
 
   try {
     const summary = await generateSummary(apiKey, repository, readme);
-    return sendJson(response, 200, {
-      summary: summary ?? fallbackSummary,
-      summaryStatus: summary ? 'ready' : 'fallback',
-      deploymentUrls,
-    });
+    if (!summary) return sendFallback();
+
+    const body = { summary, summaryStatus: 'ready', deploymentUrls };
+    writeMemoryCache(cacheKey, body);
+    response.setHeader('Cache-Control', RESPONSE_CACHE);
+    return sendJson(response, 200, body);
   } catch (error) {
     console.error(`Gemini repository summary for ${repoName} could not be generated.`, error);
-    return sendJson(response, 200, {
-      summary: fallbackSummary,
-      summaryStatus: 'fallback',
-      deploymentUrls,
-    });
+    return sendFallback();
   }
 }

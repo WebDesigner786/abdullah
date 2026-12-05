@@ -32,7 +32,7 @@ export const miniAbdullahKnowledge = {
     source: 'https://github.com/WebDesigner786/ab-hogi-parhai',
   },
   links: {
-    portfolio: 'https://m-abdullah.me/',
+    portfolio: 'https://www.m-abdullah.me/',
     github: 'https://github.com/WebDesigner786',
     linkedin: 'https://www.linkedin.com/in/muhammad-abdullah-97020624b/',
     x: 'https://x.com/WebDesigners786',
