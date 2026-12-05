@@ -70,7 +70,7 @@ export const SkillsSection: React.FC = () => {
 
           return (
             <Reveal key={category.title} delayIndex={categoryIndex} className="h-full">
-              <BentoCard className="flex h-full flex-col justify-between p-6 lg:p-7">
+              <BentoCard className="h-full p-6 lg:p-7">
                 <div>
                   <div className="mb-5 flex items-start justify-between gap-3 border-b border-[var(--border)] pb-4">
                     <div className="flex items-start gap-3">
@@ -104,6 +104,7 @@ export const SkillsSection: React.FC = () => {
                               aria-hidden="true"
                             />
                             <span className="font-medium">{skill.name}</span>
+                            <span className="visually-hidden">: {skill.levelDescription}</span>
                             {skill.tag && (
                               <Badge variant="subtle" className="ml-0.5 px-2 py-0.5 text-[11px]">
                                 {skill.tag}
@@ -116,10 +117,6 @@ export const SkillsSection: React.FC = () => {
                   </ul>
                 </div>
 
-                {/* Compact capability legend */}
-                <p className="type-mono mt-6 border-t border-[var(--border)] pt-4 text-xs text-[var(--text-muted)]">
-                  {category.skills.length} tracked areas
-                </p>
               </BentoCard>
             </Reveal>
           );

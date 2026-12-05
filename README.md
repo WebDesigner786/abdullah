@@ -11,9 +11,9 @@ Built with **React 19**, **Vite**, **TypeScript**, **Tailwind CSS**, and **Frame
 - **Framework**: React 19 + TypeScript + Vite
 - **Styling**: Tailwind CSS (Dark-first aesthetic, custom glassmorphism, glowing borders)
 - **Animations**: Framer Motion (physics-based transitions, scroll triggers, `prefers-reduced-motion` compliance)
-- **Visual Systems**: Custom HTML5 interactive connected-node canvas (real-time cursor reaction)
+- **Layout**: Asymmetric bento grids, glass navigation, self-hosted Geist fonts
 - **Icons**: Lucide React + custom high-fidelity SVG brand icons
-- **Micro-Interactions**: Canvas-confetti feedback, quick copy-to-clipboard with toasts, dynamic scrollspy navigation
+- **Micro-Interactions**: Copy-to-clipboard with toasts, scrollspy navigation, cursor spotlight cards
 
 ---
 
@@ -21,46 +21,40 @@ Built with **React 19**, **Vite**, **TypeScript**, **Tailwind CSS**, and **Frame
 
 ```
 d:/m-abdullah/
-├── index.html                 # SEO metadata, Open Graph, Twitter cards, modern font imports
+├── index.html                 # SEO metadata, Open Graph, Twitter cards, JSON-LD
 ├── public/
-│   ├── abdullah.jpg           # Profile portrait
+│   ├── abdullah.jpg           # Portrait used in structured data
 │   ├── og-image.jpg           # Social sharing preview image
+│   ├── 404.html               # Not-found page served by Vercel
 │   ├── robots.txt             # Crawler directives and sitemap location
 │   └── sitemap.xml            # Canonical public page for search engines
-├── package.json               # Dependencies & build scripts
-├── vite.config.ts             # Vite configuration
-├── tsconfig.json              # TypeScript strict configuration
-├── tailwind.config.js         # Custom dark aesthetic theme & animation tokens
-├── postcss.config.js          # PostCSS setup
-├── README.md                  # Project documentation & run guide
+├── vercel.json                # Build settings, security and cache headers
 ├── api/
-│   └── repo-summary.js        # Server-side GitHub README and Gemini summaries
+│   ├── chat.js                # Mini Abdullah chat endpoint (Gemini)
+│   ├── repo-summary.js        # Per-repository summary + deployment links (GitHub + Gemini)
+│   └── _lib/                  # Shared helpers (not deployed as endpoints)
+│       ├── github.js          # GitHub headers, hidden-repo rules, Gemini helpers
+│       └── mini-abdullah-knowledge.js # Verified facts and system prompt for the chat
 └── src/
-    ├── main.tsx               # App entry point
-    ├── App.tsx                # Master layout, section orchestrator, scroll progress
-    ├── index.css              # Custom styles, glass effects, animations, reduced-motion rules
-    ├── types/
-    │   └── portfolio.ts       # Type definitions for projects, timeline, skills, mindset
-    ├── data/
-    │   └── portfolioData.ts   # Portfolio content and live GitHub repository loader
+    ├── main.tsx               # App entry point, self-hosted Geist fonts
+    ├── App.tsx                # Layout, toast, deep-link scrolling, lazy chat
+    ├── index.css              # Design tokens, glass/bento surfaces, reduced-motion rules
+    ├── assets/abdullah.webp   # Portrait shown in About
+    ├── data/portfolioData.ts  # All content + project curation (featured/hidden repos)
+    ├── hooks/useGitHubRepositories.ts # Loads and curates public repositories
+    ├── types/portfolio.ts     # Shared types
     ├── components/
-    │   ├── Navbar.tsx         # Sticky translucent nav, scrollspy indicator, mobile drawer
-    │   ├── Footer.tsx         # Minimal premium footer with copyright & social links
-    │   ├── InteractiveCanvas.tsx # Ambient interactive connected-nodes visual in Hero
-    │   ├── SectionHeader.tsx  # Reusable section title with badge & description
-    │   ├── Toast.tsx          # Copy to clipboard feedback alert
-    │   ├── BrandIcons.tsx     # High-fidelity SVG icons for GitHub, LinkedIn, X
-    │   └── ProjectCard.tsx    # GitHub repository and deployment-link card
+    │   ├── ui/                # Button, Badge, Card/BentoCard, Container, Section, Reveal
+    │   ├── Navbar.tsx         # Floating nav, scrollspy, mobile <dialog> drawer
+    │   ├── ProjectCard.tsx    # Repository card with lazy-loaded summary
+    │   ├── MiniAbdullahChat.tsx / MiniAbdullahAvatar.tsx # Chat assistant
+    │   ├── Footer.tsx, Toast.tsx, BrandIcons.tsx
     └── sections/
-        ├── HeroSection.tsx    # Impactful headline, badges, CTAs, interactive tech visual
-        ├── AboutSection.tsx   # Authentic bio, interests, Past->Learning->Building->Future cards
-        ├── JourneySection.tsx # Scroll-animated timeline from 2024 to Future
-        ├── ProjectsSection.tsx# Automatically loaded public GitHub repositories
-        ├── SkillsSection.tsx  # Filterable/categorized skill matrices with learning indicators
-        ├── EducationSection.tsx # NUST SEECS academic spotlight & focus areas
-        ├── MindsetSection.tsx # "Build. Learn. Iterate." 8 core engineering principles
-        ├── FutureVisionSection.tsx # "What's Next?" 2026-Future strategic milestones
-        └── ContactSection.tsx # Interactive contact hub (GitHub, LinkedIn, X, emails, phone)
+        ├── HeroSection.tsx    # Name, headline, CTAs, proof bar
+        ├── ProjectsSection.tsx# Featured bento grid + "Show all" projects
+        ├── AboutSection.tsx   # Portrait, bio, tabs: Journey / Education / Mindset / Vision
+        ├── SkillsSection.tsx  # Grouped stack chips
+        └── ContactSection.tsx # Email/WhatsApp actions + mailto contact form
 ```
 
 ---
@@ -96,10 +90,12 @@ Push changes to the existing `WebDesigner786/abdullah` repository to trigger its
 
 ### GitHub projects and descriptions
 
-- The Projects section loads all public repositories from `WebDesigner786` and excludes forks. Private repositories are not available through the public GitHub API.
+- The Projects section loads public repositories from `WebDesigner786`, excluding forks. Private repositories are not available through the public GitHub API.
+- **Choosing what's shown:** edit `FEATURED_REPOSITORIES` in `src/data/portfolioData.ts` (the first entry becomes the large featured card; the first six form the grid, the rest appear under "Show all"). Add repositories to `HIDDEN_REPOSITORIES` there *and* in `api/_lib/github.js` to hide them everywhere, including the chat. Repositories whose description says "throwaway" or "test repository" are hidden automatically. `REPOSITORY_DISPLAY_NAMES` sets the card titles.
 - Add a deployed site to a repository's **GitHub → Settings → General → Website** field to list it as a website. Recognized deployment-host links in the README are also detected. A listed URL is not an uptime check; custom domains should be entered in the Website field.
 - Each project card loads its description and deployment links as it approaches the viewport. The GitHub description and README introduction are used if the Gemini service is unavailable.
 - Optional Gemini descriptions use the `gemini-3.5-flash-lite` model with a server-side key. Add `GEMINI_API_KEY` in Vercel for Production and Preview, then redeploy. Never put this key in frontend code or commit it to GitHub.
+- Optional: add a `GITHUB_TOKEN` (a fine-grained token with read-only access to public repositories is enough) in Vercel. Without it the API shares GitHub's 60 requests/hour unauthenticated limit with other sites on the same outbound IP, and summaries fall back to plain descriptions when that limit is hit.
 - `npm run dev` runs the Vite frontend but not Vercel Functions. To test the API locally, run the project's Vercel development server (`vercel dev`) with `GEMINI_API_KEY` in an untracked `.env.local` file.
 
 ### Mini Abdullah chat
