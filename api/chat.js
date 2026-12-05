@@ -1,9 +1,14 @@
 import {
   MINI_ABDULLAH_SYSTEM_INSTRUCTION,
   miniAbdullahKnowledge,
-} from './mini-abdullah-knowledge.js';
-
-const GEMINI_MODEL = 'gemini-3.5-flash-lite';
+} from './_lib/mini-abdullah-knowledge.js';
+import {
+  GEMINI_MODEL,
+  GITHUB_USERNAME,
+  getGeminiText,
+  getGitHubHeaders,
+  isListedRepository,
+} from './_lib/github.js';
 const MAX_MESSAGES = 8;
 const MAX_MESSAGE_LENGTH = 1600;
 const MAX_REQUEST_LENGTH = 12000;
@@ -87,13 +92,9 @@ const fetchPublicRepositories = async () => {
   }
 
   const response = await fetch(
-    'https://api.github.com/users/WebDesigner786/repos?per_page=100&sort=created&direction=desc',
+    `https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100&sort=pushed&direction=desc`,
     {
-      headers: {
-        Accept: 'application/vnd.github+json',
-        'X-GitHub-Api-Version': '2022-11-28',
-        'User-Agent': 'Muhammad-Abdullah-Portfolio',
-      },
+      headers: getGitHubHeaders(),
       signal: AbortSignal.timeout(8000),
     },
   );
@@ -107,7 +108,7 @@ const fetchPublicRepositories = async () => {
   }
 
   cachedRepositories = repositories
-    .filter((repository) => !repository.fork && !repository.private)
+    .filter(isListedRepository)
     .map((repository) => ({
       name: repository.name,
       description: repository.description,
@@ -162,12 +163,9 @@ const generateReply = async (apiKey, messages, repositories) => {
   }
 
   const result = await response.json();
-  const reply = result.candidates?.[0]?.content?.parts
-    ?.map((part) => part.text ?? '')
-    .join(' ')
-    .trim();
+  const reply = getGeminiText(result);
 
-  if (typeof reply !== 'string' || reply.length === 0) {
+  if (!reply) {
     console.error('Mini Abdullah Gemini response did not contain text.', {
       finishReason: result.candidates?.[0]?.finishReason,
       blockReason: result.promptFeedback?.blockReason,
@@ -175,11 +173,11 @@ const generateReply = async (apiKey, messages, repositories) => {
     return { status: 502, reply: null };
   }
 
+  // Older deployments of this site are still listed on GitHub; point to the canonical domain.
   const portfolioUrl = miniAbdullahKnowledge.links.portfolio;
-  const currentPortfolioUrl = portfolioUrl.replace(/\/$/, '');
   const normalizedReply = reply
     .slice(0, 3000)
-    .replace(/https?:\/\/abdullah-weld-xi\.vercel\.app\/?/gi, `${currentPortfolioUrl}/`);
+    .replace(/https?:\/\/abdullah-weld-xi\.vercel\.app\/?/gi, portfolioUrl);
 
   return { status: 200, reply: normalizedReply };
 };
