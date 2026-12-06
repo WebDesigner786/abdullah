@@ -138,9 +138,9 @@ When you have your first post, tell me and I'll add a `/blog` index with Article
 
 I'll ask these one by one:
 
-1. **Ab Hogi Parhai.** The live site shows a Supabase configuration warning. Please add `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` (or the names the project uses) in Netlify → Site settings → Environment variables and redeploy.
+1. **Ab Hogi Parhai (resolved in code).** The real site is `ab-hogiparhai.netlify.app` (repo `itxmeabdullah/abhogiparhai`). The old duplicate `ab-hogi-parhai.netlify.app` (repo `WebDesigner786/ab-hogi-parhai`) has no Supabase settings. Redirect or delete it on Netlify.
 2. **CV contact details.** Are you happy with your phone number (+92 310 5905246) appearing on the public CV PDF?
 3. **Real numbers** (users, invoices sent, quiz count, hackathon placement) for any project, so the case studies can show outcomes.
 4. **Testimonials.** Any teammate, client or teacher quote you have permission to publish.
-5. **Repository visibility.** Should `itxmeabdullah/abhogiparhai` stay public?
+5. **Repository visibility.** `itxmeabdullah/abhogiparhai` is public and is now the linked source. Keep it public.
 6. **Search Console.** Once the DNS TXT record is added, tell me and I'll confirm indexing.

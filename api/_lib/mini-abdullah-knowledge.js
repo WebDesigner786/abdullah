@@ -21,7 +21,7 @@ export const miniAbdullahKnowledge = {
   },
   projects: [
     { name: 'Wasooli', what: 'WhatsApp-first invoicing and payment reminder SaaS for Pakistani freelancers (Next.js, Supabase).', caseStudy: 'https://www.m-abdullah.me/projects/wasooli' },
-    { name: 'Ab Hogi Parhai', what: 'AI study workspace that answers and makes quizzes from your own PDFs with page citations (RAG, Supabase pgvector, Gemini OCR). In active development.', live: 'https://ab-hogi-parhai.netlify.app/', caseStudy: 'https://www.m-abdullah.me/projects/ab-hogi-parhai' },
+    { name: 'Ab Hogi Parhai', what: 'AI study workspace that answers and makes quizzes from your own PDFs with page citations (RAG, Supabase pgvector, Gemini OCR). In active development.', live: 'https://ab-hogiparhai.netlify.app/', source: 'https://github.com/itxmeabdullah/abhogiparhai', caseStudy: 'https://www.m-abdullah.me/projects/ab-hogi-parhai' },
     { name: 'SignalMend', what: 'Webhook and incident response platform with Slack alerts (Next.js, PostgreSQL, Redis).', live: 'https://signalmend-mu.vercel.app/', caseStudy: 'https://www.m-abdullah.me/projects/signalmend' },
     { name: 'FinDost AI', what: 'Cash-flow forecasting for Pakistani shops and households, co-built with Saad Rizwan (Team SynapseX) at the AICON’26 hackathon, NUST.', live: 'https://findostai.vercel.app/', caseStudy: 'https://www.m-abdullah.me/projects/findost-ai' },
     { name: 'HookLabs AI', what: 'Scores short-video hooks and rewrites them (Next.js, Firebase, Gemini).', live: 'https://hooklabs-ai.vercel.app/', caseStudy: 'https://www.m-abdullah.me/projects/hooklabs-ai' },
