@@ -86,7 +86,6 @@ export const professionalServiceSchema = (services: { title: string; summary: st
   url: canonicalUrl('/services'),
   image: absolute(DEFAULT_OG_IMAGE),
   email: PERSON.email,
-  telephone: PERSON.telephone,
   founder: { '@id': PERSON_ID },
   address: {
     '@type': 'PostalAddress',
