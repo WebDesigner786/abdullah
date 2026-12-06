@@ -216,7 +216,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onNotify }) => {
       eyebrow="Contact"
       title={
         <>
-          Got an idea? <em className="text-[var(--accent)]">Let&rsquo;s talk.</em>
+          Got an idea? <em className="mark">Let&rsquo;s talk.</em>
         </>
       }
       description="Internships, freelance work, a hackathon team, or just a question about something I built. I read every message."
@@ -230,9 +230,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onNotify }) => {
                 <h3 className="type-mono-upper text-[var(--text-faint)]">Email me</h3>
                 <a
                   href={`mailto:${primaryEmail}`}
-                  className="font-serif-display mt-3 inline-block break-all text-[clamp(1.6rem,1.1rem+1.6vw,2.4rem)] leading-tight text-[var(--text)] underline decoration-[var(--accent)] decoration-1 underline-offset-[0.18em] transition-colors hover:text-[var(--accent-strong)] hover:decoration-2"
+                  className="font-display mt-3 inline-block text-[clamp(1.05rem,0.7rem+1.25vw,1.6rem)] leading-tight text-[var(--text)] underline decoration-[var(--accent)] decoration-2 underline-offset-[0.2em] transition-colors hover:text-[var(--accent)]"
                 >
-                  {primaryEmail}
+                  {primaryEmail.split('@')[0]}
+                  <wbr />@{primaryEmail.split('@')[1]}
                 </a>
 
                 {/* Primary one-click actions */}
@@ -316,7 +317,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onNotify }) => {
 
             {/* Right Column: Accessible Contact Form (mailto fallback, no fake success) */}
             <div className="border-t border-[var(--border)] pt-8 lg:col-span-7 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
-              <h3 className="font-serif-display text-3xl text-[var(--text)]">Or write it here</h3>
+              <h3 className="font-display text-2xl text-[var(--text)]">Or write it here</h3>
               <p className="mt-2 text-sm text-[var(--text-muted)]">
                 Hitting send opens your email app with everything filled in. Nothing is stored on this site.
               </p>
@@ -368,7 +369,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onNotify }) => {
                     {errors.name && (
                       <p
                         id="contact-name-error"
-                        className="mt-1.5 flex items-center gap-1.5 text-xs text-rose-300"
+                        className="mt-1.5 flex items-center gap-1.5 text-xs text-rose-700"
                       >
                         <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                         <span>{errors.name}</span>
@@ -406,7 +407,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onNotify }) => {
                     {errors.email && (
                       <p
                         id="contact-email-error"
-                        className="mt-1.5 flex items-center gap-1.5 text-xs text-rose-300"
+                        className="mt-1.5 flex items-center gap-1.5 text-xs text-rose-700"
                       >
                         <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                         <span>{errors.email}</span>
@@ -445,7 +446,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onNotify }) => {
                   {errors.message && (
                     <p
                       id="contact-message-error"
-                      className="mt-1.5 flex items-center gap-1.5 text-xs text-rose-300"
+                      className="mt-1.5 flex items-center gap-1.5 text-xs text-rose-700"
                     >
                       <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                       <span>{errors.message}</span>

@@ -11,7 +11,7 @@ export const SkillsSection: React.FC = () => {
       eyebrow="Toolbox"
       title={
         <>
-          What I work with, <em className="text-[var(--accent)]">honestly.</em>
+          What I work with, <em className="mark">honestly.</em>
         </>
       }
       description="No skill bars with made-up percentages. Just what I reach for daily, what I'm comfortable with, and what I'm still learning."
@@ -22,7 +22,7 @@ export const SkillsSection: React.FC = () => {
       <div className="grid grid-cols-1 gap-12 md:grid-cols-3 md:gap-8">
         {SKILL_CATEGORIES.map((category, categoryIndex) => (
           <Reveal key={category.title} delayIndex={categoryIndex}>
-            <h3 className="font-serif-display text-3xl text-[var(--text)]">{category.title}</h3>
+            <h3 className="font-display text-2xl text-[var(--text)]">{category.title}</h3>
             <p className="mt-1.5 text-sm text-[var(--text-faint)]">{category.description}</p>
             <ul className="mt-6 border-t border-[var(--border)]">
               {category.skills.map((skill) => (

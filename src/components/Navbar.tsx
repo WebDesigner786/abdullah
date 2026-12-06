@@ -143,7 +143,7 @@ export const Navbar: React.FC = () => {
             <a
               href="#hero"
               aria-label="Muhammad Abdullah, back to top"
-              className="font-serif-display inline-flex min-h-[44px] items-center text-[1.65rem] leading-none text-[var(--text)]"
+              className="font-display inline-flex min-h-[44px] items-center text-[1.3rem] leading-none text-[var(--text)]"
             >
               Abdullah<span className="text-[var(--accent)]">.</span>
             </a>
@@ -225,14 +225,14 @@ export const Navbar: React.FC = () => {
         <div className="flex h-full w-full justify-end">
           <div
             ref={sheetRef}
-            className="flex h-full w-[min(20rem,86vw)] flex-col justify-between border-l border-[var(--border-strong)] bg-[var(--bg)] p-6 shadow-2xl shadow-black/70"
+            className="flex h-full w-[min(20rem,86vw)] flex-col justify-between border-l border-[var(--border-strong)] bg-[var(--bg)] p-6 shadow-[0_24px_60px_-18px_rgba(20,20,20,0.35)]"
           >
             <div>
               <div className="flex items-center justify-between border-b border-[var(--border)] pb-4">
                 <a
                   href="#hero"
                   onClick={() => closeDrawer(false)}
-                  className="font-serif-display inline-flex min-h-[44px] items-center text-2xl text-[var(--text)]"
+                  className="font-display inline-flex min-h-[44px] items-center text-xl text-[var(--text)]"
                 >
                   Abdullah<span className="text-[var(--accent)]">.</span>
                 </a>
@@ -258,7 +258,7 @@ export const Navbar: React.FC = () => {
                       href={link.href}
                       onClick={() => closeDrawer(false)}
                       aria-current={isActive ? 'location' : undefined}
-                      className={`font-serif-display flex min-h-[56px] items-center justify-between rounded-md px-4 text-3xl transition-colors ${
+                      className={`font-display flex min-h-[56px] items-center justify-between rounded-md px-4 text-2xl transition-colors ${
                         isActive
                           ? 'border border-[var(--border-strong)] bg-[var(--surface-2)] text-[var(--text)]'
                           : 'border border-transparent text-[var(--text-muted)] hover:bg-[var(--surface-1)] hover:text-[var(--text)]'

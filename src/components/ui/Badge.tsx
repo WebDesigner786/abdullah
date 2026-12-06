@@ -14,7 +14,7 @@ const variantMap: Record<BadgeVariant, string> = {
   neutral:
     'bg-[var(--surface-2)] text-[var(--text-muted)] border border-[var(--border)]',
   subtle:
-    'bg-[rgba(255,255,255,0.03)] text-[var(--text-muted)] border border-[var(--border)]',
+    'bg-[var(--surface-1)] text-[var(--text-muted)] border border-[var(--border)]',
   status:
     'bg-[var(--surface-1)] text-[var(--text)] border border-[var(--border-strong)]',
 };
