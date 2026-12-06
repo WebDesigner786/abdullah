@@ -19,6 +19,8 @@ export const HIDDEN_REPOSITORIES = [
   'WebDesigner786/abdullah',
   // Older copy of Ab Hogi Parhai; the live version is itxmeabdullah/abhogiparhai.
   'WebDesigner786/ab-hogi-parhai',
+  // Still in development in its own workflow; not ready to showcase yet.
+  'WebDesigner786/social-autopilot',
 ];
 
 /** Deployments not recorded in a repository's GitHub "Website" field. "owner/name" -> URL. */

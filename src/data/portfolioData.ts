@@ -60,7 +60,6 @@ const FALLBACK_SHOWCASE: { fullName: string; website?: string }[] = [
   { fullName: 'itxmeabdullah/abhogiparhai', website: 'https://ab-hogiparhai.netlify.app/' },
   { fullName: 'WebDesigner786/signalmend' },
   { fullName: 'WebDesigner786/hooklabs-ai' },
-  { fullName: 'WebDesigner786/social-autopilot' },
 ];
 
 const filterFallbackRepositories = (repositories: GitHubRepository[]): GitHubRepository[] =>
