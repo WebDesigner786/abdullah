@@ -8,7 +8,7 @@ import { PROJECTS } from '../content/projects';
 
 /** Plain, text-first version of the CV: readable by search engines and applicant-tracking systems. */
 const CvSection: React.FC<{ id: string; title: string; children: React.ReactNode }> = ({ id, title, children }) => (
-  <section aria-labelledby={id} className="grid grid-cols-1 gap-4 border-t border-[var(--border)] py-10 lg:grid-cols-12 lg:gap-10">
+  <section aria-labelledby={id} className="cv-section grid grid-cols-1 gap-4 border-t border-[var(--border)] py-10 lg:grid-cols-12 lg:gap-10">
     <h2 id={id} className="font-serif-display text-3xl text-[var(--text)] lg:col-span-3">
       {title}
     </h2>
@@ -35,7 +35,8 @@ export const CvPage: React.FC = () => (
         </>
       }
     >
-      <div className="mt-8 flex flex-wrap gap-3">
+      <p className="print-only mt-2 text-sm">Online version: www.m-abdullah.me/cv · GitHub: WebDesigner786, itxmeabdullah</p>
+      <div className="no-print mt-8 flex flex-wrap gap-3">
         <ButtonLink href={CV_URL} download variant="primary" size="lg">
           <Download className="h-4 w-4" aria-hidden="true" />
           <span>Download PDF</span>
@@ -47,7 +48,7 @@ export const CvPage: React.FC = () => (
       </div>
     </PageHeader>
 
-    <Container className="pb-24">
+    <Container className="cv-body pb-24">
       <CvSection id="cv-summary" title="Summary">
         <p className="max-w-[70ch] text-lg">{CV_SUMMARY}</p>
       </CvSection>

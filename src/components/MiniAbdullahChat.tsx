@@ -305,7 +305,7 @@ export const MiniAbdullahChat: React.FC = () => {
   const currentExpression = expression;
 
   return (
-    <div className="fixed bottom-5 right-4 z-[60] sm:bottom-6 sm:right-6">
+    <div className="no-print fixed bottom-5 right-4 z-[60] sm:bottom-6 sm:right-6">
       <AnimatePresence>
         {isOpen && (
           <m.section

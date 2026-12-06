@@ -33,7 +33,7 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="border-t border-[var(--border)] bg-[var(--bg)] pb-12 pt-16">
+    <footer className="no-print border-t border-[var(--border)] bg-[var(--bg)] pb-12 pt-16">
       <Container>
         <p className="font-serif-display mb-14 max-w-4xl text-[clamp(2.2rem,1.4rem+3.6vw,4.75rem)] leading-[1.02] text-[var(--text)]">
           Thanks for scrolling this far. <em className="text-[var(--text-faint)]">Now go build something.</em>
