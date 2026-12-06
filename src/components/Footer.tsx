@@ -31,25 +31,23 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="border-t border-[var(--border)] bg-[var(--bg)] py-12">
+    <footer className="border-t border-[var(--border)] bg-[var(--bg)] pb-12 pt-16">
       <Container>
+        <p className="font-serif-display mb-14 max-w-4xl text-[clamp(2.2rem,1.4rem+3.6vw,4.75rem)] leading-[1.02] text-[var(--text)]">
+          Thanks for scrolling this far. <em className="text-[var(--text-faint)]">Now go build something.</em>
+        </p>
         <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
           {/* Wordmark + Motto */}
           <div>
             <a
               href="#hero"
-              className="inline-flex items-center gap-2.5 text-base font-semibold tracking-tight text-[var(--text)]"
+              aria-label={`${PERSONAL_INFO.name}, back to top`}
+              className="font-serif-display inline-flex text-3xl text-[var(--text)]"
             >
-              <span
-                aria-hidden="true"
-                className="flex h-7 w-7 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--surface-2)] font-mono text-xs font-semibold"
-              >
-                MA
-              </span>
-              <span>{PERSONAL_INFO.name}</span>
+              Abdullah<span className="text-[var(--accent)]">.</span>
             </a>
-            <p className="type-mono mt-2 text-xs text-[var(--text-muted)]">
-              &ldquo;Learning. Building. Becoming.&rdquo; · NUST SEECS
+            <p className="mt-1 text-sm text-[var(--text-muted)]">
+              Learning, building, shipping. NUST SEECS.
             </p>
           </div>
 
@@ -96,10 +94,10 @@ export const Footer: React.FC = () => {
 
         <div className="mt-8 flex flex-col items-start justify-between gap-2 border-t border-[var(--border)] pt-6 sm:flex-row sm:items-center">
           <p className="type-mono text-xs text-[var(--text-muted)]">
-            © {new Date().getFullYear()} {PERSONAL_INFO.name}. All rights reserved.
+            © {new Date().getFullYear()} {PERSONAL_INFO.name}
           </p>
           <p className="type-mono text-xs text-[var(--text-muted)]">
-            Islamabad, Pakistan
+            Made in Islamabad, Pakistan
           </p>
         </div>
       </Container>

@@ -1,10 +1,8 @@
 import { 
   GitHubRepository,
-  TimelineMilestone, 
-  SkillCategory, 
-  MindsetPrinciple, 
-  FutureVisionStage, 
-  SocialLink 
+  TimelineMilestone,
+  SkillCategory,
+  SocialLink,
 } from '../types/portfolio';
 
 /** Primary GitHub account (profile links). */
@@ -156,221 +154,84 @@ export const PERSONAL_INFO = {
 export const TIMELINE_MILESTONES: TimelineMilestone[] = [
   {
     year: '2024',
-    title: 'Spark of Curiosity & Foundations',
-    subtitle: 'Stepping into Computer Science',
-    description: 'Decided to move from a passive consumer of technology to an active builder. Started dedicating intentional hours every day to learning programming fundamentals, computational thinking, and software architecture basics.',
-    badge: 'Foundations',
-    icon: 'Terminal',
+    title: 'Started writing code',
+    description: 'Decided to build software instead of only using it. A few hours a day on programming basics, logic and the tools developers actually use.',
     status: 'completed',
-    highlights: [
-      'Discovered passion for building software from scratch.',
-      'Studied core programming logic, web basics, and software tools.',
-      'Committed to a multi-year discipline of consistent deep learning.'
-    ]
   },
   {
     year: '2025',
-    title: 'Web Engineering & Development Acceleration',
-    subtitle: 'Deepening Programming Skills',
-    description: 'Sharpened technical capability across modern web development, frontend frameworks, responsive user interfaces, and backend integration. Began testing real ideas in code.',
-    badge: 'Skill Building',
-    icon: 'Layers',
+    title: 'Went deep on the web',
+    description: 'JavaScript, React, Node.js and Tailwind. Learned git properly, built responsive interfaces and wired up my first real APIs.',
     status: 'completed',
-    highlights: [
-      'Built proficiency in modern JavaScript, React, Tailwind CSS, and Node.js.',
-      'Explored API integrations, state management, and modern component design.',
-      'Adopted software engineering best practices: git version control, clean modular code, and responsiveness.'
-    ]
   },
   {
     year: '2026',
-    title: 'Joining NUST SEECS & Academic Immersion',
-    subtitle: 'BS Computer Science at Pakistan’s Premier Tech Institute',
-    description: 'Commenced the prestigious BSCS degree program at the School of Electrical Engineering and Computer Science (SEECS) at NUST. Immersing in rigorous computer science theory, algorithms, and collaborative engineering.',
-    badge: 'Current Chapter',
-    icon: 'GraduationCap',
+    title: 'Joined NUST SEECS',
+    description: 'Started a BS in Computer Science in Islamabad: algorithms, systems and a lot of maths, alongside my own projects.',
     status: 'current',
-    highlights: [
-      'Admitted to BSCS at NUST SEECS (Islamabad, Pakistan).',
-      'Focusing on high academic rigor alongside hands-on product experimentation.',
-      'Connecting with ambitious peers, mentors, and the university research ecosystem.'
-    ]
   },
   {
-    year: '2026+',
-    title: 'AI Experiments & First SaaS Prototypes',
-    subtitle: 'Building Products in Public',
-    description: 'Launched "Ab Hogi Parhai" as an early AI student productivity project. Actively experimenting with generative AI workflows, SaaS monetization architectures, and solving problems experienced by peers.',
-    badge: 'Active Iteration',
-    icon: 'Cpu',
+    year: '2026',
+    title: 'Shipped Ab Hogi Parhai',
+    description: 'An AI study workspace that answers from your own lecture slides and cites the page. Live, and still improving.',
     status: 'current',
-    highlights: [
-      'Shipped live prototype of Ab Hogi Parhai (ab-hogi-parhai.netlify.app).',
-      'Iterating on real student feedback and AI workflow prompt engineering.',
-      'Balancing university coursework with daily shipping momentum.'
-    ]
+  },
+];
+
+export const BELIEFS: { title: string; detail: string }[] = [
+  {
+    title: 'You learn it when you build it.',
+    detail: 'Tutorials feel productive. A compiler error at 2am, an edge case, a deploy that fails: that is where it actually sticks.',
   },
   {
-    year: 'Future',
-    title: 'Exceptional Engineer & Scalable SaaS Founder',
-    subtitle: 'Long-Term Vision',
-    description: 'Long-term ambition to become an exceptional software engineer, architecting resilient, high-scale digital platforms and founding successful SaaS companies that achieve global reach and financial independence.',
-    badge: 'North Star',
-    icon: 'Rocket',
-    status: 'upcoming',
-    highlights: [
-      'Master high-level system design, distributed systems, and modern AI engineering.',
-      'Build and scale revenue-generating software products that solve critical problems.',
-      'Turn relentless discipline and early experiments into an enduring technology venture.'
-    ]
-  }
+    title: 'Consistency beats motivation.',
+    detail: 'An hour every day, including the boring days, adds up to far more than the occasional all-nighter.',
+  },
+  {
+    title: 'Small, sharp tools win.',
+    detail: 'Solve one annoying problem really well for a few people before trying to solve everything for everyone.',
+  },
+  {
+    title: 'A broken build is just data.',
+    detail: 'When something fails it tells you exactly what to fix next. That is not defeat, it is the job.',
+  },
 ];
 
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
-    title: 'Programming & Software',
-    description: 'Core languages and runtime platforms used to write logic and implement software systems.',
-    icon: 'Code2',
+    title: 'Use every day',
+    description: 'What most of my projects are built with.',
     skills: [
-      { name: 'Python', levelDescription: 'Scripting, AI prototyping, data manipulation', highlight: true, tag: 'Core' },
-      { name: 'JavaScript (ES6+)', levelDescription: 'Modern frontend & backend asynchronous programming', highlight: true, tag: 'Core' },
-      { name: 'React.js', levelDescription: 'Component architecture, hooks, state management', highlight: true, tag: 'Primary' },
-      { name: 'Node.js', levelDescription: 'Server-side execution, RESTful APIs, CLI tools', highlight: false, tag: 'Backend' },
-      { name: 'HTML5', levelDescription: 'Semantic structure, accessibility, clean DOM trees', highlight: false },
-      { name: 'CSS3', levelDescription: 'Modern layouts, flexbox, grid, animations', highlight: false },
-    ]
+      { name: 'JavaScript', levelDescription: 'Modern ES features, async code, the browser and Node' },
+      { name: 'TypeScript', levelDescription: 'Typed React apps and serverless functions' },
+      { name: 'React', levelDescription: 'Components, hooks, state and data fetching' },
+      { name: 'Tailwind CSS', levelDescription: 'Responsive, accessible interfaces' },
+      { name: 'HTML & CSS', levelDescription: 'Semantic markup, layout, animation' },
+      { name: 'Git & GitHub', levelDescription: 'Branches, pull requests, clean history' },
+    ],
   },
   {
-    title: 'Web & Interface Engineering',
-    description: 'Techniques and frameworks to create responsive, high-performance, and accessible web experiences.',
-    icon: 'Layout',
+    title: 'Comfortable with',
+    description: 'Used in shipped projects, still getting sharper.',
     skills: [
-      { name: 'Responsive Web Dev', levelDescription: 'Mobile-first fluid layouts across all device viewports', highlight: true, tag: 'Proficient' },
-      { name: 'UI / UX Design', levelDescription: 'Visual hierarchy, typography, dark-first aesthetics', highlight: true, tag: 'Proficient' },
-      { name: 'Frontend Architecture', levelDescription: 'Modular components, reusable patterns, clean props', highlight: false },
-      { name: 'Backend Integration', levelDescription: 'API consumption, serverless functions, database queries', highlight: false },
-      { name: 'RESTful APIs', levelDescription: 'JSON schemas, authentication headers, error handling', highlight: false },
-    ]
+      { name: 'Node.js', levelDescription: 'Express servers, REST APIs, CLI scripts' },
+      { name: 'Python', levelDescription: 'Scripting, prototyping, data wrangling' },
+      { name: 'Serverless functions', levelDescription: 'Vercel and Netlify functions, caching, timeouts' },
+      { name: 'LLM APIs', levelDescription: 'Gemini integration, prompting, grounding answers in documents' },
+      { name: 'REST APIs', levelDescription: 'Designing and consuming JSON APIs, error handling' },
+      { name: 'UI / UX', levelDescription: 'Hierarchy, typography, accessibility basics' },
+    ],
   },
   {
-    title: 'AI, SaaS & Product Thinking',
-    description: 'Bridging technical engineering with real user utility, automation, and sustainable product workflows.',
-    icon: 'Bot',
+    title: 'Learning right now',
+    description: 'At NUST and on my own time.',
     skills: [
-      { name: 'Generative AI Integration', levelDescription: 'Prompt engineering, LLM API integration, context structuring', highlight: true, tag: 'High Focus' },
-      { name: 'AI-Powered Applications', levelDescription: 'Building student and developer productivity tools', highlight: true, tag: 'Active Building' },
-      { name: 'SaaS Foundations', levelDescription: 'Auth models, multi-tenancy concepts, value delivery', highlight: false },
-      { name: 'Workflow Automation', levelDescription: 'Scripting repetitive tasks and pipeline optimization', highlight: false },
-      { name: 'Product Development', levelDescription: 'Iterative feedback loops, problem definition, rapid prototyping', highlight: false },
-    ]
+      { name: 'Data structures & algorithms', levelDescription: 'Trees, graphs, dynamic programming, complexity' },
+      { name: 'System design', levelDescription: 'Caching, scaling, queues, trade-offs' },
+      { name: 'Databases', levelDescription: 'Schema design, SQL, indexing' },
+      { name: 'ML fundamentals', levelDescription: 'Statistics, model evaluation, embeddings' },
+    ],
   },
-  {
-    title: 'Currently Deep-Diving & Learning',
-    description: 'Disciplined academic and self-directed curriculum being actively mastered right now.',
-    icon: 'BookOpen',
-    skills: [
-      { name: 'Data Structures & Algorithms', levelDescription: 'Trees, graphs, dynamic programming, algorithmic complexity', highlight: true, tag: 'Academic Rigor' },
-      { name: 'Advanced Python', levelDescription: 'OOP principles, generators, async programming, typing', highlight: true, tag: 'Active Study' },
-      { name: 'Software Engineering Principles', levelDescription: 'Design patterns, clean code, testing, modularity', highlight: false },
-      { name: 'AI / ML Fundamentals', levelDescription: 'Statistical foundations, model evaluation, embeddings', highlight: false },
-      { name: 'System Design Basics', levelDescription: 'Caching, horizontal scaling, microservices vs monoliths', highlight: false },
-      { name: 'Scalable SaaS Architecture', levelDescription: 'Database indexing, rate limiting, secure payments', highlight: false },
-    ]
-  }
-];
-
-export const MINDSET_PRINCIPLES: MindsetPrinciple[] = [
-  {
-    id: 1,
-    title: 'Learn by Building',
-    quote: 'Building beats endlessly consuming tutorials.',
-    detail: 'Reading documentation or watching courses gives the illusion of competence. True learning only crystallizes when you encounter a compiler error, debug an edge case, and deploy something real to production.',
-    icon: 'Hammer'
-  },
-  {
-    id: 2,
-    title: 'Every Project is an Experiment',
-    quote: 'Treat each build as a hypothesis testing loop.',
-    detail: 'Not every idea needs to become a billion-dollar venture immediately. Viewing projects as low-stakes experiments removes fear of imperfection and accelerates the rate of shipping.',
-    icon: 'FlaskConical'
-  },
-  {
-    id: 3,
-    title: 'Skills Compound Over Time',
-    quote: 'Knowledge compounds like interest; start early and stay relentless.',
-    detail: 'An hour of deliberate programming practice every single day outperforms sporadic 10-hour weekend sprints. Over 3 to 5 years, small daily increments yield exponential mastery.',
-    icon: 'TrendingUp'
-  },
-  {
-    id: 4,
-    title: 'Adaptability in Accelerating Tech',
-    quote: 'Tools evolve rapidly; core thinking principles endure.',
-    detail: 'AI and software tooling will continue shifting at breakneck speed. The winners are not those wedded to a specific library, but those who can grasp fundamental logic and adapt swiftly.',
-    icon: 'Zap'
-  },
-  {
-    id: 5,
-    title: 'Micro-Products Become Businesses',
-    quote: 'Small, sharp utility products can grow into enduring enterprises.',
-    detail: 'Solving one painful, specific problem exceptionally well for a small cohort of users is the most viable path to bootstrapping sustainable SaaS ventures.',
-    icon: 'Sparkles'
-  },
-  {
-    id: 6,
-    title: 'Failure is Raw Feedback',
-    quote: 'Rejection and broken builds are simply data points.',
-    detail: 'If a project fails to gain traction or code refactoring gets messy, that is not defeat — it is high-fidelity telemetry revealing exactly what needs improvement next time.',
-    icon: 'RefreshCw'
-  },
-  {
-    id: 7,
-    title: 'Consistency Outlasts Motivation',
-    quote: 'Discipline takes over where initial excitement runs dry.',
-    detail: 'Anyone can code when inspired. The builder who separates themselves is the one who sits down and solves problems on ordinary, mundane Tuesdays when motivation is nowhere to be found.',
-    icon: 'ShieldCheck'
-  },
-  {
-    id: 8,
-    title: 'Build What People Actually Use',
-    quote: 'Technology is only as meaningful as the utility it provides.',
-    detail: 'Impressive code that collects dust solves nothing. I strive to build software that removes friction, saves hours for students, or simplifies life for end users.',
-    icon: 'Users'
-  }
-];
-
-export const FUTURE_VISION_STAGES: FutureVisionStage[] = [
-  {
-    phase: 'Phase 1',
-    timeframe: '2026',
-    title: 'Rigorous Foundations & University Immersion',
-    description: 'Establish rock-solid computational theory, mathematical understanding, and programming rigor within the BSCS program at NUST SEECS.',
-    focusAreas: ['CS Fundamentals & C/Python', 'Data Structures & Algorithmic Thinking', 'Object-Oriented Design', 'NUST Academic Excellence'],
-    mindsetNote: 'Rooting future software architecture in unshakeable fundamentals.'
-  },
-  {
-    phase: 'Phase 2',
-    timeframe: '2026 – 2027',
-    title: 'Deep Engineering & Advanced Technical Fluency',
-    description: 'Elevate from syntax fluency to comprehensive software engineering capability: advanced DSA, systems architecture, and production AI pipelines.',
-    focusAreas: ['Advanced DSA Mastery', 'System Design & Distributed Patterns', 'Full-Stack Performance Optimization', 'Production LLM Integration'],
-    mindsetNote: 'Transitioning from building prototypes to engineering scalable systems.'
-  },
-  {
-    phase: 'Phase 3',
-    timeframe: '2027+',
-    title: 'Sophisticated Software Products & Global SaaS',
-    description: 'Design, launch, and market increasingly intricate digital products with clean user experience and robust backend architectures.',
-    focusAreas: ['Multi-tenant SaaS Platforms', 'AI-Driven Workflow Solutions', 'Automated DevOps & CI/CD', 'Real-world User Acquisition'],
-    mindsetNote: 'Shipping software that solves tangible problems for users worldwide.'
-  },
-  {
-    phase: 'Long-Term',
-    timeframe: 'The Ultimate Ambition',
-    title: 'Exceptional Engineer & Independent SaaS Entrepreneur',
-    description: 'Achieve significant technical mastery as an engineer while building sustainable, revenue-generating software businesses that grant financial and creative independence.',
-    focusAreas: ['Enterprise-Grade Software Leadership', 'Bootstrapped SaaS Ecosystems', 'Technological Impact & Mentorship', 'Global Digital Ventures'],
-    mindsetNote: 'Achieving autonomy through products built with discipline and vision.'
-  }
 ];
 
 export const SOCIAL_LINKS: SocialLink[] = [
@@ -431,7 +292,7 @@ export const SOCIAL_LINKS: SocialLink[] = [
 ];
 
 export const NAVIGATION_LINKS = [
-  { name: 'Projects', href: '#projects' },
+  { name: 'Work', href: '#projects' },
   { name: 'About', href: '#about' },
   { name: 'Stack', href: '#stack' },
   { name: 'Contact', href: '#contact' },

@@ -12,7 +12,6 @@ import {
 import { SOCIAL_LINKS } from '../data/portfolioData';
 import { GithubIcon, LinkedinIcon, XTwitterIcon } from '../components/BrandIcons';
 import { Section } from '../components/ui/Section';
-import { BentoCard } from '../components/ui/Card';
 import { Button, ButtonLink } from '../components/ui/Button';
 import { Reveal } from '../components/ui/Reveal';
 import type { ToastVariant } from '../components/Toast';
@@ -213,24 +212,25 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onNotify }) => {
   return (
     <Section
       id="contact"
+      number="04"
       eyebrow="Contact"
-      title="Let’s build something"
-      description="Always open to discussing software engineering, AI-integrated SaaS prototypes, student productivity tools, or meaningful collaborations."
+      title={
+        <>
+          Got an idea? <em className="text-[var(--accent)]">Let&rsquo;s talk.</em>
+        </>
+      }
+      description="Internships, freelance work, a hackathon team, or just a question about something I built. I read every message."
     >
       <Reveal>
-        <BentoCard className="p-6 sm:p-8 lg:p-10">
+        <div>
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Left Column: Direct Actions & Socials */}
             <div className="flex flex-col justify-between gap-8 lg:col-span-5">
               <div>
-                <h3 className="type-h3">Direct actions</h3>
-                <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">
-                  Whether you want to talk about software engineering, AI/SaaS products, internships, or hackathons, pick the fastest channel below.
-                </p>
-
+                <h3 className="type-mono-upper text-[var(--text-faint)]">Email me</h3>
                 <a
                   href={`mailto:${primaryEmail}`}
-                  className="type-mono mt-5 inline-block break-all text-[var(--text)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--accent)]"
+                  className="font-serif-display mt-3 inline-block break-all text-[clamp(1.6rem,1.1rem+1.6vw,2.4rem)] leading-tight text-[var(--text)] underline decoration-[var(--accent)] decoration-1 underline-offset-[0.18em] transition-colors hover:text-[var(--accent-strong)] hover:decoration-2"
                 >
                   {primaryEmail}
                 </a>
@@ -238,10 +238,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onNotify }) => {
                 {/* Primary one-click actions */}
                 <div className="mt-5 flex flex-col gap-3 sm:flex-row lg:flex-col">
                   <Button
-                    variant="primary"
+                    variant="secondary"
                     size="lg"
                     onClick={handleCopyEmail}
-                    className="w-full justify-between"
+                    className="w-full"
                   >
                     <span className="inline-flex items-center gap-2">
                       {emailCopied ? (
@@ -251,9 +251,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onNotify }) => {
                       )}
                       <span>{emailCopied ? 'Copied' : 'Copy email'}</span>
                     </span>
-                    <span className="type-mono text-xs opacity-80">
-                      {emailCopied ? 'Ready' : '1-click'}
-                    </span>
+
                   </Button>
 
                   {whatsappUrl && (
@@ -294,8 +292,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onNotify }) => {
 
               {/* Social Profiles */}
               <div className="border-t border-[var(--border)] pt-6">
-                <p className="type-mono-upper mb-3 text-[var(--text-muted)]">
-                  Elsewhere
+                <p className="type-mono-upper mb-3 text-[var(--text-faint)]">
+                  Or find me on
                 </p>
                 <div className="flex flex-wrap items-center gap-2.5">
                   {socialProfiles.map((profile) => (
@@ -318,9 +316,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onNotify }) => {
 
             {/* Right Column: Accessible Contact Form (mailto fallback, no fake success) */}
             <div className="border-t border-[var(--border)] pt-8 lg:col-span-7 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
-              <h3 className="type-h3">Send a message</h3>
+              <h3 className="font-serif-display text-3xl text-[var(--text)]">Or write it here</h3>
               <p className="mt-2 text-sm text-[var(--text-muted)]">
-                Draft your note here—submitting opens your default email client pre-addressed and pre-filled.
+                Hitting send opens your email app with everything filled in. Nothing is stored on this site.
               </p>
 
               <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
@@ -437,7 +435,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onNotify }) => {
                     onBlur={(e) => handleBlur('message', e.target.value)}
                     aria-invalid={errors.message ? 'true' : 'false'}
                     aria-describedby={errors.message ? 'contact-message-error' : undefined}
-                    placeholder="Tell me about what you’re building or how we can work together…"
+                    placeholder="Hey Abdullah, I saw your project and…"
                     className={`field-input w-full resize-y rounded-md border bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--text-faint)] transition-colors ${
                       errors.message
                         ? 'user-invalid-fallback border-rose-400'
@@ -463,16 +461,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onNotify }) => {
                     disabled={isSubmitting}
                     className="w-full sm:w-auto"
                   >
-                    <span>{isSubmitting ? 'Opening email client…' : 'Open email draft'}</span>
+                    <span>{isSubmitting ? 'Opening your email app…' : 'Send it'}</span>
                     <Send
                       aria-hidden="true"
                       className="h-4 w-4 transition-transform duration-[var(--dur-fast)] group-hover:translate-x-0.5"
                     />
                   </Button>
 
-                  <span className="type-mono text-xs text-[var(--text-muted)]">
-                    Uses your local email client
-                  </span>
+
                 </div>
 
                 {draftLaunched && (
@@ -493,7 +489,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onNotify }) => {
               </form>
             </div>
           </div>
-        </BentoCard>
+        </div>
       </Reveal>
     </Section>
   );

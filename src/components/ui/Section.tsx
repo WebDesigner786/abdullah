@@ -4,9 +4,12 @@ import { Reveal } from './Reveal';
 
 interface SectionProps {
   id: string;
+  /** Short label shown above the title, e.g. "Selected work". */
   eyebrow: string;
-  title: string;
-  description?: string;
+  /** Chapter number shown next to the eyebrow, e.g. "01". */
+  number?: string;
+  title: React.ReactNode;
+  description?: React.ReactNode;
   children: React.ReactNode;
   className?: string;
   headerRight?: React.ReactNode;
@@ -15,6 +18,7 @@ interface SectionProps {
 export const Section: React.FC<SectionProps> = ({
   id,
   eyebrow,
+  number,
   title,
   description,
   children,
@@ -28,28 +32,25 @@ export const Section: React.FC<SectionProps> = ({
       id={id}
       tabIndex={-1}
       aria-labelledby={headingId}
-      className={`relative py-20 lg:py-28 outline-none ${className}`}
+      className={`relative py-20 outline-none lg:py-28 ${className}`}
     >
       <Container>
-        <Reveal className="mb-12 lg:mb-16 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <p className="type-mono-upper mb-3 inline-flex items-center gap-2 text-[var(--text-muted)]">
-              <span
-                aria-hidden="true"
-                className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]"
-              />
-              {eyebrow}
+        <Reveal className="mb-12 lg:mb-16">
+          <div className="mb-8 flex items-center gap-4 border-t border-[var(--border)] pt-4 lg:mb-10">
+            <p className="type-mono-upper flex items-center gap-3 text-[var(--text-muted)]">
+              {number && <span className="text-[var(--accent)]">{number}</span>}
+              <span>{eyebrow}</span>
             </p>
-            <h2 id={headingId} className="type-h2">
-              {title}
-            </h2>
-            {description && (
-              <p className="type-body mt-4">
-                {description}
-              </p>
-            )}
           </div>
-          {headerRight && <div className="shrink-0">{headerRight}</div>}
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-3xl">
+              <h2 id={headingId} className="type-h2">
+                {title}
+              </h2>
+              {description && <p className="type-body mt-5">{description}</p>}
+            </div>
+            {headerRight && <div className="shrink-0">{headerRight}</div>}
+          </div>
         </Reveal>
 
         {children}

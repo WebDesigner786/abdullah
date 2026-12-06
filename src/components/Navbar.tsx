@@ -133,27 +133,19 @@ export const Navbar: React.FC = () => {
           isHidden ? '-translate-y-full' : 'translate-y-0'
         }`}
       >
-        <div className="mx-auto w-full max-w-[1200px] px-4 pt-3 sm:px-5 lg:px-8 lg:pt-4">
-          <div
-            className={`mx-auto flex items-center justify-between rounded-pill px-4 py-2 transition-[background-color,border-color,box-shadow] duration-[var(--dur-fast)] ease-[var(--ease-out)] md:max-w-[760px] md:px-5 ${
-              isScrolled
-                ? 'glass-nav border-[var(--border-strong)] shadow-xl shadow-black/40'
-                : 'border border-[var(--border)] bg-[rgba(11,15,25,0.45)] backdrop-blur-md'
-            }`}
-          >
+        <div
+          className={`border-b transition-[background-color,border-color] duration-[var(--dur-base)] ease-[var(--ease-out)] ${
+            isScrolled ? 'glass-nav border-x-0 border-t-0' : 'border-transparent bg-transparent'
+          }`}
+        >
+          <div className="mx-auto flex w-full max-w-[1200px] items-center justify-between px-5 py-2.5 lg:px-8">
             {/* Wordmark (folds Home link) */}
             <a
               href="#hero"
-              aria-label="M. Abdullah — Back to top"
-              className="group inline-flex min-h-[44px] items-center gap-2.5 rounded-pill pr-2 text-sm font-semibold tracking-tight text-[var(--text)] transition-colors hover:text-white"
+              aria-label="Muhammad Abdullah, back to top"
+              className="font-serif-display inline-flex min-h-[44px] items-center text-[1.65rem] leading-none text-[var(--text)]"
             >
-              <span
-                aria-hidden="true"
-                className="flex h-7 w-7 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--surface-2)] font-mono text-xs font-semibold text-[var(--text)] transition-colors group-hover:border-[var(--accent)]"
-              >
-                MA
-              </span>
-              <span className="whitespace-nowrap">M. Abdullah</span>
+              Abdullah<span className="text-[var(--accent)]">.</span>
             </a>
 
             {/* Primary Navigation (4 links) */}
@@ -161,7 +153,7 @@ export const Navbar: React.FC = () => {
               aria-label="Primary"
               className="hidden items-center gap-1 md:flex"
             >
-              {NAVIGATION_LINKS.map((link) => {
+              {NAVIGATION_LINKS.map((link, index) => {
                 const targetId = link.href.replace('#', '');
                 const isActive = activeSection === targetId;
 
@@ -170,19 +162,22 @@ export const Navbar: React.FC = () => {
                     key={link.name}
                     href={link.href}
                     aria-current={isActive ? 'location' : undefined}
-                    className={`relative inline-flex min-h-[40px] items-center gap-2 rounded-pill px-3.5 py-2 text-sm font-medium transition-colors duration-[var(--dur-fast)] ${
+                    className={`group/nav relative inline-flex min-h-[40px] items-baseline gap-1.5 px-3 py-2 text-sm font-medium transition-colors duration-[var(--dur-fast)] ${
                       isActive
                         ? 'text-[var(--text)]'
                         : 'text-[var(--text-muted)] hover:text-[var(--text)]'
                     }`}
                   >
+                    <span aria-hidden="true" className="type-mono text-[0.7rem] text-[var(--text-faint)]">
+                      0{index + 1}
+                    </span>
+                    <span>{link.name}</span>
                     <span
                       aria-hidden="true"
-                      className={`h-1.5 w-1.5 rounded-full bg-[var(--accent)] transition-[opacity,transform] duration-[var(--dur-fast)] ${
-                        isActive ? 'scale-100 opacity-100' : 'scale-0 opacity-0'
+                      className={`absolute inset-x-3 bottom-1 h-px origin-left bg-[var(--accent)] transition-transform duration-[var(--dur-base)] ease-[var(--ease-out)] ${
+                        isActive ? 'scale-x-100' : 'scale-x-0 group-hover/nav:scale-x-100'
                       }`}
                     />
-                    <span>{link.name}</span>
                   </a>
                 );
               })}
@@ -237,15 +232,9 @@ export const Navbar: React.FC = () => {
                 <a
                   href="#hero"
                   onClick={() => closeDrawer(false)}
-                  className="inline-flex min-h-[44px] items-center gap-2.5 text-sm font-semibold text-[var(--text)]"
+                  className="font-serif-display inline-flex min-h-[44px] items-center text-2xl text-[var(--text)]"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--surface-2)] font-mono text-xs font-semibold"
-                  >
-                    MA
-                  </span>
-                  <span>Muhammad Abdullah</span>
+                  Abdullah<span className="text-[var(--accent)]">.</span>
                 </a>
                 <button
                   ref={closeBtnRef}
@@ -269,7 +258,7 @@ export const Navbar: React.FC = () => {
                       href={link.href}
                       onClick={() => closeDrawer(false)}
                       aria-current={isActive ? 'location' : undefined}
-                      className={`flex min-h-[48px] items-center justify-between rounded-md px-4 text-base font-medium transition-colors ${
+                      className={`font-serif-display flex min-h-[56px] items-center justify-between rounded-md px-4 text-3xl transition-colors ${
                         isActive
                           ? 'border border-[var(--border-strong)] bg-[var(--surface-2)] text-[var(--text)]'
                           : 'border border-transparent text-[var(--text-muted)] hover:bg-[var(--surface-1)] hover:text-[var(--text)]'

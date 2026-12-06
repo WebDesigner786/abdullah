@@ -32,41 +32,17 @@ export interface GitHubRepositoryDetails {
 export interface TimelineMilestone {
   year: string;
   title: string;
-  subtitle: string;
   description: string;
-  badge: string;
-  highlights: string[];
   status: 'completed' | 'current' | 'upcoming';
-  icon: string;
 }
 
 export interface SkillCategory {
   title: string;
   description: string;
-  icon: string;
   skills: {
     name: string;
     levelDescription: string;
-    highlight?: boolean;
-    tag?: string;
   }[];
-}
-
-export interface MindsetPrinciple {
-  id: number;
-  title: string;
-  quote: string;
-  detail: string;
-  icon: string;
-}
-
-export interface FutureVisionStage {
-  phase: string;
-  timeframe: string;
-  title: string;
-  description: string;
-  focusAreas: string[];
-  mindsetNote: string;
 }
 
 export interface SocialLink {
