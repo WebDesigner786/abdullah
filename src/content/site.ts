@@ -4,6 +4,8 @@ export const SITE_URL = 'https://www.m-abdullah.me';
 export const SITE_NAME = 'Muhammad Abdullah';
 export const DEFAULT_OG_IMAGE = '/og-image.jpg';
 export const CV_URL = '/muhammad-abdullah-cv.pdf';
+/** Longer, story-first version for startups and founders. */
+export const BUILDER_CV_URL = '/muhammad-abdullah-cv-builder.pdf';
 export const PORTRAIT_URL = '/muhammad-abdullah.jpg';
 
 export const PERSON = {
