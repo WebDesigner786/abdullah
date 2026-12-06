@@ -9,7 +9,7 @@ const variantClasses: Record<ButtonVariant, string> = {
   secondary:
     'bg-[var(--surface-1)] text-[var(--text)] font-medium border border-[var(--border-strong)] hover:bg-[var(--surface-2)] hover:border-[var(--text-muted)]',
   ghost:
-    'bg-transparent text-[var(--text-muted)] font-medium border border-transparent hover:text-[var(--text)] hover:bg-[var(--surface-2)]',
+    'bg-transparent text-[var(--text-muted)] font-medium border border-transparent hover:text-[var(--text)] hover:bg-[rgba(255,255,255,0.05)]',
 };
 
 const sizeClasses: Record<ButtonSize, string> = {

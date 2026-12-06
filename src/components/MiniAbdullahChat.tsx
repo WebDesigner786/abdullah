@@ -238,9 +238,9 @@ export const MiniAbdullahChat: React.FC = () => {
             role="dialog"
             aria-modal="false"
             aria-labelledby="mini-abdullah-chat-title"
-            className="absolute bottom-[calc(100%+0.75rem)] right-0 flex h-[min(38rem,calc(100dvh-7rem))] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] shadow-[0_24px_60px_-18px_rgba(20,20,20,0.35)]"
+            className="absolute bottom-[calc(100%+0.75rem)] right-0 flex h-[min(38rem,calc(100dvh-7rem))] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] shadow-2xl shadow-black/70"
           >
-            <div className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--surface-1)] px-4 py-3.5">
+            <header className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--surface-1)] px-4 py-3.5">
               <div className="flex min-w-0 items-center gap-3">
                 <div className="h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-[var(--border-strong)] bg-[var(--surface-2)]">
                   <MiniAbdullahAvatar expression={currentExpression} className="h-full w-full" />
@@ -283,7 +283,7 @@ export const MiniAbdullahChat: React.FC = () => {
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
-            </div>
+            </header>
 
             <div
               className="flex-1 space-y-4 overflow-y-auto px-4 py-5"
@@ -347,7 +347,7 @@ export const MiniAbdullahChat: React.FC = () => {
 
               {errorMessage && (
                 <div
-                  className="ml-9 rounded-md border border-rose-400/25 bg-rose-500/10 px-3.5 py-3 text-xs leading-relaxed text-rose-900"
+                  className="ml-9 rounded-md border border-rose-400/25 bg-rose-500/10 px-3.5 py-3 text-xs leading-relaxed text-rose-100"
                   role="alert"
                 >
                   <p>{errorMessage}</p>
@@ -355,7 +355,7 @@ export const MiniAbdullahChat: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => void sendMessage(failedPrompt, true)}
-                      className="mt-2 font-semibold text-rose-800 underline underline-offset-2 hover:text-rose-950"
+                      className="mt-2 font-semibold text-rose-200 underline underline-offset-2 hover:text-white"
                     >
                       Try again
                     </button>
@@ -406,7 +406,7 @@ export const MiniAbdullahChat: React.FC = () => {
         aria-expanded={isOpen}
         aria-controls="mini-abdullah-chat-panel"
         aria-label={isOpen ? 'Mini Abdullah — Close chat' : 'Mini Abdullah — Open chat'}
-        className="group flex min-h-[48px] items-center gap-2.5 rounded-pill border border-[var(--border-strong)] bg-[var(--surface-2)] p-1.5 text-left sm:pr-4 shadow-[0_10px_30px_-10px_rgba(20,20,20,0.35)] transition-[background-color,border-color,transform] duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:border-[var(--accent)] active:scale-[0.97]"
+        className="group flex min-h-[48px] items-center gap-2.5 rounded-pill border border-[var(--border-strong)] bg-[var(--surface-2)] p-1.5 text-left sm:pr-4 shadow-xl shadow-black/50 transition-[background-color,border-color,transform] duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:border-[var(--accent)] active:scale-[0.97]"
       >
         <span className="relative block h-10 w-10 shrink-0 overflow-hidden rounded-full border border-[var(--border-strong)] bg-[var(--bg)]">
           <MiniAbdullahAvatar expression="friendly" className="h-full w-full" />
