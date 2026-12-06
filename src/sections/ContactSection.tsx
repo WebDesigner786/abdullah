@@ -351,12 +351,12 @@ Sent via m-abdullah.me`,
             <div className="border-t border-[var(--border)] pt-8 lg:col-span-7 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
               <h3 className="font-serif-display text-3xl text-[var(--text)]">Or write it here</h3>
               <p className="mt-2 text-sm text-[var(--text-muted)]">
-                Hitting send opens your email app with everything filled in. Nothing is stored on this site.
+                Your message goes straight to my inbox, and I reply by email. Nothing is stored on this site.
               </p>
 
               <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
-                {/* Honeypot field for bot filtering */}
-                <div className="visually-hidden" aria-hidden="true">
+                {/* Honeypot for bots. display:none so browser autofill never fills it. */}
+                <div hidden aria-hidden="true">
                   <label htmlFor="contact-website">Leave this field empty</label>
                   <input
                     id="contact-website"

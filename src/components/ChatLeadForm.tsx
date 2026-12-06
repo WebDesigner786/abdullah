@@ -100,16 +100,10 @@ export const ChatLeadForm: React.FC<ChatLeadFormProps> = ({ draft, openedAt, isL
           <X className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
       </div>
-      {/* Hidden from people; bots fill it in. */}
-      <input
-        type="text"
-        tabIndex={-1}
-        autoComplete="off"
-        aria-hidden="true"
-        value={website}
-        onChange={(event) => setWebsite(event.target.value)}
-        className="absolute -left-[9999px] h-px w-px opacity-0"
-      />
+      {/* Honeypot for bots. display:none (hidden) so phone autofill never fills it. */}
+      <div hidden aria-hidden="true">
+        <input type="text" name="hp_url" tabIndex={-1} autoComplete="off" value={website} onChange={(event) => setWebsite(event.target.value)} />
+      </div>
       <label className="block">
         <span className="visually-hidden">Your name</span>
         <input className={field} value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" autoComplete="name" maxLength={100} />
