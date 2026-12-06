@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import type { ProjectCaseStudy } from '../content/projects';
+import { projectImageSrcSet, type ProjectCaseStudy } from '../content/projects';
 import { Reveal } from './ui/Reveal';
 
 interface ProjectTileProps {
@@ -20,6 +20,8 @@ export const ProjectTile: React.FC<ProjectTileProps> = ({ project, index, headin
         <div className="overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface-1)]">
           <img
             src={project.image}
+            srcSet={projectImageSrcSet(project.image)}
+            sizes="(min-width: 1280px) 560px, (min-width: 768px) 46vw, 92vw"
             alt={project.imageAlt}
             width={1200}
             height={750}

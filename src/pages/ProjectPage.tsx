@@ -6,7 +6,7 @@ import { ProjectTile } from '../components/ProjectTile';
 import { ButtonLink } from '../components/ui/Button';
 import { Container } from '../components/ui/Container';
 import { Reveal } from '../components/ui/Reveal';
-import { PROJECTS, ProjectCaseStudy } from '../content/projects';
+import { PROJECTS, ProjectCaseStudy, projectImageSrcSet } from '../content/projects';
 
 const Block: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
   <Reveal className="grid grid-cols-1 gap-4 border-t border-[var(--border)] py-10 lg:grid-cols-12 lg:gap-10">
@@ -74,6 +74,8 @@ export const ProjectPage: React.FC<{ project: ProjectCaseStudy }> = ({ project }
         <figure className="overflow-hidden rounded-lg border border-[var(--border)]">
           <img
             src={project.image}
+            srcSet={projectImageSrcSet(project.image)}
+            sizes="(min-width: 1280px) 1136px, 92vw"
             alt={project.imageAlt}
             width={1200}
             height={750}
