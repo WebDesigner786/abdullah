@@ -127,7 +127,7 @@ const generateReply = async (apiKey, messages, repositories) => {
         systemInstruction: { parts: [{ text: systemInstruction }] },
         contents: messages,
         generationConfig: {
-          temperature: 0.4,
+          temperature: 0.75,
           maxOutputTokens: MAX_OUTPUT_TOKENS,
         },
       }),
@@ -171,17 +171,17 @@ export default async function handler(request, response) {
 
   if (isRateLimited(getClientKey(request))) {
     response.setHeader('Retry-After', '600');
-    return sendJson(response, 429, { error: 'You’ve reached the chat limit for now. Please try again in a few minutes.' });
+    return sendJson(response, 429, { error: 'Bas bhai, I need a little break! Try again in a few minutes.' });
   }
 
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
-    return sendJson(response, 503, { error: 'The chat assistant is temporarily unavailable.' });
+    return sendJson(response, 503, { error: 'I’m napping right now. Please try again a bit later.' });
   }
 
   const bodyLength = Buffer.byteLength(JSON.stringify(request.body ?? {}), 'utf8');
   if (bodyLength > MAX_REQUEST_LENGTH) {
-    return sendJson(response, 413, { error: 'That message is too long. Please shorten it and try again.' });
+    return sendJson(response, 413, { error: 'That’s a really long message! Can you make it shorter?' });
   }
 
   let messages;
@@ -208,11 +208,11 @@ export default async function handler(request, response) {
     if (result.reply) return sendJson(response, 200, { reply: result.reply });
 
     if (result.status === 429) {
-      return sendJson(response, 429, { error: 'The chat is busy right now. Please try again shortly.' });
+      return sendJson(response, 429, { error: 'Too many people talking to me at once, yaar. Try again shortly?' });
     }
-    return sendJson(response, 502, { error: 'Mini Abdullah couldn’t answer just now. Please try again.' });
+    return sendJson(response, 502, { error: 'Oops, my brain froze for a second. Try again?' });
   } catch (error) {
     console.error('Mini Abdullah could not complete the response.', error);
-    return sendJson(response, 502, { error: 'Mini Abdullah couldn’t answer just now. Please try again.' });
+    return sendJson(response, 502, { error: 'Oops, my brain froze for a second. Try again?' });
   }
 }
