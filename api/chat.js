@@ -4,6 +4,7 @@ import {
 } from './_lib/mini-abdullah-knowledge.js';
 import { GEMINI_MODEL, getGeminiText } from './_lib/github.js';
 import { getShowcaseRepositories } from './_lib/ranking.js';
+import { buildAudienceInstruction, detectAudience } from './_lib/audience.js';
 const MAX_MESSAGES = 8;
 const MAX_MESSAGE_LENGTH = 1600;
 const MAX_REQUEST_LENGTH = 12000;
@@ -102,9 +103,11 @@ const fetchPublicRepositories = async () => {
   return cachedRepositories;
 };
 
-const generateReply = async (apiKey, messages, repositories) => {
+const generateReply = async (apiKey, messages, repositories, audience) => {
   const systemInstruction = [
     MINI_ABDULLAH_SYSTEM_INSTRUCTION,
+    '',
+    buildAudienceInstruction(audience),
     '',
     'Verified portfolio facts:',
     JSON.stringify(miniAbdullahKnowledge),
@@ -171,7 +174,7 @@ export default async function handler(request, response) {
 
   if (isRateLimited(getClientKey(request))) {
     response.setHeader('Retry-After', '600');
-    return sendJson(response, 429, { error: 'Bas bhai, I need a little break! Try again in a few minutes.' });
+    return sendJson(response, 429, { error: 'I need a little break! Try again in a few minutes.' });
   }
 
   const apiKey = process.env.GEMINI_API_KEY;
@@ -185,9 +188,11 @@ export default async function handler(request, response) {
   }
 
   let messages;
+  let hints;
   try {
     const body = typeof request.body === 'string' ? JSON.parse(request.body) : request.body;
     messages = validateMessages(body?.messages);
+    hints = body?.hints;
   } catch {
     return sendJson(response, 400, { error: 'The message could not be read. Please try again.' });
   }
@@ -204,11 +209,17 @@ export default async function handler(request, response) {
   }
 
   try {
-    const result = await generateReply(apiKey, messages, repositories);
+    // First layer: pick tone, language and formality for this visitor.
+    const audience = detectAudience({
+      headers: request.headers,
+      hints,
+      userTexts: messages.filter((message) => message.role === 'user').map((message) => message.parts[0].text),
+    });
+    const result = await generateReply(apiKey, messages, repositories, audience);
     if (result.reply) return sendJson(response, 200, { reply: result.reply });
 
     if (result.status === 429) {
-      return sendJson(response, 429, { error: 'Too many people talking to me at once, yaar. Try again shortly?' });
+      return sendJson(response, 429, { error: 'Too many people are talking to me at once. Try again shortly?' });
     }
     return sendJson(response, 502, { error: 'Oops, my brain froze for a second. Try again?' });
   } catch (error) {
