@@ -406,7 +406,7 @@ export const MiniAbdullahChat: React.FC = () => {
         aria-expanded={isOpen}
         aria-controls="mini-abdullah-chat-panel"
         aria-label={isOpen ? 'Mini Abdullah — Close chat' : 'Mini Abdullah — Open chat'}
-        className="group flex min-h-[48px] items-center gap-2.5 rounded-pill border border-[var(--border-strong)] bg-[var(--surface-2)] p-1.5 text-left sm:pr-4 shadow-xl shadow-black/50 transition-[background-color,border-color,transform] duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:border-[rgba(34,211,238,0.4)] active:scale-[0.97]"
+        className="group flex min-h-[48px] items-center gap-2.5 rounded-pill border border-[var(--border-strong)] bg-[var(--surface-2)] p-1.5 text-left sm:pr-4 shadow-xl shadow-black/50 transition-[background-color,border-color,transform] duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:border-[var(--accent)] active:scale-[0.97]"
       >
         <span className="relative block h-10 w-10 shrink-0 overflow-hidden rounded-full border border-[var(--border-strong)] bg-[var(--bg)]">
           <MiniAbdullahAvatar expression="friendly" className="h-full w-full" />

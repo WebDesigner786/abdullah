@@ -5,9 +5,9 @@ type ButtonSize = 'sm' | 'md' | 'lg';
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-[var(--accent)] text-[var(--accent-ink)] font-semibold hover:bg-[var(--accent-strong)] border border-transparent',
+    'bg-[var(--accent)] text-[var(--accent-ink)] font-semibold hover:bg-[var(--accent-strong)] hover:-translate-y-px border border-transparent',
   secondary:
-    'bg-[var(--surface-1)] text-[var(--text)] font-medium border border-[var(--border-strong)] hover:bg-[var(--surface-2)] hover:border-[rgba(34,211,238,0.38)]',
+    'bg-[var(--surface-1)] text-[var(--text)] font-medium border border-[var(--border-strong)] hover:bg-[var(--surface-2)] hover:border-[var(--text-muted)]',
   ghost:
     'bg-transparent text-[var(--text-muted)] font-medium border border-transparent hover:text-[var(--text)] hover:bg-[rgba(255,255,255,0.05)]',
 };

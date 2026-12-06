@@ -15,44 +15,8 @@ interface ProjectsSectionProps {
   onRetry: () => void;
 }
 
-/** Number of repositories shown in the bento grid before "Show all". */
+/** Number of projects listed before "Show all". */
 const FEATURED_COUNT = 6;
-
-const LG_SPAN_BY_ROW_COUNT: Record<number, string> = {
-  1: 'lg:col-span-12',
-  2: 'lg:col-span-6',
-  3: 'lg:col-span-4',
-};
-
-/**
- * Gap-free bento layout for up to six cards. Desktop: a tall featured card
- * with two cards stacked beside it, then rows of three where the last row
- * stretches to fill the width. Tablet (2 columns): the featured card spans
- * both columns and a leftover final card does too.
- */
-const getBentoSpanClass = (index: number, total: number): string => {
-  const classes: string[] = [];
-
-  // Tablet
-  const isLastOdd = index === total - 1 && (total - 1) % 2 === 1;
-  classes.push(index === 0 || isLastOdd ? 'sm:col-span-2' : 'sm:col-span-1');
-
-  // Desktop
-  if (index === 0) {
-    if (total === 1) classes.push('lg:col-span-12');
-    else if (total === 2) classes.push('lg:col-span-7');
-    else classes.push('lg:col-span-7 lg:row-span-2');
-  } else if (index <= 2) {
-    classes.push('lg:col-span-5');
-  } else {
-    const remaining = total - 3;
-    const lastRowCount = remaining % 3 || 3;
-    const isInLastRow = index >= total - lastRowCount;
-    classes.push(LG_SPAN_BY_ROW_COUNT[isInLastRow ? lastRowCount : 3]);
-  }
-
-  return classes.join(' ');
-};
 
 export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
   repositories,
@@ -67,9 +31,10 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
   return (
     <Section
       id="projects"
-      eyebrow="Featured Projects"
-      title="What I’m Building"
-      description="My strongest work, picked automatically from GitHub. Projects are ranked on working deployments, documentation, commit history and activity, and only verified live demos get a Live link."
+      number="01"
+      eyebrow="Selected work"
+      title={<>Things I&rsquo;ve <em className="text-[var(--accent)]">actually</em> shipped.</>}
+      description="Not every repo makes the cut. This list is pulled from my GitHub and sorted by what holds up: a working deployment, a real README, steady commits. A “Visit site” button only appears after the link has been checked."
       headerRight={
         <div className="flex flex-wrap gap-2">
           {GITHUB_ACCOUNTS.map((account) => (
@@ -106,29 +71,22 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
           </div>
         </Card>
       ) : isLoading ? (
-        <div
-          className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:gap-5"
-          aria-busy="true"
-          aria-label="Loading GitHub repositories"
-        >
-          <div className="surface-card h-72 animate-pulse sm:col-span-2 lg:col-span-7 lg:row-span-2 lg:h-auto" />
-          <div className="surface-card h-52 animate-pulse lg:col-span-5" />
-          <div className="surface-card h-52 animate-pulse lg:col-span-5" />
-          <div className="surface-card h-52 animate-pulse lg:col-span-4" />
-          <div className="surface-card h-52 animate-pulse lg:col-span-4" />
-          <div className="surface-card h-52 animate-pulse lg:col-span-4" />
+        <div aria-busy="true" aria-label="Loading projects" className="border-b border-[var(--border)]">
+          {[0, 1, 2, 3].map((row) => (
+            <div key={row} className="grid grid-cols-1 gap-5 border-t border-[var(--border)] py-10 lg:grid-cols-12">
+              <div className="h-10 w-3/4 animate-pulse rounded-md bg-[var(--surface-2)] lg:col-span-5" />
+              <div className="space-y-2.5 lg:col-span-5">
+                <div className="h-3.5 animate-pulse rounded bg-[var(--surface-2)]" />
+                <div className="h-3.5 w-5/6 animate-pulse rounded bg-[var(--surface-2)]" />
+              </div>
+            </div>
+          ))}
         </div>
       ) : repositories.length > 0 ? (
         <>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:gap-5">
+          <div className="border-b border-[var(--border)]">
             {featuredRepositories.map((repository, index) => (
-              <ProjectCard
-                key={repository.full_name}
-                repository={repository}
-                index={index}
-                featured={index === 0}
-                className={getBentoSpanClass(index, featuredRepositories.length)}
-              />
+              <ProjectCard key={repository.full_name} repository={repository} index={index} />
             ))}
           </div>
 
@@ -137,15 +95,15 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
               <div
                 id="more-projects"
                 hidden={!showAll}
-                className="mt-4 grid-cols-1 gap-4 sm:grid-cols-2 lg:mt-5 lg:grid-cols-3 lg:gap-5 [&:not([hidden])]:grid"
+                className="border-b border-[var(--border)]"
               >
-                  {moreRepositories.map((repository, index) => (
-                    <ProjectCard
-                      key={repository.full_name}
-                      repository={repository}
-                      index={index}
-                    />
-                  ))}
+                {moreRepositories.map((repository, index) => (
+                  <ProjectCard
+                    key={repository.full_name}
+                    repository={repository}
+                    index={FEATURED_COUNT + index}
+                  />
+                ))}
               </div>
 
               <div className="mt-8 flex justify-center">
@@ -180,8 +138,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
         </Card>
       )}
 
-      <p className="type-mono mt-8 text-xs text-[var(--text-muted)]">
-        Forks, coursework, experiments and repositories without working code or documentation are left out. The full list is on GitHub.
+      <p className="mt-8 text-sm text-[var(--text-faint)]">
+        Coursework, forks and half-finished experiments are left out on purpose. Everything else lives on GitHub.
       </p>
     </Section>
   );

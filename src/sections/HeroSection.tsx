@@ -1,7 +1,7 @@
 import React from 'react';
-import { ArrowRight, Bot, Code2, Layers, Server, Terminal } from 'lucide-react';
+import { ArrowDown } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
-import { Badge } from '../components/ui/Badge';
+import avatarImg from '../assets/abdullah.webp';
 import { ButtonLink } from '../components/ui/Button';
 import { Container } from '../components/ui/Container';
 
@@ -9,13 +9,31 @@ interface HeroSectionProps {
   repositoryCount?: number | null;
 }
 
-const PROOF_STACK = [
-  { name: 'React.js', icon: Layers },
-  { name: 'JavaScript (ES6+)', icon: Code2 },
-  { name: 'Python', icon: Terminal },
-  { name: 'Node.js', icon: Server },
-  { name: 'Generative AI', icon: Bot },
+const STACK = [
+  'React',
+  'TypeScript',
+  'Node.js',
+  'Python',
+  'Tailwind CSS',
+  'Gemini API',
+  'REST APIs',
+  'Vercel',
+  'Netlify',
+  'Git',
 ];
+
+/** A loose, slightly uneven stroke so the underline looks drawn, not generated. */
+const Scribble: React.FC = () => (
+  <svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path
+      d="M3 15 C 50 6, 95 19, 148 11 S 246 5, 297 13"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="5"
+      strokeLinecap="round"
+    />
+  </svg>
+);
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ repositoryCount }) => {
   return (
@@ -23,106 +41,146 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ repositoryCount }) => 
       id="hero"
       tabIndex={-1}
       aria-labelledby="hero-heading"
-      className="relative flex min-h-[min(100svh,840px)] items-center overflow-x-clip pb-16 pt-28 outline-none lg:pb-20 lg:pt-32"
+      className="relative overflow-x-clip pt-28 outline-none lg:pt-36"
     >
-      {/* Hero-only 1px grid at 3.5% opacity */}
-      <div
-        aria-hidden="true"
-        className="hero-grid-bg pointer-events-none absolute inset-0 -z-20"
-      />
-
-      {/* Single static ambient radial accent glow (<10% viewport) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-0 -z-10 h-[420px] w-[560px] -translate-x-1/2 md:left-[24%] md:translate-x-0"
-        style={{
-          background:
-            'radial-gradient(closest-side, var(--accent-glow), transparent 72%)',
-        }}
-      />
-
       <Container>
-        <div className="mx-auto flex max-w-3xl flex-col items-center text-center md:mx-0 md:items-start md:text-left">
-          {/* Status badge + Academic tag */}
-          <div className="mb-6 flex flex-wrap items-center justify-center gap-2.5 md:justify-start">
-            <Badge variant="status" dot="success" pulseDot>
-              Available for projects
-            </Badge>
-            <Badge variant="subtle">
-              {PERSONAL_INFO.badge}
-            </Badge>
-          </div>
-
-          {/* Primary Display Heading (LCP text element) */}
-          <h1 id="hero-heading" className="type-display">
-            {PERSONAL_INFO.name}
-            <span className="mt-3 block text-[clamp(1.5rem,1.05rem+2.1vw,2.75rem)] font-medium leading-[1.15] tracking-[-0.02em] text-[var(--text-muted)]">
-              {PERSONAL_INFO.headline}
-            </span>
-          </h1>
-
-          {/* Supporting one-liner (<= 2 lines) */}
-          <p className="type-body mt-5 text-[var(--text-muted)] md:mt-6">
-            BSCS student at NUST SEECS turning ideas into full-stack web applications and AI-integrated SaaS products.
-          </p>
-
-          {/* Primary & Secondary CTAs */}
-          <div className="mt-8 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row md:justify-start">
-            <ButtonLink
-              href="#projects"
-              variant="primary"
-              size="lg"
-              className="w-full sm:w-auto"
-            >
-              <span>View Projects</span>
-              <ArrowRight
-                aria-hidden="true"
-                className="h-4 w-4 transition-transform duration-[var(--dur-fast)] ease-[var(--ease-out)] group-hover:translate-x-0.5"
-              />
-            </ButtonLink>
-
-            <ButtonLink
-              href="#contact"
-              variant="secondary"
-              size="lg"
-              className="w-full sm:w-auto"
-            >
-              <span>Get in Touch</span>
-            </ButtonLink>
-          </div>
-
-          {/* Quick proof bar (verifiable facts & stack only) */}
-          <div className="mt-10 w-full border-t border-[var(--border)] pt-6 md:mt-12">
-            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 md:justify-start">
-              {PROOF_STACK.map(({ name, icon: Icon }) => (
+        <div className="grid grid-cols-1 items-end gap-12 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-8">
+            <p className="type-mono mb-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-[var(--text-muted)]">
+              <span className="inline-flex items-center gap-2 text-[var(--text)]">
                 <span
-                  key={name}
-                  className="type-mono inline-flex items-center gap-1.5 text-[var(--text-muted)]"
-                >
-                  <Icon
-                    aria-hidden="true"
-                    className="h-3.5 w-3.5 text-[var(--text-faint)]"
-                  />
-                  {name}
-                </span>
-              ))}
+                  aria-hidden="true"
+                  className="status-dot-pulse h-2 w-2 rounded-full bg-[var(--success)]"
+                />
+                Available for projects
+              </span>
+              <span aria-hidden="true" className="text-[var(--text-faint)]">/</span>
+              <span>{PERSONAL_INFO.location}</span>
+            </p>
 
-              {typeof repositoryCount === 'number' && repositoryCount > 0 && (
-                <a
-                    href="#projects"
-                    className="type-mono inline-flex items-center gap-1.5 text-[var(--text)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:decoration-[var(--accent)]"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]"
-                    />
-                    {repositoryCount} featured {repositoryCount === 1 ? 'project' : 'projects'}
+            <h1 id="hero-heading">
+              <span className="mb-4 block text-lg font-medium text-[var(--text-muted)] sm:text-xl">
+                Hi, I&rsquo;m {PERSONAL_INFO.name}.
+              </span>
+              <span className="type-display block">
+                I build{' '}
+                <span className="scribble">
+                  useful
+                  <Scribble />
+                </span>{' '}
+                things
+                <br className="hidden sm:block" /> for the{' '}
+                <em className="text-[var(--accent)]">web.</em>
+              </span>
+            </h1>
+
+            <p className="type-body mt-8 text-lg">
+              I study computer science at NUST SEECS. Outside class I make full-stack web apps and
+              AI tools, and I like getting them online where real people can use them.
+            </p>
+
+            <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <ButtonLink href="#projects" variant="primary" size="lg">
+                <span>See my work</span>
+                <ArrowDown
+                  aria-hidden="true"
+                  className="h-4 w-4 transition-transform duration-[var(--dur-fast)] group-hover:translate-y-0.5"
+                />
+              </ButtonLink>
+              <a href="#contact" className="text-link text-base font-medium">
+                or just say hello
+              </a>
+            </div>
+          </div>
+
+          {/* Portrait, pinned like a print on a wall */}
+          <figure className="mx-auto w-full max-w-[240px] sm:max-w-[300px] lg:col-span-4 lg:mx-0 lg:ml-auto">
+            <div className="rotate-[2.5deg] rounded-[4px] bg-[#EFE9DD] p-2.5 pb-11 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.7)] transition-transform duration-[var(--dur-slow)] ease-[var(--ease-out)] hover:rotate-0">
+              <img
+                src={avatarImg}
+                alt="Muhammad Abdullah"
+                width={768}
+                height={993}
+                fetchPriority="high"
+                decoding="async"
+                className="block aspect-[4/5] w-full object-cover object-top"
+              />
+              <figcaption className="font-serif-display mt-2.5 text-center text-xl italic text-[#2A2620]">
+                that&rsquo;s me, hi!
+              </figcaption>
+            </div>
+          </figure>
+        </div>
+
+        {/* "Now" strip */}
+        <div className="mt-16 grid grid-cols-1 gap-6 border-t border-[var(--border)] pt-6 sm:grid-cols-3 lg:mt-24">
+          <div>
+            <p className="type-mono-upper text-[var(--text-faint)]">Now</p>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+              Building{' '}
+              <a
+                href="https://ab-hogi-parhai.netlify.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-link"
+              >
+                Ab Hogi Parhai
+                <span className="visually-hidden"> (opens in new tab)</span>
+              </a>
+              , an AI study workspace for Pakistani students.
+            </p>
+          </div>
+          <div>
+            <p className="type-mono-upper text-[var(--text-faint)]">Studying</p>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+              BS Computer Science at NUST SEECS, Islamabad. Started in 2026.
+            </p>
+          </div>
+          <div>
+            <p className="type-mono-upper text-[var(--text-faint)]">Shipped</p>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+              {typeof repositoryCount === 'number' && repositoryCount > 0 ? (
+                <a href="#projects" className="text-link">
+                  {repositoryCount} {repositoryCount === 1 ? 'project' : 'projects'} worth showing
+                </a>
+              ) : (
+                <a href="#projects" className="text-link">
+                  Projects worth showing
                 </a>
               )}
-            </div>
+              , picked automatically from my two GitHub accounts.
+            </p>
           </div>
         </div>
       </Container>
+
+      {/* Stack ticker */}
+      <div
+        className="marquee-wrap mt-14 overflow-hidden border-y border-[var(--border)] py-4 lg:mt-20"
+        aria-label="Tools I use"
+        role="region"
+      >
+        <ul className="visually-hidden">
+          {STACK.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+        <div className="marquee" aria-hidden="true">
+          {[0, 1].map((copy) => (
+            <div key={copy} className="flex shrink-0 items-center">
+              {STACK.map((item) => (
+                <span
+                  key={`${copy}-${item}`}
+                  className="font-serif-display flex items-center whitespace-nowrap px-6 text-3xl text-[var(--text-muted)] sm:text-4xl"
+                >
+                  {item}
+                  <span className="ml-12 text-lg text-[var(--accent)]">✦</span>
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
   );
 };

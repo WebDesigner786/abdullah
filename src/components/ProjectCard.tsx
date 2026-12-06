@@ -1,17 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Clock3 } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { GithubIcon } from './BrandIcons';
 import { GITHUB_USERNAME, getRepositoryDisplayName } from '../data/portfolioData';
 import { GitHubRepository, GitHubRepositoryDetails } from '../types/portfolio';
-import { BentoCard } from './ui/Card';
-import { Badge } from './ui/Badge';
 import { ButtonLink } from './ui/Button';
 import { Reveal } from './ui/Reveal';
 
 interface ProjectCardProps {
   repository: GitHubRepository;
   index: number;
-  featured?: boolean;
   className?: string;
 }
 
@@ -42,7 +39,6 @@ const formatUpdatedDate = (date: string | null): string | null => {
 export const ProjectCard: React.FC<ProjectCardProps> = ({
   repository,
   index,
-  featured = false,
   className = '',
 }) => {
   const cardRef = useRef<HTMLElement | null>(null);
@@ -119,130 +115,71 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
 
   const stackTags = [
     ...(repository.language ? [repository.language] : []),
-    ...repository.topics.slice(0, featured ? 5 : 3),
+    ...repository.topics.slice(0, 4),
   ];
+  const number = String(index + 1).padStart(2, '0');
 
   return (
-    <Reveal
-      delayIndex={index < 6 ? index : 0}
-      className={`h-full ${className}`}
-    >
-      <BentoCard
-        as="article"
-        innerRef={cardRef}
-        className={`flex h-full flex-col ${
-          featured ? 'p-7 lg:p-9' : 'p-6'
-        }`}
+    <Reveal delayIndex={Math.min(index, 4)} className={className}>
+      <article
+        ref={cardRef}
+        className="project-row group relative grid grid-cols-1 gap-x-8 gap-y-5 border-t border-[var(--border)] px-1 py-8 sm:px-3 lg:grid-cols-12 lg:py-10 hover:bg-[var(--surface-1)]"
       >
-        <div className={featured ? '' : 'flex-1'}>
-          {/* Top metadata row: Live badge ONLY when liveUrl exists */}
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
+        <div className="flex items-baseline gap-5 lg:col-span-5">
+          <span className="type-mono shrink-0 text-[var(--accent)]">{number}</span>
+          <div className="min-w-0">
+            <h3 className="font-serif-display break-words text-[clamp(2rem,1.5rem+2vw,3.1rem)] leading-[1.02] text-[var(--text)]">
+              {displayName}
+            </h3>
+            <p className="type-mono mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[var(--text-faint)]">
               {liveUrl && (
-                <Badge variant="status" dot="success">
+                <span className="inline-flex items-center gap-1.5 text-[var(--success)]">
+                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[var(--success)]" />
                   Live
-                </Badge>
+                </span>
               )}
+              {liveUrl && <span aria-hidden="true">·</span>}
+              {updatedDate && <span>Updated {updatedDate}</span>}
               {repository.archived && (
-                <Badge variant="subtle" uppercase>
-                  Archived
-                </Badge>
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span>Archived</span>
+                </>
               )}
-            </div>
-
-            {updatedDate && (
-              <span className="type-mono inline-flex items-center gap-1.5 text-[var(--text-muted)]">
-                <Clock3 className="h-3.5 w-3.5 text-[var(--text-faint)]" aria-hidden="true" />
-                {updatedDate}
-              </span>
-            )}
+            </p>
           </div>
+        </div>
 
-          {/* Project Title */}
-          <h3
-            className={`break-words font-semibold tracking-tight text-[var(--text)] ${
-              featured
-                ? 'text-[clamp(1.5rem,1.2rem+1vw,2.1rem)] leading-tight'
-                : 'type-h3'
-            }`}
-          >
-            {displayName}
-          </h3>
-
-          {/* Description (existing text, trimmed via CSS line-clamp) */}
-          <p
-            className={`mt-3 text-[var(--text-muted)] ${
-              featured
-                ? 'line-clamp-4 max-w-[58ch] text-base leading-relaxed'
-                : 'line-clamp-2 text-sm leading-relaxed'
-            }`}
-          >
+        <div className="lg:col-span-5">
+          <p className="line-clamp-4 max-w-[60ch] text-[0.975rem] leading-relaxed text-[var(--text-muted)]">
             {description}
           </p>
-
-          {/* Tech stack mono pills */}
           {stackTags.length > 0 && (
-            <div className="mt-5 flex flex-wrap gap-2">
+            <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5" aria-label="Built with">
               {stackTags.map((tag) => (
-                <Badge key={tag} variant="neutral">
+                <li key={tag} className="type-mono text-xs text-[var(--text-faint)]">
                   {tag}
-                </Badge>
+                </li>
               ))}
-            </div>
+            </ul>
           )}
         </div>
 
-        {/* Featured preview strip: fills the tall card with the deployment address */}
-        {featured && (
-          <div
-            aria-hidden="true"
-            className="mt-6 hidden min-h-[120px] flex-1 flex-col overflow-hidden rounded-md border border-[var(--border)] bg-[var(--bg)] lg:flex"
-          >
-            <div className="flex items-center gap-1.5 border-b border-[var(--border)] px-3 py-2">
-              <span className="h-2 w-2 rounded-full bg-[var(--border-strong)]" />
-              <span className="h-2 w-2 rounded-full bg-[var(--border-strong)]" />
-              <span className="h-2 w-2 rounded-full bg-[var(--border-strong)]" />
-              <span className="type-mono ml-2 truncate text-xs text-[var(--text-faint)]">
-                {liveHostname ?? `github.com/${repository.full_name}`}
-              </span>
-            </div>
-            <div className="hero-grid-bg relative flex flex-1 items-center justify-center p-6">
-              <span className="select-none text-center text-[clamp(1.75rem,1rem+2vw,2.75rem)] font-semibold tracking-tight text-[var(--text-faint)]">
-                {displayName}
-              </span>
-            </div>
-          </div>
-        )}
-
-        {/* Direct Actions: Live (only if URL exists) + GitHub */}
-        <div className="mt-6 flex flex-wrap items-center gap-2.5 border-t border-[var(--border)] pt-5">
+        <div className="flex flex-wrap items-start gap-2.5 lg:col-span-2 lg:flex-col lg:items-end">
           {liveUrl && (
-            <ButtonLink
-              href={liveUrl}
-              external
-              variant="primary"
-              size="sm"
-            >
-              <span>Live</span>
-              <span className="visually-hidden"> site for {displayName}</span>
-              <ArrowUpRight
-                aria-hidden="true"
-                className="h-3.5 w-3.5 transition-transform duration-[var(--dur-fast)] ease-[var(--ease-out)] group-hover:translate-x-0.5"
-              />
+            <ButtonLink href={liveUrl} external variant="primary" size="sm" title={liveHostname ?? undefined}>
+              <span>Visit site</span>
+              <span className="visually-hidden"> for {displayName}</span>
+              <ArrowUpRight aria-hidden="true" className="project-arrow h-3.5 w-3.5" />
             </ButtonLink>
           )}
-          <ButtonLink
-            href={repository.html_url}
-            external
-            variant="secondary"
-            size="sm"
-          >
+          <ButtonLink href={repository.html_url} external variant="secondary" size="sm">
             <GithubIcon className="h-3.5 w-3.5" />
-            <span>GitHub</span>
-            <span className="visually-hidden"> source for {displayName}</span>
+            <span>Code</span>
+            <span className="visually-hidden"> for {displayName} on GitHub</span>
           </ButtonLink>
         </div>
-      </BentoCard>
+      </article>
     </Reveal>
   );
 };
