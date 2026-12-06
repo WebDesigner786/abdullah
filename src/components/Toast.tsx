@@ -32,12 +32,12 @@ export const Toast: React.FC<ToastProps> = ({
             animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="pointer-events-auto flex max-w-sm items-center gap-3 rounded-lg border border-[var(--border-strong)] bg-[var(--surface-2)] px-4 py-3 text-sm text-[var(--text)] shadow-2xl shadow-black/50"
+            className="pointer-events-auto flex max-w-sm items-center gap-3 rounded-lg border border-[var(--border-strong)] bg-[var(--surface-2)] px-4 py-3 text-sm text-[var(--text)] shadow-[0_16px_40px_-14px_rgba(20,20,20,0.35)]"
           >
             <span
               className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-md ${
                 variant === 'error'
-                  ? 'bg-rose-500/15 text-rose-300'
+                  ? 'bg-rose-100 text-rose-700'
                   : 'bg-[rgba(16,185,129,0.14)] text-[var(--success)]'
               }`}
               aria-hidden="true"

@@ -70,7 +70,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ repositoryCount }) => 
                 </span>{' '}
                 things
                 <br className="hidden sm:block" /> for the{' '}
-                <em className="text-[var(--accent)]">web.</em>
+                <em className="mark">web.</em>
               </span>
             </h1>
 
@@ -95,7 +95,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ repositoryCount }) => 
 
           {/* Portrait, pinned like a print on a wall */}
           <figure className="mx-auto w-full max-w-[240px] sm:max-w-[300px] lg:col-span-4 lg:mx-0 lg:ml-auto">
-            <div className="rotate-[2.5deg] rounded-[4px] bg-[#EFE9DD] p-2.5 pb-11 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.7)] transition-transform duration-[var(--dur-slow)] ease-[var(--ease-out)] hover:rotate-0">
+            <div className="relative rotate-[2.5deg] bg-white p-2.5 pb-3 shadow-[0_24px_50px_-22px_rgba(20,20,20,0.55)] ring-1 ring-black/5 transition-transform duration-[var(--dur-slow)] ease-[var(--ease-out)] hover:rotate-0">
+              {/* strip of tape holding the print */}
+              <span
+                aria-hidden="true"
+                className="absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 -rotate-[4deg] bg-[var(--highlight)] opacity-80 mix-blend-multiply"
+              />
               <img
                 src={avatarImg}
                 alt="Muhammad Abdullah"
@@ -105,8 +110,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ repositoryCount }) => 
                 decoding="async"
                 className="block aspect-[4/5] w-full object-cover object-top"
               />
-              <figcaption className="font-serif-display mt-2.5 text-center text-xl italic text-[#2A2620]">
-                that&rsquo;s me, hi!
+              <figcaption className="type-mono mt-2.5 flex justify-between text-xs text-[var(--text-muted)]">
+                <span>fig. 01</span>
+                <span>that&rsquo;s me, hi!</span>
               </figcaption>
             </div>
           </figure>
@@ -171,10 +177,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ repositoryCount }) => 
               {STACK.map((item) => (
                 <span
                   key={`${copy}-${item}`}
-                  className="font-serif-display flex items-center whitespace-nowrap px-6 text-3xl text-[var(--text-muted)] sm:text-4xl"
+                  className="font-display flex items-center whitespace-nowrap px-6 text-2xl text-[var(--text)] sm:text-3xl"
                 >
                   {item}
-                  <span className="ml-12 text-lg text-[var(--accent)]">✦</span>
+                  <span className="ml-12 text-base text-[var(--accent)]">●</span>
                 </span>
               ))}
             </div>
