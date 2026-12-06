@@ -99,7 +99,7 @@ export const Navbar: React.FC<NavbarProps> = ({ section }) => {
     <>
       <header
         ref={headerRef}
-        className={`fixed inset-x-0 top-0 z-40 transition-transform duration-[240ms] ease-[var(--ease-out)] ${
+        className={`no-print fixed inset-x-0 top-0 z-40 transition-transform duration-[240ms] ease-[var(--ease-out)] ${
           isHidden ? '-translate-y-full' : 'translate-y-0'
         }`}
       >

@@ -11,10 +11,10 @@ interface PageHeaderProps {
 
 /** Top of an inner page: breadcrumb trail, the page's single <h1>, and an intro. */
 export const PageHeader: React.FC<PageHeaderProps> = ({ eyebrow, title, intro, breadcrumbs, children }) => (
-  <header className="pb-10 pt-32 lg:pb-14 lg:pt-40">
+  <header className="print-tight pb-10 pt-32 lg:pb-14 lg:pt-40">
     <Container>
       {breadcrumbs && (
-        <nav aria-label="Breadcrumb" className="mb-8">
+        <nav aria-label="Breadcrumb" className="no-print mb-8">
           <ol className="type-mono flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[var(--text-faint)]">
             {[{ name: 'Home', href: '/' }, ...breadcrumbs].map((crumb, index, all) => (
               <li key={crumb.name} className="flex items-center gap-2">

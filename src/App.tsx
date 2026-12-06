@@ -1,6 +1,7 @@
 import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import { LazyMotion, MotionConfig, domAnimation } from 'framer-motion';
 import { Analytics } from '@vercel/analytics/react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { Toast, ToastVariant } from './components/Toast';
@@ -73,6 +74,8 @@ export const App: React.FC<AppProps> = ({ path }) => {
 
           {/* Vercel Web Analytics: cookieless page views; mounted after hydration. */}
           {chatReady && <Analytics />}
+          {/* Vercel Speed Insights: Core Web Vitals from real visitors. */}
+          {chatReady && <SpeedInsights />}
         </div>
       </MotionConfig>
     </LazyMotion>
