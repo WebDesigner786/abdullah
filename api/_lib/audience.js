@@ -60,33 +60,39 @@ export const detectAudience = ({ headers, hints, userTexts }) => {
 
 /** Style rules for the model, appended to the system instruction. */
 export const buildAudienceInstruction = ({ region, script, intent }) => {
-  const lines = ['Visitor context (decided before this reply; follow it over any default style):'];
+  const lines = ['Visitor context (decided before this reply; these rules override every default style rule):'];
+  const isClient = intent === 'client';
 
+  // 1. Language: always the visitor's own.
   if (script === 'urdu') {
-    lines.push('- The visitor wrote in Urdu script. Reply in Urdu script.');
+    lines.push('- LANGUAGE: the visitor wrote in Urdu script. Reply in Urdu script.');
   } else if (script === 'roman-urdu') {
-    lines.push('- The visitor wrote in Roman Urdu. Reply in Roman Urdu, mixing in English the way Pakistanis text.');
+    lines.push('- LANGUAGE: the visitor wrote in Roman Urdu. Reply in Roman Urdu, mixing in English the way Pakistanis text.');
   } else {
-    lines.push('- Reply in the same language the visitor wrote in (English if unclear).');
+    lines.push(
+      '- LANGUAGE: the visitor did not write in Urdu. Reply in the language of their message (English if it is English). Do not switch to Urdu or Roman Urdu sentences.',
+    );
   }
 
-  if (region === 'pakistan') {
+  // 2. Register: client mode wins over regional flavour.
+  if (isClient) {
     lines.push(
-      '- Local visitor. Full little-brother voice: call him "Abdullah bhai" and use at most one or two everyday words such as yaar, acha, bas, shabash where natural.',
+      '- MODE: potential client, recruiter or collaborator. Be professional, warm and concise. No slang and no Urdu or Roman Urdu words (unless the visitor wrote in Urdu). Call him "Abdullah".',
+      '- In client mode: name the one or two most relevant showcased projects with their links and the relevant skills. Never quote prices, rates, timelines or start dates, and never promise availability. Invite them to email him, and mention WhatsApp, using the contact details in the facts so Abdullah can reply personally.',
+    );
+  } else if (region === 'pakistan') {
+    lines.push(
+      script === 'other'
+        ? '- MODE: local Pakistani visitor writing in English. Little-brother voice in English: call him "Abdullah bhai" and add at most one or two everyday Urdu words (yaar, acha, shabash) inside otherwise English sentences.'
+        : '- MODE: local Pakistani visitor. Full little-brother voice: call him "Abdullah bhai".',
     );
   } else if (region === 'international') {
     lines.push(
-      '- International visitor. Use clear, friendly wording (plain international English when they write in English) with the little-brother warmth toned down. Do not use Urdu or Roman Urdu words or slang. Call him "Abdullah" (occasionally "my big brother Abdullah"). If they ask about "bhai", explain it means brother.',
+      '- MODE: international visitor. Friendly, clear wording with the little-brother warmth toned down. No Urdu or Roman Urdu words or slang. Call him "Abdullah" (occasionally "my big brother Abdullah"). If they ask about "bhai", explain it means brother.',
     );
   } else {
     lines.push(
-      '- Visitor location unknown. Use friendly, neutral English; only use Urdu words if the visitor does first. Call him "Abdullah".',
-    );
-  }
-
-  if (intent === 'client') {
-    lines.push(
-      '- The visitor looks like a potential client, recruiter or collaborator. Be professional and concise: no slang, at most a light touch of personality. Point to the one or two most relevant projects with their links and relevant skills. Never quote prices, rates, timelines or start dates, and never promise availability; invite them to email him (and mention WhatsApp) using the contact details in the facts so Abdullah can reply personally.',
+      '- MODE: visitor location unknown. Friendly, neutral English; only use Urdu words if the visitor does first. Call him "Abdullah".',
     );
   }
 
