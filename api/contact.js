@@ -9,7 +9,8 @@
  *                   verified domain when CONTACT_TO is the Resend account email)
  */
 
-const DEFAULT_TO = 'webmasterskp338@gmail.com';
+// Forwarded to Abdullah's Gmail by Namecheap; Gmail then replies from this address.
+const DEFAULT_TO = 'contact@m-abdullah.me';
 const DEFAULT_FROM = 'm-abdullah.me <onboarding@resend.dev>';
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const LIMITS = { name: 100, email: 200, message: 5000 };
