@@ -91,6 +91,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ repositoryCount }) => 
               <a href="#contact" className="text-link text-base font-medium">
                 or just say hello
               </a>
+              <a href="/muhammad-abdullah-cv.pdf" download className="text-link text-base font-medium">
+                download CV
+              </a>
             </div>
           </div>
 
