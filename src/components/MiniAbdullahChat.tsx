@@ -33,11 +33,62 @@ interface ChatResponse {
   error?: string;
 }
 
+/** Browser hints for the server's audience layer. Used for tone only, never stored. */
+const getVisitorHints = () => {
+  try {
+    return {
+      timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+      language: navigator.language,
+    };
+  } catch {
+    return {};
+  }
+};
+
+/** Pakistani visitors get the full little-brother voice; everyone else a cleaner English one. */
+const isLocalVisitor = (): boolean => {
+  const { timeZone, language } = getVisitorHints();
+  return timeZone === 'Asia/Karachi' || (language ?? '').toLowerCase().startsWith('ur');
+};
+
+const COPY = {
+  local: {
+    welcome:
+      'Assalam o Alaikum! I’m Mini Abdullah, Abdullah bhai’s little brother (the pixel version). Ask me about his projects, his studies, or how to reach him. I know all his secrets… well, the public ones.',
+    suggestions: ['What’s Abdullah bhai studying?', 'Show me his best project', 'How do I reach him?'],
+    placeholder: 'Ask me anything, bhai…',
+    status: {
+      thinking: 'Soch raha hoon…',
+      curious: 'Hmm, sun raha hoon…',
+      empathetic: 'Koi baat nahi, I’m here',
+      happy: 'Shabash!',
+      idle: 'Abdullah bhai’s little brother',
+    },
+    launcher: 'Say salam!',
+  },
+  international: {
+    welcome:
+      'Hi there! I’m Mini Abdullah, the pixel-sized little brother of Abdullah, who built this site. Ask me about his projects, what he can build for you, or how to get in touch.',
+    suggestions: ['Show me his best project', 'Is he available for freelance work?', 'What tech does he use?'],
+    placeholder: 'Ask me anything…',
+    status: {
+      thinking: 'Thinking…',
+      curious: 'Listening…',
+      empathetic: 'I’m here to help',
+      happy: 'Glad to help!',
+      idle: 'Abdullah’s little brother',
+    },
+    launcher: 'Ask me!',
+  },
+};
+
+const getCopy = () => (isLocalVisitor() ? COPY.local : COPY.international);
+
 const createWelcomeMessage = (): ChatMessage => ({
   id: 0,
   role: 'assistant',
   isWelcome: true,
-  text: 'Assalam o Alaikum! I’m Mini Abdullah, Abdullah bhai’s little brother (the pixel version). Ask me about his projects, his studies, or how to reach him. I know all his secrets… well, the public ones.',
+  text: getCopy().welcome,
 });
 
 const renderMessageText = (text: string) => {
@@ -161,7 +212,7 @@ export const MiniAbdullahChat: React.FC = () => {
       const response = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: conversation }),
+        body: JSON.stringify({ messages: conversation, hints: getVisitorHints() }),
         signal: controller.signal,
       });
 
@@ -182,7 +233,7 @@ export const MiniAbdullahChat: React.FC = () => {
       const timedOut = error instanceof DOMException && error.name === 'AbortError';
       setErrorMessage(
         timedOut
-          ? 'Yaar, that took way too long. Try again?'
+          ? 'That took way too long. Try again?'
           : error instanceof Error && error.message
             ? error.message
             : DEFAULT_CHAT_ERROR,
@@ -218,11 +269,8 @@ export const MiniAbdullahChat: React.FC = () => {
     setExpression('friendly');
   };
 
-  const suggestedQuestions = [
-    'What’s Abdullah bhai studying?',
-    'Show me his best project',
-    'How do I reach him?',
-  ];
+  const copy = getCopy();
+  const suggestedQuestions = copy.suggestions;
   const currentExpression = expression;
 
   return (
@@ -252,14 +300,14 @@ export const MiniAbdullahChat: React.FC = () => {
                   <p className="mt-0.5 flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
                     <span className="h-1.5 w-1.5 rounded-full bg-[var(--success)]" aria-hidden="true" />
                     {isSending && expression === 'thinking'
-                      ? 'Soch raha hoon…'
+                      ? copy.status.thinking
                       : expression === 'curious'
-                        ? 'Hmm, sun raha hoon…'
+                        ? copy.status.curious
                         : expression === 'empathetic'
-                          ? 'Koi baat nahi, I’m here'
+                          ? copy.status.empathetic
                           : expression === 'happy'
-                            ? 'Shabash!'
-                            : 'Abdullah bhai’s little brother'}
+                            ? copy.status.happy
+                            : copy.status.idle}
                   </p>
                 </div>
               </div>
@@ -378,7 +426,7 @@ export const MiniAbdullahChat: React.FC = () => {
                   maxLength={MAX_CHAT_MESSAGE_LENGTH}
                   rows={1}
                   aria-label="Ask Mini Abdullah a question"
-                  placeholder="Ask me anything, bhai…"
+                  placeholder={copy.placeholder}
                   className="max-h-24 min-h-10 flex-1 resize-y bg-transparent px-2 py-2 text-sm leading-5 text-[var(--text)] placeholder:text-[var(--text-faint)] focus:outline-none"
                 />
                 <button
@@ -419,7 +467,7 @@ export const MiniAbdullahChat: React.FC = () => {
           <span className="text-xs font-semibold text-[var(--text)]">Mini Abdullah</span>
           <span aria-hidden="true" className="mt-0.5 flex items-center gap-1 text-xs text-[var(--text-muted)]">
             <MessageCircle className="h-3 w-3 text-[var(--accent)]" aria-hidden="true" />
-            Say salam!
+            {copy.launcher}
           </span>
         </span>
         <ArrowUpRight
