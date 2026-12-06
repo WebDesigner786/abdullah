@@ -1,9 +1,8 @@
 import React from 'react';
 import { PageHeader } from '../components/PageHeader';
 import { Container } from '../components/ui/Container';
-import { ProjectTile } from '../components/ProjectTile';
+import { ProjectFilters } from '../components/ProjectFilters';
 import { ProjectsSection } from '../sections/ProjectsSection';
-import { PROJECTS } from '../content/projects';
 import { useGitHubRepositories } from '../hooks/useGitHubRepositories';
 
 export const ProjectsPage: React.FC = () => {
@@ -25,11 +24,7 @@ export const ProjectsPage: React.FC = () => {
           <h2 id="case-studies" className="visually-hidden">
             Case studies
           </h2>
-          <div className="grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2">
-            {PROJECTS.map((project, index) => (
-              <ProjectTile key={project.slug} project={project} index={index} eager={index < 2} />
-            ))}
-          </div>
+          <ProjectFilters />
         </Container>
       </section>
       <ProjectsSection
