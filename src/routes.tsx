@@ -136,7 +136,8 @@ export const resolveRoute = (pathname: string): ResolvedRoute => {
           path,
           title: `${project.seoTitle} | Muhammad Abdullah`,
           description: project.metaDescription,
-          ogImage: project.image,
+          // JPG for social previews: WebP isn't reliably shown by WhatsApp/LinkedIn/Facebook.
+          ogImage: project.image.replace('/images/projects/', '/images/og/').replace(/\.webp$/, '.jpg'),
         },
         jsonLd: [
           projectSchema(project),

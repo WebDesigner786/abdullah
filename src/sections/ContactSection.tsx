@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
+  Download,
   AlertCircle,
   ArrowUpRight,
   Check,
@@ -288,6 +289,16 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onNotify, number
                       <span>NUST / SEECS mail</span>
                     </ButtonLink>
                   )}
+                  <ButtonLink
+                    href="/muhammad-abdullah-cv.pdf"
+                    download
+                    variant="ghost"
+                    size="sm"
+                    className="border border-[var(--border)]"
+                  >
+                    <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Download CV (PDF)</span>
+                  </ButtonLink>
                 </div>
               </div>
 
