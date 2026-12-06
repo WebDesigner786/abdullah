@@ -21,6 +21,7 @@ export const GITHUB_ACCOUNTS = ['WebDesigner786', 'itxmeabdullah'];
 /** Display names for repositories whose slug doesn't read well as a title. */
 export const REPOSITORY_DISPLAY_NAMES: Record<string, string> = {
   'ab-hogi-parhai': 'Ab Hogi Parhai',
+  abhogiparhai: 'Ab Hogi Parhai',
   wasooli: 'Wasooli',
   signalmend: 'SignalMend',
   'findost-ai': 'FinDost AI',
@@ -56,7 +57,7 @@ export const getRepositoryDisplayName = (name: string): string => {
  */
 const FALLBACK_SHOWCASE: { fullName: string; website?: string }[] = [
   { fullName: 'WebDesigner786/wasooli' },
-  { fullName: 'WebDesigner786/ab-hogi-parhai', website: 'https://ab-hogi-parhai.netlify.app/' },
+  { fullName: 'itxmeabdullah/abhogiparhai', website: 'https://ab-hogiparhai.netlify.app/' },
   { fullName: 'WebDesigner786/signalmend' },
   { fullName: 'WebDesigner786/hooklabs-ai' },
   { fullName: 'WebDesigner786/social-autopilot' },

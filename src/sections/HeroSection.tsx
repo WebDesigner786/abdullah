@@ -123,7 +123,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ repositoryCount }) => 
             <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
               Building{' '}
               <a
-                href="https://ab-hogi-parhai.netlify.app/"
+                href="https://ab-hogiparhai.netlify.app/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-link"

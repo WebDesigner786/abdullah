@@ -17,15 +17,16 @@ export const HIDDEN_REPOSITORIES = [
   'itxmeabdullah/itxmeabdullah',
   // The source of this portfolio; visitors are already looking at it.
   'WebDesigner786/abdullah',
+  // Older copy of Ab Hogi Parhai; the live version is itxmeabdullah/abhogiparhai.
+  'WebDesigner786/ab-hogi-parhai',
 ];
 
 /** Deployments not recorded in a repository's GitHub "Website" field. "owner/name" -> URL. */
 export const REPOSITORY_WEBSITE_OVERRIDES = {
-  'WebDesigner786/ab-hogi-parhai': 'https://ab-hogi-parhai.netlify.app/',
   'WebDesigner786/nust-concordia-app': 'https://nust-concordia.vercel.app/',
   'itxmeabdullah/thesisCraft': 'https://thesiscraftos.netlify.app/',
   'itxmeabdullah/neon-gravity-dash': 'https://neongravitydash.netlify.app/',
-  'itxmeabdullah/abhogiparhai': 'https://ab-hogi-parhai.netlify.app/',
+  'itxmeabdullah/abhogiparhai': 'https://ab-hogiparhai.netlify.app/',
 };
 
 const THROWAWAY_DESCRIPTION_PATTERN = /(throwaway|temporary test|test repo(sitory)?)/i;
