@@ -81,7 +81,17 @@ export default async function handler(request, response) {
   // Bots: filled the hidden field, skipped the form (no timing), or submitted
   // faster than a person could. Answer "ok" so they learn nothing, but send nothing.
   const elapsed = Number(body?.elapsedMs);
-  if ((typeof body?.website === 'string' && body.website.trim()) || !Number.isFinite(elapsed) || elapsed < MIN_FILL_TIME_MS) {
+  const dropReason =
+    typeof body?.website === 'string' && body.website.trim()
+      ? 'honeypot filled'
+      : !Number.isFinite(elapsed)
+        ? 'no timing'
+        : elapsed < MIN_FILL_TIME_MS
+          ? `too fast (${Math.round(elapsed)}ms)`
+          : null;
+  if (dropReason) {
+    // Reason only, no personal data: visible in Vercel's function logs.
+    console.warn(`Contact message dropped as likely bot: ${dropReason} (source: ${body?.source === 'chat' ? 'chat' : 'form'})`);
     return sendJson(response, 200, { ok: true });
   }
 
