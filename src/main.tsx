@@ -5,8 +5,14 @@ import '@fontsource-variable/geist-mono';
 import '@fontsource/instrument-serif/latin-400.css';
 import '@fontsource/instrument-serif/latin-400-italic.css';
 import App from './App';
-import { normalizePath } from './routes';
+import { STATIC_PATHS, normalizePath } from './routes';
 import './index.css';
+
+// Vercel paths are case-sensitive: send /projects/Wasooli to /projects/wasooli.
+const normalized = normalizePath(window.location.pathname);
+if (window.location.pathname !== normalized && STATIC_PATHS.includes(normalized)) {
+  window.location.replace(normalized + window.location.search + window.location.hash);
+}
 
 const container = document.getElementById('root')!;
 const app = (
