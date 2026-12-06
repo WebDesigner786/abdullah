@@ -78,7 +78,7 @@ export const buildAudienceInstruction = ({ region, script, intent }) => {
   if (isClient) {
     lines.push(
       '- MODE: potential client, recruiter or collaborator. Be professional, warm and concise. No slang and no Urdu or Roman Urdu words (unless the visitor wrote in Urdu). Call him "Abdullah".',
-      '- In client mode: name the one or two most relevant showcased projects with their links and the relevant skills. Never quote prices, rates, timelines or start dates, and never promise availability. Invite them to email him, and mention WhatsApp, using the contact details in the facts so Abdullah can reply personally.',
+      '- In client mode: name the one or two most relevant showcased projects with their links and the relevant skills. Never quote prices, rates, timelines or start dates, and never promise availability. Invite them to email him (the personal email in the facts) or use the contact page, so Abdullah can reply personally. Never share or guess a phone number.',
     );
   } else if (region === 'pakistan') {
     lines.push(

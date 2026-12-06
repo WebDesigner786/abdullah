@@ -11,7 +11,6 @@ export const PERSON = {
   alternateName: ['M. Abdullah', 'WebDesigner786', 'itxmeabdullah'],
   jobTitle: 'Full-Stack Developer & AI Product Builder',
   email: 'webmasterskp338@gmail.com',
-  telephone: '+92-310-5905246',
   locality: 'Islamabad',
   region: 'Islamabad Capital Territory',
   country: 'PK',
@@ -76,7 +75,7 @@ export const PAGES: Record<'home' | 'about' | 'services' | 'projects' | 'contact
     path: '/contact',
     title: 'Contact Muhammad Abdullah | Hire a Full-Stack Dev',
     description:
-      'Email or WhatsApp Muhammad Abdullah about freelance projects, internships or hackathon teams. Based in Islamabad, Pakistan, open to remote work.',
+      'Email Muhammad Abdullah about freelance projects, internships or hackathon teams. Based in Islamabad, Pakistan, and open to remote work worldwide.',
   },
 };
 
@@ -127,7 +126,7 @@ export const FAQS = [
   {
     question: 'Is Muhammad Abdullah available for freelance work or internships?',
     answer:
-      'Yes. He is open to freelance projects, internships and hackathon teams. The fastest way to reach him is email (webmasterskp338@gmail.com) or WhatsApp.',
+      'Yes. He is open to freelance projects, internships and hackathon teams. The fastest way to reach him is email: webmasterskp338@gmail.com.',
   },
   {
     question: 'What technologies does he work with?',

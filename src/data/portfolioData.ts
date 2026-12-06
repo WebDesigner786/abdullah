@@ -290,16 +290,6 @@ export const SOCIAL_LINKS: SocialLink[] = [
     actionText: 'Send Academic Query',
     isCopyable: true,
     valueToCopy: 'muhammab.bscs26seecs@seecs.edu.pk'
-  },
-  {
-    name: 'Phone / WhatsApp',
-    label: 'Direct Contact',
-    url: 'tel:+923105905246',
-    icon: 'Phone',
-    handle: '+92 310 5905246',
-    actionText: 'Call / WhatsApp',
-    isCopyable: true,
-    valueToCopy: '+923105905246'
   }
 ];
 

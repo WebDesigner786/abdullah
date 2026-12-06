@@ -50,7 +50,6 @@ export const miniAbdullahKnowledge = {
     x: 'https://x.com/WebDesigners786',
     email: 'webmasterskp338@gmail.com',
     academicEmail: 'muhammab.bscs26seecs@seecs.edu.pk',
-    phone: '+92 310 5905246',
   },
 };
 

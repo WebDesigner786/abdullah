@@ -2,12 +2,10 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   Download,
   AlertCircle,
-  ArrowUpRight,
   Check,
   Copy,
   GraduationCap,
   Mail,
-  MessageCircle,
   Send,
 } from 'lucide-react';
 import { SOCIAL_LINKS } from '../data/portfolioData';
@@ -83,15 +81,12 @@ const validateField = (
 export const ContactSection: React.FC<ContactSectionProps> = ({ onNotify, number = '06' }) => {
   const personalEmailEntry = SOCIAL_LINKS.find((l) => l.name === 'Personal Email');
   const academicEmailEntry = SOCIAL_LINKS.find((l) => l.name === 'NUST / SEECS Email');
-  const phoneEntry = SOCIAL_LINKS.find((l) => l.name === 'Phone / WhatsApp');
   const socialProfiles = SOCIAL_LINKS.filter((l) =>
     ['GitHub', 'LinkedIn', 'X (Twitter)'].includes(l.name),
   );
 
   const primaryEmail = personalEmailEntry?.valueToCopy ?? 'webmasterskp338@gmail.com';
   const academicEmailUrl = academicEmailEntry?.url ?? null;
-  const whatsappDigits = (phoneEntry?.valueToCopy ?? '').replace(/[^\d]/g, '');
-  const whatsappUrl = whatsappDigits ? `https://wa.me/${whatsappDigits}` : null;
 
   const [emailCopied, setEmailCopied] = useState(false);
   const [name, setName] = useState('');
@@ -256,24 +251,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onNotify, number
 
                   </Button>
 
-                  {whatsappUrl && (
-                    <ButtonLink
-                      href={whatsappUrl}
-                      external
-                      variant="secondary"
-                      size="lg"
-                      className="w-full justify-between"
-                    >
-                      <span className="inline-flex items-center gap-2">
-                        <MessageCircle className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-                        <span>Open WhatsApp</span>
-                      </span>
-                      <ArrowUpRight
-                        aria-hidden="true"
-                        className="h-4 w-4 text-[var(--text-muted)] transition-transform duration-[var(--dur-fast)] group-hover:translate-x-0.5"
-                      />
-                    </ButtonLink>
-                  )}
                 </div>
 
                 {/* Direct mailto shortcuts without rendering multiple emails in plain text */}
