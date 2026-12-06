@@ -41,6 +41,7 @@ export const miniAbdullahKnowledge = {
     services: 'https://www.m-abdullah.me/services',
     contact: 'https://www.m-abdullah.me/contact',
     cv: 'https://www.m-abdullah.me/muhammad-abdullah-cv.pdf',
+    cvOnline: 'https://www.m-abdullah.me/cv',
     builderCv: 'https://www.m-abdullah.me/muhammad-abdullah-cv-builder.pdf (story-first version for startups)',
   },
   links: {

@@ -16,6 +16,7 @@ import { ServicesPage } from './pages/ServicesPage';
 import { ProjectsPage } from './pages/ProjectsPage';
 import { ProjectPage } from './pages/ProjectPage';
 import { ContactPage } from './pages/ContactPage';
+import { CvPage } from './pages/CvPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import type { PageProps } from './pages/types';
 
@@ -40,6 +41,7 @@ export const STATIC_PATHS: string[] = [
   '/projects',
   ...PROJECTS.map((project) => `/projects/${project.slug}`),
   '/about',
+  '/cv',
   '/services',
   '/contact',
 ];
@@ -71,6 +73,28 @@ export const resolveRoute = (pathname: string): ResolvedRoute => {
               mainEntity: personSchema(),
             },
             breadcrumbSchema([{ name: 'About', path: '/about' }]),
+          ],
+        },
+      };
+    case '/cv':
+      return {
+        path,
+        section: 'about',
+        render: () => <CvPage />,
+        seo: {
+          meta: PAGES.cv,
+          type: 'profile',
+          jsonLd: [
+            {
+              '@type': 'ProfilePage',
+              url: 'https://www.m-abdullah.me/cv',
+              name: PAGES.cv.title,
+              mainEntity: personSchema(),
+            },
+            breadcrumbSchema([
+              { name: 'About', path: '/about' },
+              { name: 'CV', path: '/cv' },
+            ]),
           ],
         },
       };
@@ -136,8 +160,8 @@ export const resolveRoute = (pathname: string): ResolvedRoute => {
           path,
           title: `${project.seoTitle} | Muhammad Abdullah`,
           description: project.metaDescription,
-          // JPG for social previews: WebP isn't reliably shown by WhatsApp/LinkedIn/Facebook.
-          ogImage: project.image.replace('/images/projects/', '/images/og/').replace(/\.webp$/, '.jpg'),
+          // Branded 1200×630 card from `npm run og` (JPG: WhatsApp/LinkedIn/Facebook support).
+          ogImage: `/images/og/project-${project.slug}.jpg`,
         },
         jsonLd: [
           projectSchema(project),

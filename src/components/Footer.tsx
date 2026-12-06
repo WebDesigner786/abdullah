@@ -108,6 +108,11 @@ export const Footer: React.FC = () => {
               </li>
             ))}
             <li>
+              <a href="/cv" className="text-sm text-[var(--accent)] hover:text-[var(--accent-strong)]">
+                CV
+              </a>
+            </li>
+            <li>
               <a href={CV_URL} download className="text-sm text-[var(--accent)] hover:text-[var(--accent-strong)]">
                 CV (PDF)
               </a>
