@@ -1,5 +1,5 @@
 import React, { FormEvent, KeyboardEvent, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, LazyMotion, MotionConfig, domAnimation, m, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, MessageCircle, RotateCcw, Send, X } from 'lucide-react';
 import { MiniAbdullahAvatar } from './MiniAbdullahAvatar';
 import type { MiniAbdullahExpression } from './MiniAbdullahAvatar';
@@ -305,6 +305,9 @@ export const MiniAbdullahChat: React.FC = () => {
   const currentExpression = expression;
 
   return (
+    // framer-motion lives only in this lazily loaded chunk, not the main bundle.
+    <LazyMotion features={domAnimation} strict>
+    <MotionConfig reducedMotion="user">
     <div className="no-print fixed bottom-5 right-4 z-[60] sm:bottom-6 sm:right-6">
       <AnimatePresence>
         {isOpen && (
@@ -533,5 +536,7 @@ export const MiniAbdullahChat: React.FC = () => {
         />
       </button>
     </div>
+    </MotionConfig>
+    </LazyMotion>
   );
 };

@@ -6,7 +6,8 @@ import { ProjectTile } from '../components/ProjectTile';
 import { ButtonLink } from '../components/ui/Button';
 import { Container } from '../components/ui/Container';
 import { Reveal } from '../components/ui/Reveal';
-import { PROJECTS, ProjectCaseStudy, projectImageSrcSet } from '../content/projects';
+import { ProjectActivity } from '../components/ProjectActivity';
+import { ProjectCaseStudy, projectImageSrcSet, relatedProjects } from '../content/projects';
 
 const Block: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
   <Reveal className="grid grid-cols-1 gap-4 border-t border-[var(--border)] py-10 lg:grid-cols-12 lg:gap-10">
@@ -27,9 +28,7 @@ const Bullets: React.FC<{ items: string[] }> = ({ items }) => (
 );
 
 export const ProjectPage: React.FC<{ project: ProjectCaseStudy }> = ({ project }) => {
-  const others = PROJECTS.filter((candidate) => candidate.slug !== project.slug);
-  const index = PROJECTS.findIndex((candidate) => candidate.slug === project.slug);
-  const next = [others[index % others.length], others[(index + 1) % others.length]];
+  const next = relatedProjects(project);
 
   return (
     <article>
@@ -54,6 +53,7 @@ export const ProjectPage: React.FC<{ project: ProjectCaseStudy }> = ({ project }
           </div>
         </dl>
         {project.team && <p className="mt-4 text-sm text-[var(--text-muted)]">{project.team}.</p>}
+        {project.repoUrl && <ProjectActivity repoUrl={project.repoUrl} />}
         <div className="mt-8 flex flex-wrap gap-3">
           {project.liveUrl && (
             <ButtonLink href={project.liveUrl} external variant="primary" size="lg">
@@ -131,7 +131,7 @@ export const ProjectPage: React.FC<{ project: ProjectCaseStudy }> = ({ project }
 
         <section aria-labelledby="more-projects" className="py-20">
           <h2 id="more-projects" className="font-serif-display mb-10 text-3xl text-[var(--text)]">
-            More projects
+            Related projects
           </h2>
           <div className="grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2">
             {next.map((other, i) => (

@@ -23,7 +23,11 @@ const STACK = [
 ];
 
 /** A loose, slightly uneven stroke so the underline looks drawn, not generated. */
+// Two counter-moving layers reveal the line left to right using transforms only
+// (GPU-composited), instead of animating stroke-dashoffset.
 const Scribble: React.FC = () => (
+  <span className="scribble-line" aria-hidden="true">
+    <span className="scribble-ink">
   <svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true" focusable="false">
     <path
       d="M3 15 C 50 6, 95 19, 148 11 S 246 5, 297 13"
@@ -33,6 +37,8 @@ const Scribble: React.FC = () => (
       strokeLinecap="round"
     />
   </svg>
+    </span>
+  </span>
 );
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ repositoryCount }) => {
@@ -58,11 +64,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ repositoryCount }) => 
               <span>{PERSONAL_INFO.location}</span>
             </p>
 
-            <h1 id="hero-heading">
+            <h1 id="hero-heading" className="hero-heading">
               <span className="mb-4 block text-lg font-medium text-[var(--text-muted)] sm:text-xl">
                 Hi, I&rsquo;m {PERSONAL_INFO.name}.
               </span>
-              <span className="type-display block">
+              <span className="hero-display type-display block">
                 I build{' '}
                 <span className="scribble">
                   useful

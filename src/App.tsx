@@ -1,5 +1,4 @@
 import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
-import { LazyMotion, MotionConfig, domAnimation } from 'framer-motion';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import { Navbar } from './components/Navbar';
@@ -49,8 +48,6 @@ export const App: React.FC<AppProps> = ({ path }) => {
   }, []);
 
   return (
-    <LazyMotion features={domAnimation} strict>
-      <MotionConfig reducedMotion="user">
         <div className="relative min-h-screen bg-[var(--bg)] text-[var(--text)]">
           <a href="#main" className="skip-link">
             Skip to content
@@ -77,8 +74,6 @@ export const App: React.FC<AppProps> = ({ path }) => {
           {/* Vercel Speed Insights: Core Web Vitals from real visitors. */}
           {chatReady && <SpeedInsights />}
         </div>
-      </MotionConfig>
-    </LazyMotion>
   );
 };
 

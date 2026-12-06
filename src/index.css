@@ -1,3 +1,24 @@
+/* Local stand-ins sized to Instrument Serif's width and line metrics, so headlines
+   don't reflow when the web font arrives. Measured on the site's own headline text.
+   Times New Roman metrics also cover Liberation Serif and Tinos (metric-compatible). */
+@font-face {
+  font-family: 'Instrument Serif Fallback';
+  src: local('Times New Roman'), local('TimesNewRomanPSMT'), local('Times'), local('Liberation Serif'), local('Tinos');
+  size-adjust: 83.4%;
+  ascent-override: 118.7%;
+  descent-override: 37.2%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Instrument Serif Fallback Noto';
+  src: local('Noto Serif'), local('NotoSerif-Regular'), local('NotoSerif');
+  size-adjust: 71.4%;
+  ascent-override: 138.7%;
+  descent-override: 43.4%;
+  line-gap-override: 0%;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -41,7 +62,7 @@
   --dur-slow: 400ms;
 
   /* Fluid typography scale */
-  --font-serif: 'Instrument Serif', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-serif: 'Instrument Serif', 'Instrument Serif Fallback', 'Instrument Serif Fallback Noto', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
   --font-mono: 'Geist Mono Variable', 'Geist Mono', 'JetBrains Mono', ui-monospace, monospace;
   --fs-display: clamp(3.4rem, 1.9rem + 7vw, 8.25rem);
   --fs-h2:      clamp(2.4rem, 1.6rem + 3.4vw, 4.5rem);
@@ -254,6 +275,13 @@ body::before {
   border-color: var(--border-strong);
 }
 
+/* Hero headline: "I build useful things" is ~6.2em wide. From the sm breakpoint
+   (where the line break shows) cap the size to the column so it stays on two lines. */
+@media (min-width: 640px) {
+  .hero-heading { container-type: inline-size; }
+  .hero-display { font-size: min(var(--fs-display), 15.7cqi); }
+}
+
 /* Hand-drawn underline under a word in a headline */
 .scribble {
   position: relative;
@@ -261,24 +289,69 @@ body::before {
   white-space: nowrap;
 }
 
-.scribble > svg {
+/* The line sits in a clipping box that slides in from the left while its ink
+   slides the other way, so the line appears to draw itself. Transforms only. */
+.scribble-line {
   position: absolute;
   left: -2%;
-  bottom: -0.12em;
+  bottom: -0.24em;
   width: 104%;
+  height: 0.56em;
+  overflow: hidden;
+  animation: scribble-window 900ms 500ms var(--ease-out) both;
+}
+
+.scribble-ink {
+  position: absolute;
+  inset: 0;
+  animation: scribble-ink 900ms 500ms var(--ease-out) both;
+}
+
+.scribble-ink > svg {
+  position: absolute;
+  left: 0;
+  top: 0.12em;
+  width: 100%;
   height: 0.32em;
   overflow: visible;
   color: var(--accent);
 }
 
-.scribble path {
-  stroke-dasharray: 320;
-  stroke-dashoffset: 320;
-  animation: scribble-draw 900ms 500ms var(--ease-out) forwards;
+@keyframes scribble-window {
+  from { transform: translateX(-100%); }
+  to { transform: none; }
 }
 
-@keyframes scribble-draw {
-  to { stroke-dashoffset: 0; }
+@keyframes scribble-ink {
+  from { transform: translateX(100%); }
+  to { transform: none; }
+}
+
+/* Scroll reveal (components/ui/Reveal.tsx). Visible by default; JS hides only
+   content that is still below the fold, then fades it up. */
+.reveal.reveal-pending {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.reveal.reveal-in {
+  transition: opacity 340ms var(--ease-out), transform 340ms var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* Toast (components/Toast.tsx) */
+.toast {
+  animation: toast-in 200ms var(--ease-out);
+  transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+}
+
+.toast[data-open='false'] {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(12px); }
 }
 
 /* Horizontally scrolling ticker */
@@ -457,8 +530,15 @@ body::before {
     scroll-behavior: auto !important;
   }
 
-  .scribble path {
-    stroke-dashoffset: 0 !important;
+  .scribble-line,
+  .scribble-ink,
+  .toast {
+    animation: none !important;
+  }
+
+  .reveal,
+  .toast {
+    transition: none !important;
   }
 
   .marquee {
