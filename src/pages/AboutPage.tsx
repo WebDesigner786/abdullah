@@ -28,6 +28,9 @@ export const AboutPage: React.FC = () => (
           <Download className="h-4 w-4" aria-hidden="true" />
           <span>Builder CV, for startups</span>
         </ButtonLink>
+        <ButtonLink href="/cv" variant="ghost" size="lg">
+          <span>Read my CV online</span>
+        </ButtonLink>
       </div>
     </PageHeader>
     <section aria-label="My story" className="pb-10">

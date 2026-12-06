@@ -101,6 +101,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onNotify, number
   const [errors, setErrors] = useState<FieldErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [draftLaunched, setDraftLaunched] = useState(false);
+  /** Email address a message was successfully sent from (shows the confirmation). */
+  const [sentFrom, setSentFrom] = useState<string | null>(null);
+  /** When the form appeared; submissions within seconds of page load are treated as bots by the API. */
+  const startedAtRef = useRef<number | null>(null);
+  useEffect(() => {
+    startedAtRef.current = Date.now();
+  }, []);
 
   const nameInputRef = useRef<HTMLInputElement | null>(null);
   const emailInputRef = useRef<HTMLInputElement | null>(null);
@@ -138,12 +145,32 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onNotify, number
   ) => {
     setter(value);
     setDraftLaunched(false);
+    setSentFrom(null);
     if (touched[field]) {
       setErrors((prev) => ({ ...prev, [field]: validateField(field, value) }));
     }
   };
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  /** Old behaviour, kept as a fallback: open the visitor's email app with a draft. */
+  const openEmailDraft = () => {
+    const subject = encodeURIComponent(`Portfolio inquiry from ${name.trim()}`);
+    const body = encodeURIComponent(
+      `Hi Muhammad Abdullah,
+
+Name: ${name.trim()}
+Email: ${email.trim()}
+
+Message:
+${message.trim()}
+
+Sent via m-abdullah.me`,
+    );
+    window.location.href = `mailto:${primaryEmail}?subject=${subject}&body=${body}`;
+    setDraftLaunched(true);
+    onNotify('Opening your email app with your message…', 'success');
+  };
+
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     // Honeypot spam trap: silently ignore bot submissions
@@ -160,37 +187,54 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onNotify, number
     setTouched({ name: true, email: true, message: true });
     setErrors(nextErrors);
 
-    if (nextErrors.name) {
-      nameInputRef.current?.focus();
-      onNotify('Please review the highlighted form fields.', 'error');
-      return;
-    }
-    if (nextErrors.email) {
-      emailInputRef.current?.focus();
-      onNotify('Please review the highlighted form fields.', 'error');
-      return;
-    }
-    if (nextErrors.message) {
-      messageInputRef.current?.focus();
+    const firstInvalid = nextErrors.name
+      ? nameInputRef
+      : nextErrors.email
+        ? emailInputRef
+        : nextErrors.message
+          ? messageInputRef
+          : null;
+    if (firstInvalid) {
+      firstInvalid.current?.focus();
       onNotify('Please review the highlighted form fields.', 'error');
       return;
     }
 
     setIsSubmitting(true);
+    setDraftLaunched(false);
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          message: message.trim(),
+          website: honeypot,
+          elapsedMs: startedAtRef.current === null ? 0 : Date.now() - startedAtRef.current,
+        }),
+      });
+      const result = (await response.json().catch(() => ({}))) as { ok?: boolean; error?: string; fallback?: boolean };
 
-    const subject = encodeURIComponent(`Portfolio inquiry from ${name.trim()}`);
-    const body = encodeURIComponent(
-      `Hi Muhammad Abdullah,\n\nName: ${name.trim()}\nEmail: ${email.trim()}\n\nMessage:\n${message.trim()}\n\nSent via m-abdullah.me`,
-    );
-
-    const mailtoHref = `mailto:${primaryEmail}?subject=${subject}&body=${body}`;
-
-    window.setTimeout(() => {
-      window.location.href = mailtoHref;
+      if (response.ok && result.ok) {
+        setSentFrom(email.trim());
+        setName('');
+        setEmail('');
+        setMessage('');
+        setTouched({ name: false, email: false, message: false });
+        setErrors({});
+        onNotify('Message sent. Thank you!', 'success');
+      } else if (response.status === 400 && result.error && !result.fallback) {
+        onNotify(result.error, 'error');
+      } else {
+        // Not configured, rate limited or the email service failed: don't lose the message.
+        openEmailDraft();
+      }
+    } catch {
+      openEmailDraft();
+    } finally {
       setIsSubmitting(false);
-      setDraftLaunched(true);
-      onNotify('Opening your email client with your draft…', 'success');
-    }, 220);
+    }
   };
 
   const getSocialIcon = (platform: string) => {
@@ -450,7 +494,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onNotify, number
                     disabled={isSubmitting}
                     className="w-full sm:w-auto"
                   >
-                    <span>{isSubmitting ? 'Opening your email app…' : 'Send it'}</span>
+                    <span>{isSubmitting ? 'Sending…' : 'Send it'}</span>
                     <Send
                       aria-hidden="true"
                       className="h-4 w-4 transition-transform duration-[var(--dur-fast)] group-hover:translate-x-0.5"
@@ -460,6 +504,18 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onNotify, number
 
                 </div>
 
+                {sentFrom && (
+                  <p
+                    role="status"
+                    className="flex items-start gap-2 rounded-md border border-[var(--accent)] bg-[var(--bg)] px-3.5 py-3 text-sm leading-relaxed text-[var(--text-muted)]"
+                  >
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[var(--success)]" aria-hidden="true" />
+                    <span>
+                      <strong className="font-semibold text-[var(--text)]">Got it, thanks!</strong> Your message is in
+                      my inbox. I&rsquo;ll reply to <span className="break-all text-[var(--text)]">{sentFrom}</span>.
+                    </span>
+                  </p>
+                )}
                 {draftLaunched && (
                   <p
                     role="status"
@@ -470,7 +526,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onNotify, number
                       aria-hidden="true"
                     />
                     <span>
-                      Your email client was launched with this draft. If nothing opened, use{' '}
+                      The form couldn&rsquo;t send directly, so your email app was opened with your message. If nothing opened, use{' '}
                       <strong className="font-semibold text-[var(--text)]">Copy email</strong> on the left.
                     </span>
                   </p>

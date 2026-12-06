@@ -48,7 +48,7 @@ export interface PageMeta {
   ogImage?: string;
 }
 
-export const PAGES: Record<'home' | 'about' | 'services' | 'projects' | 'contact', PageMeta> = {
+export const PAGES: Record<'home' | 'about' | 'services' | 'projects' | 'contact' | 'cv', PageMeta> = {
   home: {
     path: '/',
     title: 'Muhammad Abdullah | Full-Stack Developer, Islamabad',
@@ -57,24 +57,35 @@ export const PAGES: Record<'home' | 'about' | 'services' | 'projects' | 'contact
   },
   about: {
     path: '/about',
+    ogImage: '/images/og/about.jpg',
     title: 'About Muhammad Abdullah | NUST SEECS CS Student',
     description:
       'The story of Muhammad Abdullah: coding since 7th grade, 93% in ICS, NUST merit 541, and now shipping full-stack and AI products from Islamabad.',
   },
   services: {
     path: '/services',
+    ogImage: '/images/og/services.jpg',
     title: 'Web & AI Development Services | Muhammad Abdullah',
     description:
       'Hire Muhammad Abdullah for full-stack web apps, MVPs, AI features (Gemini, RAG) and automation. Based in Islamabad, working with clients worldwide.',
   },
   projects: {
     path: '/projects',
+    ogImage: '/images/og/projects.jpg',
     title: 'Projects | Muhammad Abdullah, Full-Stack Developer',
     description:
       'Live SaaS, AI and full-stack projects by Muhammad Abdullah: Wasooli, Ab Hogi Parhai, SignalMend, FinDost AI and more, with case studies and source code.',
   },
+  cv: {
+    path: '/cv',
+    ogImage: '/images/og/cv.jpg',
+    title: 'Muhammad Abdullah CV | Full-Stack Developer, NUST',
+    description:
+      'CV of Muhammad Abdullah: BS Computer Science at NUST SEECS, full-stack and AI projects, skills, hackathons and education. Read online or download the PDF.',
+  },
   contact: {
     path: '/contact',
+    ogImage: '/images/og/contact.jpg',
     title: 'Contact Muhammad Abdullah | Hire a Full-Stack Dev',
     description:
       'Email Muhammad Abdullah about freelance projects, internships or hackathon teams. Based in Islamabad, Pakistan, and open to remote work worldwide.',
@@ -208,3 +219,21 @@ export const ACHIEVEMENTS = [
     detail: 'Enrolled in the Punjab AI & Cybersecurity Initiative and national technical training programmes.',
   },
 ];
+
+/** Skills exactly as listed on the CV PDF. */
+export const CV_SKILLS = [
+  { label: 'Languages', items: 'TypeScript, JavaScript, C++, Python, PHP, SQL, HTML5, CSS3' },
+  { label: 'Frontend', items: 'React, Next.js, Tailwind CSS, Vite, WordPress' },
+  {
+    label: 'Backend & data',
+    items: 'Supabase (PostgreSQL, Auth, RLS, pgvector), Firebase (Auth, Firestore), Redis, MySQL, REST APIs, webhooks',
+  },
+  { label: 'AI', items: 'Gemini API (structured output, Vision OCR), RAG pipelines, LLM integration, Fastn.ai' },
+  {
+    label: 'Tooling',
+    items: 'Git/GitHub, GitHub Actions, Vercel, Netlify, Slack API, DNS (Namecheap, Zoho), Vitest, Claude Code, Cursor',
+  },
+];
+
+export const CV_SUMMARY =
+  'Computer science undergraduate at NUST SEECS who has been building for the web since 7th grade. Ships full-stack and AI products end to end, from database design to deployment: an invoicing SaaS, an AI study workspace with retrieval-augmented generation, a webhook incident platform and a hackathon fintech MVP, all live. Works mainly in TypeScript, React, Next.js, Supabase and the Gemini API.';
