@@ -1,5 +1,6 @@
 import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import { LazyMotion, MotionConfig, domAnimation } from 'framer-motion';
+import { Analytics } from '@vercel/analytics/react';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { Toast, ToastVariant } from './components/Toast';
@@ -69,6 +70,9 @@ export const App: React.FC<AppProps> = ({ path }) => {
               <MiniAbdullahChat />
             </Suspense>
           )}
+
+          {/* Vercel Web Analytics: cookieless page views; mounted after hydration. */}
+          {chatReady && <Analytics />}
         </div>
       </MotionConfig>
     </LazyMotion>
