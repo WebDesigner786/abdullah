@@ -6,10 +6,10 @@ import type { MiniAbdullahExpression } from './MiniAbdullahAvatar';
 
 const MAX_CHAT_MESSAGE_LENGTH = 1600;
 const CHAT_TIMEOUT_MS = 30000;
-const DEFAULT_CHAT_ERROR = 'Mini Abdullah couldn’t answer just now. Please try again.';
+const DEFAULT_CHAT_ERROR = 'Oops, my brain froze for a second. Try again?';
 
 const getMessageExpression = (text: string): MiniAbdullahExpression => {
-  if (/\b(thanks?|thank you|awesome|great|love|amazing|well done|congrats|happy)\b/i.test(text)) {
+  if (/\b(thanks?|thank you|awesome|great|love|amazing|well done|congrats|happy|shukriya|shukria|jazakallah|zabardast|kamaal|wah)\b/i.test(text)) {
     return 'happy';
   }
   if (/\b(sad|stuck|frustrat(?:ed|ing)|worried|upset|sorry|problem|issue|fail(?:ed|ure)?|difficult|confus(?:ed|ing)|help me)\b/i.test(text)) {
@@ -37,7 +37,7 @@ const createWelcomeMessage = (): ChatMessage => ({
   id: 0,
   role: 'assistant',
   isWelcome: true,
-  text: 'Hey! I’m Mini Abdullah, Abdullah’s friendly virtual sidekick. Ask me about his studies, projects, skills, or how to get in touch!',
+  text: 'Assalam o Alaikum! I’m Mini Abdullah, Abdullah bhai’s little brother (the pixel version). Ask me about his projects, his studies, or how to reach him. I know all his secrets… well, the public ones.',
 });
 
 const renderMessageText = (text: string) => {
@@ -182,7 +182,7 @@ export const MiniAbdullahChat: React.FC = () => {
       const timedOut = error instanceof DOMException && error.name === 'AbortError';
       setErrorMessage(
         timedOut
-          ? 'That took too long to answer. Please try again.'
+          ? 'Yaar, that took way too long. Try again?'
           : error instanceof Error && error.message
             ? error.message
             : DEFAULT_CHAT_ERROR,
@@ -219,9 +219,9 @@ export const MiniAbdullahChat: React.FC = () => {
   };
 
   const suggestedQuestions = [
-    'What is Muhammad studying?',
-    'Tell me about his projects.',
-    'How can I contact him?',
+    'What’s Abdullah bhai studying?',
+    'Show me his best project',
+    'How do I reach him?',
   ];
   const currentExpression = expression;
 
@@ -240,7 +240,7 @@ export const MiniAbdullahChat: React.FC = () => {
             aria-labelledby="mini-abdullah-chat-title"
             className="absolute bottom-[calc(100%+0.75rem)] right-0 flex h-[min(38rem,calc(100dvh-7rem))] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] shadow-2xl shadow-black/70"
           >
-            <header className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--surface-1)] px-4 py-3.5">
+            <div className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--surface-1)] px-4 py-3.5">
               <div className="flex min-w-0 items-center gap-3">
                 <div className="h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-[var(--border-strong)] bg-[var(--surface-2)]">
                   <MiniAbdullahAvatar expression={currentExpression} className="h-full w-full" />
@@ -252,14 +252,14 @@ export const MiniAbdullahChat: React.FC = () => {
                   <p className="mt-0.5 flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
                     <span className="h-1.5 w-1.5 rounded-full bg-[var(--success)]" aria-hidden="true" />
                     {isSending && expression === 'thinking'
-                      ? 'Thinking…'
+                      ? 'Soch raha hoon…'
                       : expression === 'curious'
-                        ? 'Listening closely…'
+                        ? 'Hmm, sun raha hoon…'
                         : expression === 'empathetic'
-                          ? 'Here for you'
+                          ? 'Koi baat nahi, I’m here'
                           : expression === 'happy'
-                            ? 'Happy to help!'
-                            : 'Abdullah’s little sidekick'}
+                            ? 'Shabash!'
+                            : 'Abdullah bhai’s little brother'}
                   </p>
                 </div>
               </div>
@@ -283,7 +283,7 @@ export const MiniAbdullahChat: React.FC = () => {
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
-            </header>
+            </div>
 
             <div
               className="flex-1 space-y-4 overflow-y-auto px-4 py-5"
@@ -378,7 +378,7 @@ export const MiniAbdullahChat: React.FC = () => {
                   maxLength={MAX_CHAT_MESSAGE_LENGTH}
                   rows={1}
                   aria-label="Ask Mini Abdullah a question"
-                  placeholder="Ask me something…"
+                  placeholder="Ask me anything, bhai…"
                   className="max-h-24 min-h-10 flex-1 resize-y bg-transparent px-2 py-2 text-sm leading-5 text-[var(--text)] placeholder:text-[var(--text-faint)] focus:outline-none"
                 />
                 <button
@@ -391,7 +391,7 @@ export const MiniAbdullahChat: React.FC = () => {
                 </button>
               </form>
               <div className="mt-2 flex items-center justify-between px-1 text-xs text-[var(--text-muted)]">
-                <span>Virtual portfolio assistant.</span>
+                <span>Virtual assistant · can make mistakes</span>
                 <span className="type-mono text-xs">{input.length}/{MAX_CHAT_MESSAGE_LENGTH}</span>
               </div>
             </div>
@@ -419,7 +419,7 @@ export const MiniAbdullahChat: React.FC = () => {
           <span className="text-xs font-semibold text-[var(--text)]">Mini Abdullah</span>
           <span aria-hidden="true" className="mt-0.5 flex items-center gap-1 text-xs text-[var(--text-muted)]">
             <MessageCircle className="h-3 w-3 text-[var(--accent)]" aria-hidden="true" />
-            Ask me
+            Say salam!
           </span>
         </span>
         <ArrowUpRight

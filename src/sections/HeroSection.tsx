@@ -95,7 +95,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ repositoryCount }) => 
 
           {/* Portrait, pinned like a print on a wall */}
           <figure className="mx-auto w-full max-w-[240px] sm:max-w-[300px] lg:col-span-4 lg:mx-0 lg:ml-auto">
-            <div className="rotate-[2.5deg] rounded-[4px] bg-[#EFE9DD] p-2.5 pb-11 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.7)] transition-transform duration-[var(--dur-slow)] ease-[var(--ease-out)] hover:rotate-0">
+            <div className="rotate-[2.5deg] rounded-[4px] bg-[#E6EDE8] p-2.5 pb-11 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.7)] transition-transform duration-[var(--dur-slow)] ease-[var(--ease-out)] hover:rotate-0">
               <img
                 src={avatarImg}
                 alt="Muhammad Abdullah"
@@ -105,7 +105,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ repositoryCount }) => 
                 decoding="async"
                 className="block aspect-[4/5] w-full object-cover object-top"
               />
-              <figcaption className="font-serif-display mt-2.5 text-center text-xl italic text-[#2A2620]">
+              <figcaption className="font-serif-display mt-2.5 text-center text-xl italic text-[#17201B]">
                 that&rsquo;s me, hi!
               </figcaption>
             </div>
