@@ -293,4 +293,8 @@ export const PROJECTS: ProjectCaseStudy[] = [
   },
 ];
 
+/** 480w / 800w / 1200w variants of a screenshot, for <img srcSet>. */
+export const projectImageSrcSet = (image: string) =>
+  [480, 800].map((w) => `${image.replace(/\.webp$/, `-${w}w.webp`)} ${w}w`).concat(`${image} 1200w`).join(', ');
+
 export const getProject = (slug: string) => PROJECTS.find((project) => project.slug === slug);
