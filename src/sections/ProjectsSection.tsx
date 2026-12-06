@@ -33,7 +33,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
       id="projects"
       number="01"
       eyebrow="Selected work"
-      title={<>Things I&rsquo;ve <em className="mark">actually</em> shipped.</>}
+      title={<>Things I&rsquo;ve <em className="text-[var(--accent)]">actually</em> shipped.</>}
       description="Not every repo makes the cut. This list is pulled from my GitHub and sorted by what holds up: a working deployment, a real README, steady commits. A “Visit site” button only appears after the link has been checked."
       headerRight={
         <div className="flex flex-wrap gap-2">
@@ -59,7 +59,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
       {errorMessage ? (
         <Card className="p-8 text-center">
           <AlertCircle
-            className="mx-auto mb-3 h-6 w-6 text-rose-700"
+            className="mx-auto mb-3 h-6 w-6 text-rose-300"
             aria-hidden="true"
           />
           <p className="text-sm text-[var(--text)]">{errorMessage}</p>

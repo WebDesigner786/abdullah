@@ -128,7 +128,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         <div className="flex items-baseline gap-5 lg:col-span-5">
           <span className="type-mono shrink-0 text-[var(--accent)]">{number}</span>
           <div className="min-w-0">
-            <h3 className="font-display break-words text-[clamp(1.6rem,1.2rem+1.6vw,2.5rem)] leading-[1.02] text-[var(--text)]">
+            <h3 className="font-serif-display break-words text-[clamp(2rem,1.5rem+2vw,3.1rem)] leading-[1.02] text-[var(--text)]">
               {displayName}
             </h3>
             <p className="type-mono mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[var(--text-faint)]">

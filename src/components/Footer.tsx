@@ -33,8 +33,8 @@ export const Footer: React.FC = () => {
   return (
     <footer className="border-t border-[var(--border)] bg-[var(--bg)] pb-12 pt-16">
       <Container>
-        <p className="font-display mb-14 max-w-4xl text-[clamp(1.9rem,1.2rem+3vw,3.9rem)] leading-[1.02] text-[var(--text)]">
-          Thanks for scrolling this far. <em className="not-italic text-[var(--accent)]">Now go build something.</em>
+        <p className="font-serif-display mb-14 max-w-4xl text-[clamp(2.2rem,1.4rem+3.6vw,4.75rem)] leading-[1.02] text-[var(--text)]">
+          Thanks for scrolling this far. <em className="text-[var(--text-faint)]">Now go build something.</em>
         </p>
         <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
           {/* Wordmark + Motto */}
@@ -42,7 +42,7 @@ export const Footer: React.FC = () => {
             <a
               href="#hero"
               aria-label={`${PERSONAL_INFO.name}, back to top`}
-              className="font-display inline-flex text-2xl text-[var(--text)]"
+              className="font-serif-display inline-flex text-3xl text-[var(--text)]"
             >
               Abdullah<span className="text-[var(--accent)]">.</span>
             </a>
