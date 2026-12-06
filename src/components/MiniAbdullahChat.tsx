@@ -3,6 +3,7 @@ import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, MessageCircle, RotateCcw, Send, X } from 'lucide-react';
 import { MiniAbdullahAvatar } from './MiniAbdullahAvatar';
 import type { MiniAbdullahExpression } from './MiniAbdullahAvatar';
+import { CLIENT_INTENT_PATTERN, ChatLeadForm } from './ChatLeadForm';
 
 const MAX_CHAT_MESSAGE_LENGTH = 1600;
 const CHAT_TIMEOUT_MS = 30000;
@@ -129,6 +130,9 @@ export const MiniAbdullahChat: React.FC = () => {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [failedPrompt, setFailedPrompt] = useState<string | null>(null);
   const sendingRef = useRef(false);
+  /** In-chat "message Abdullah" form: offered after client-type questions or on request. */
+  const [leadState, setLeadState] = useState<'hidden' | 'offered' | 'sent' | 'dismissed'>('hidden');
+  const openedAtRef = useRef(0);
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
   const toggleButtonRef = useRef<HTMLButtonElement | null>(null);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
@@ -147,6 +151,7 @@ export const MiniAbdullahChat: React.FC = () => {
   useEffect(() => {
     if (!isOpen) return;
 
+    if (!openedAtRef.current) openedAtRef.current = Date.now();
     inputRef.current?.focus();
     const handleKeyDown = (event: globalThis.KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -228,6 +233,9 @@ export const MiniAbdullahChat: React.FC = () => {
         { id: Date.now() + 1, role: 'assistant', text: result.reply! },
       ]);
       setExpression(replyExpression === 'empathetic' ? 'empathetic' : 'happy');
+      if (CLIENT_INTENT_PATTERN.test(text)) {
+        setLeadState((state) => (state === 'hidden' ? 'offered' : state));
+      }
     } catch (error) {
       if (!isMountedRef.current) return;
       const timedOut = error instanceof DOMException && error.name === 'AbortError';
@@ -267,7 +275,30 @@ export const MiniAbdullahChat: React.FC = () => {
     setFailedPrompt(null);
     setInput('');
     setExpression('friendly');
+    setLeadState('hidden');
   };
+
+  const handleLeadSent = (name: string) => {
+    const local = isLocalVisitor();
+    setLeadState('sent');
+    setExpression('happy');
+    setMessages((currentMessages) => [
+      ...currentMessages,
+      {
+        id: Date.now() + 2,
+        role: 'assistant',
+        text: local
+          ? `Done, ${name}! Your message is in Abdullah bhai’s inbox. He’ll reply to your email soon. 🙌`
+          : `Done, ${name}! Your message is in Abdullah’s inbox, and he’ll reply to your email soon.`,
+      },
+    ]);
+  };
+
+  const leadDraft = messages
+    .filter((message) => message.role === 'user')
+    .slice(-3)
+    .map((message) => message.text)
+    .join('\n');
 
   const copy = getCopy();
   const suggestedQuestions = copy.suggestions;
@@ -377,6 +408,16 @@ export const MiniAbdullahChat: React.FC = () => {
                 </div>
               )}
 
+              {leadState === 'offered' && !isSending && (
+                <ChatLeadForm
+                  draft={leadDraft}
+                  openedAt={openedAtRef.current || Date.now()}
+                  isLocal={isLocalVisitor()}
+                  onSent={handleLeadSent}
+                  onDismiss={() => setLeadState('dismissed')}
+                />
+              )}
+
               {isSending && (
                 <div className="flex items-end gap-2.5">
                   <div className="h-7 w-7 shrink-0 overflow-hidden rounded-sm border border-[var(--border)] bg-[var(--surface-2)]">
@@ -439,7 +480,21 @@ export const MiniAbdullahChat: React.FC = () => {
                 </button>
               </form>
               <div className="mt-2 flex items-center justify-between px-1 text-xs text-[var(--text-muted)]">
-                <span>Virtual assistant · can make mistakes</span>
+                <span>
+                  Virtual assistant · can make mistakes
+                  {(leadState === 'hidden' || leadState === 'dismissed') && (
+                    <>
+                      {' · '}
+                      <button
+                        type="button"
+                        onClick={() => setLeadState('offered')}
+                        className="font-medium text-[var(--accent)] underline-offset-2 hover:underline"
+                      >
+                        Message Abdullah
+                      </button>
+                    </>
+                  )}
+                </span>
                 <span className="type-mono text-xs">{input.length}/{MAX_CHAT_MESSAGE_LENGTH}</span>
               </div>
             </div>

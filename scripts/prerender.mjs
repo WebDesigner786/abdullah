@@ -11,7 +11,9 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 const SITE_URL = 'https://www.m-abdullah.me';
 
-const { render, STATIC_PATHS } = await import(pathToFileURL(path.join(root, 'dist-ssr', 'entry-server.js')).href);
+const serverEntry = await import(pathToFileURL(path.join(root, 'dist-ssr', 'entry-server.js')).href);
+const { render, STATIC_PATHS } = serverEntry;
+const { buildLlmsTxt } = await import('./llms-txt.mjs');
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 
 // Preload the two text fonts used above the fold (latin subsets).
@@ -47,5 +49,6 @@ ${STATIC_PATHS.map(
 </urlset>
 `;
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), sitemap);
+fs.writeFileSync(path.join(dist, 'llms.txt'), buildLlmsTxt(serverEntry));
 fs.rmSync(path.join(root, 'dist-ssr'), { recursive: true, force: true });
 console.log(`Prerendered ${STATIC_PATHS.length} pages + 404, sitemap with ${STATIC_PATHS.length} URLs.`);

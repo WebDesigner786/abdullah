@@ -16,3 +16,7 @@ export const render = (path: string) => {
 };
 
 export { STATIC_PATHS };
+
+// Content for build-time text files (llms.txt).
+export { PROJECTS } from './content/projects';
+export { SERVICES, FAQS, PAGES, PERSON, CV_SUMMARY, EDUCATION, ACHIEVEMENTS, SITE_URL } from './content/site';
