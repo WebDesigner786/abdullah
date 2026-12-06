@@ -298,3 +298,13 @@ export const projectImageSrcSet = (image: string) =>
   [480, 800].map((w) => `${image.replace(/\.webp$/, `-${w}w.webp`)} ${w}w`).concat(`${image} 1200w`).join(', ');
 
 export const getProject = (slug: string) => PROJECTS.find((project) => project.slug === slug);
+
+/** Filters on the Projects page. Each is a rule over the data, so new projects sort themselves. */
+export const PROJECT_FILTERS: { key: string; label: string; match: (p: ProjectCaseStudy) => boolean }[] = [
+  { key: 'ai', label: 'AI', match: (p) => /\bAI\b/.test(p.category) || p.stack.some((s) => /gemini|retrieval/i.test(s)) },
+  { key: 'saas', label: 'SaaS', match: (p) => /saas/i.test(p.category) },
+  { key: 'nextjs', label: 'Next.js', match: (p) => p.stack.some((s) => /^next\.js/i.test(s)) },
+  { key: 'supabase', label: 'Supabase / PostgreSQL', match: (p) => p.stack.some((s) => /supabase|postgres/i.test(s)) },
+  { key: 'firebase', label: 'Firebase', match: (p) => p.stack.some((s) => /firebase|firestore/i.test(s)) },
+  { key: 'hackathon', label: 'Hackathon', match: (p) => p.status === 'Hackathon MVP' || /hackathon/i.test(p.category) },
+];

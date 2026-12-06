@@ -1,0 +1,32 @@
+name: Build checks
+
+# On every push and pull request: type-check, build all prerendered pages,
+# then check the output (headings, titles, links, JSON-LD, OG images, sitemap,
+# llms.txt, no phone numbers). A red ❌ on the commit means don't ship it.
+on:
+  push:
+  pull_request:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Type-check and build
+        run: npm run build
+      - name: Check the built site
+        run: npm run check
