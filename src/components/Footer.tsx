@@ -1,6 +1,8 @@
 import React from 'react';
 import { ArrowUp } from 'lucide-react';
 import { NAVIGATION_LINKS, PERSONAL_INFO, SOCIAL_LINKS } from '../data/portfolioData';
+import { PROJECTS } from '../content/projects';
+import { CV_URL } from '../content/site';
 import { GithubIcon, LinkedinIcon, XTwitterIcon } from './BrandIcons';
 import { Container } from './ui/Container';
 
@@ -40,7 +42,7 @@ export const Footer: React.FC = () => {
           {/* Wordmark + Motto */}
           <div>
             <a
-              href="#hero"
+              href="/"
               aria-label={`${PERSONAL_INFO.name}, back to top`}
               className="font-serif-display inline-flex text-3xl text-[var(--text)]"
             >
@@ -91,6 +93,27 @@ export const Footer: React.FC = () => {
             </button>
           </div>
         </div>
+
+        <nav aria-label="Case studies" className="mt-10 border-t border-[var(--border)] pt-6">
+          <p className="type-mono-upper mb-3 text-[var(--text-faint)]">Case studies</p>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2">
+            {PROJECTS.map((project) => (
+              <li key={project.slug}>
+                <a
+                  href={`/projects/${project.slug}`}
+                  className="text-sm text-[var(--text-muted)] transition-colors hover:text-[var(--text)]"
+                >
+                  {project.name}
+                </a>
+              </li>
+            ))}
+            <li>
+              <a href={CV_URL} download className="text-sm text-[var(--accent)] hover:text-[var(--accent-strong)]">
+                CV (PDF)
+              </a>
+            </li>
+          </ul>
+        </nav>
 
         <div className="mt-8 flex flex-col items-start justify-between gap-2 border-t border-[var(--border)] pt-6 sm:flex-row sm:items-center">
           <p className="type-mono text-xs text-[var(--text-muted)]">

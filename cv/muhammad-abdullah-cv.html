@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Muhammad Abdullah — CV</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 9.6pt; line-height: 1.38; color: #16201B; margin: 0; }
+  a { color: #0E6B45; text-decoration: none; }
+  h1 { font-family: Georgia, serif; font-weight: 400; font-size: 25pt; margin: 0; letter-spacing: -0.3px; }
+  .role { font-size: 10.5pt; color: #2B3A33; margin-top: 2px; }
+  .contact { margin-top: 5px; font-size: 8.8pt; color: #3C4A43; }
+  .contact span + span::before { content: "·"; margin: 0 6px; color: #9AA8A1; }
+  h2 { font-size: 8.6pt; text-transform: uppercase; letter-spacing: 1.4px; color: #0E6B45; margin: 13px 0 5px; padding-bottom: 3px; border-bottom: 1px solid #CFDAD4; }
+  .row { display: flex; justify-content: space-between; gap: 12px; }
+  .row b { font-weight: 600; }
+  .muted { color: #4A5952; }
+  .date { white-space: nowrap; color: #4A5952; font-size: 8.8pt; }
+  ul { margin: 2px 0 0; padding-left: 15px; }
+  li { margin: 1.5px 0; }
+  .item { margin-bottom: 7px; break-inside: avoid; }
+  .skills div { margin: 2px 0; }
+  .skills b { display: inline-block; min-width: 118px; font-weight: 600; }
+  p { margin: 0; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Muhammad Abdullah</h1>
+    <div class="role">Full-Stack Developer · AI Product Builder · BS Computer Science, NUST SEECS</div>
+    <div class="contact">
+      <span>Islamabad, Pakistan</span>
+      <span><a href="mailto:webmasterskp338@gmail.com">webmasterskp338@gmail.com</a></span>
+      <span>+92 310 5905246</span>
+      <span><a href="https://www.m-abdullah.me">m-abdullah.me</a></span>
+      <span><a href="https://github.com/WebDesigner786">github.com/WebDesigner786</a></span>
+      <span><a href="https://www.linkedin.com/in/muhammad-abdullah-97020624b/">LinkedIn</a></span>
+    </div>
+  </header>
+
+  <h2>Summary</h2>
+  <p>Computer science undergraduate at NUST SEECS who has been building for the web since 7th grade. Ships full-stack and AI products end to end, from database design to deployment: invoicing SaaS, an AI study workspace with retrieval-augmented generation, a webhook incident platform and a hackathon fintech MVP, all live. Works mainly in TypeScript, React, Next.js, Supabase and the Gemini API.</p>
+
+  <h2>Education</h2>
+  <div class="item">
+    <div class="row"><span><b>BS Computer Science</b>, National University of Sciences &amp; Technology (NUST), SEECS, Islamabad</span><span class="date">Sep 2026 – Jun 2030 (exp.)</span></div>
+    <ul>
+      <li>NUST merit position 541; improved NUST Entry Test score from 120 to 146/200 across three attempts. Also admitted to BSCS at FAST-NU Islamabad.</li>
+      <li>Coursework: Fundamentals of Programming (C++), Discrete Structures, Calculus &amp; Analytical Geometry, Applications of ICT, Quantitative Reasoning.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="row"><span><b>ICS (Intermediate in Computer Science)</b>, Govt. College Civil Lines, Sheikhupura (BISE Lahore)</span><span class="date">2024 – 2026</span></div>
+    <ul><li>1116 / 1200 (93%).</li></ul>
+  </div>
+  <div class="item">
+    <div class="row"><span><b>Matriculation (Science)</b>, Muslim Model High School, Sheikhupura</span><span class="date">2024</span></div>
+  </div>
+
+  <h2>Technical Skills</h2>
+  <div class="skills">
+    <div><b>Languages</b>TypeScript, JavaScript, C++, Python, PHP, SQL, HTML5, CSS3</div>
+    <div><b>Frontend</b>React, Next.js, Tailwind CSS, Vite, WordPress</div>
+    <div><b>Backend &amp; data</b>Supabase (PostgreSQL, Auth, RLS, pgvector), Firebase (Auth, Firestore), Redis, MySQL, REST APIs, webhooks</div>
+    <div><b>AI</b>Gemini API (structured output, Vision OCR), RAG pipelines, LLM integration, Fastn.ai</div>
+    <div><b>Tooling</b>Git/GitHub, GitHub Actions, Vercel, Netlify, Slack API, DNS (Namecheap, Zoho), Vitest, Claude Code, Cursor</div>
+  </div>
+
+  <h2>Projects</h2>
+  <div class="item">
+    <div class="row"><span><b>Wasooli</b> — WhatsApp-first invoicing SaaS · <a href="https://www.m-abdullah.me/projects/wasooli">case study</a></span><span class="date">Nov 2026</span></div>
+    <p class="muted">Next.js 15, TypeScript, Supabase, Zod, Vitest, Vercel</p>
+    <ul>
+      <li>PKR invoices with Raast/IBAN/JazzCash/EasyPaisa details and scheduled payment reminders in English, Roman Urdu and Urdu.</li>
+      <li>Multi-workspace auth with row-level security on every table, signed-URL storage, Asia/Karachi-aware scheduling; fails closed in production.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="row"><span><b>Ab Hogi Parhai</b> — AI study workspace (RAG) · <a href="https://ab-hogi-parhai.netlify.app/">live</a></span><span class="date">Nov 2026 – present</span></div>
+    <p class="muted">React, Supabase, pgvector, Gemini Vision OCR, Netlify</p>
+    <ul>
+      <li>Answers and quizzes grounded only in a student's own PDFs, citing the exact document and page; refuses when material doesn't cover a topic.</li>
+      <li>OCR of scanned and handwritten pages; first version prototyped in Google AI Studio, rebuilt on Supabase with vector search.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="row"><span><b>SignalMend</b> — webhook &amp; incident response platform · <a href="https://signalmend-mu.vercel.app/">live</a></span><span class="date">Nov 2026</span></div>
+    <p class="muted">Next.js, PostgreSQL, Redis, NextAuth, Slack API, Vercel</p>
+    <ul>
+      <li>HMAC-SHA256 verified webhooks, priority rules engine, incident de-duplication, Slack OAuth alerts, MTTA/MTTR dashboard.</li>
+      <li>Redis-based rate limiting, idempotency and locks; encrypted endpoint secrets with rotation; multi-tenant access checks.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="row"><span><b>FinDost AI</b> — cash-flow forecasting (AICON’26 hackathon, Team SynapseX) · <a href="https://findostai.vercel.app/">live</a></span><span class="date">Oct 2026</span></div>
+    <p class="muted">Next.js, TypeScript, Gemini, Vercel · co-developed with Saad Rizwan</p>
+    <ul><li>Deterministic 30-day forecast in integer paisa with early warnings, shock simulator, digital khata and a bilingual (English/Urdu) copilot.</li></ul>
+  </div>
+  <div class="item">
+    <div class="row"><span><b>HookLabs AI</b> — short-video hook analyzer · <a href="https://hooklabs-ai.vercel.app/">live</a></span><span class="date">Oct 2026</span></div>
+    <p class="muted">Next.js, Firebase Auth &amp; Firestore, Gemini API</p>
+    <ul><li>Retention score, critique and five rewrites via structured Gemini output; credit system with atomic decrement after successful analysis.</li></ul>
+  </div>
+  <div class="item">
+    <div class="row"><span><b>More:</b> NUST Concordia (real-time campus cafe ordering, Firebase) · ThesisCraft OS (SRS/SDS/proposal generator) · Neon Gravity Dash (HTML5 Canvas game, Firestore leaderboard) · Dungeon Crawler (C++ OOP, CS110) · PHP/MySQL role-based auth &amp; admin CRUD · this portfolio (React, TypeScript, Vite, prerendered SSG, Vercel serverless AI chatbot)</span><span class="date">2026</span></div>
+  </div>
+
+  <h2>Hackathons &amp; Involvement</h2>
+  <ul>
+    <li><b>AICON’26 Build With AI</b>, NUST SEECS (Oct 2026) — built and live-demoed FinDost AI with Team SynapseX.</li>
+    <li><b>Build with Fastn Hackathon</b>, MLSA Islamabad at NUST SEECS (Sep 2026) — automated incident response &amp; war-room engine with Fastn.ai, Slack and Google Sheets.</li>
+    <li><b>TABA Youth Chapter NUST</b> (Sep 2026) — shortlisted for interview, Presidential Wing (Web &amp; IT).</li>
+    <li><b>Training:</b> Punjab AI &amp; Cybersecurity Initiative (PACI), Honhaar Jawan Program, NVTTI &amp; NITSEP.</li>
+  </ul>
+
+  <h2>About</h2>
+  <p>Self-taught since school, hostelite in Islamabad, fast touch typist. Driven by grit and family values; goal: build products worth $1M+ before graduating in 2030.</p>
+</body>
+</html>

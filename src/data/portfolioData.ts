@@ -153,27 +153,39 @@ export const PERSONAL_INFO = {
 
 export const TIMELINE_MILESTONES: TimelineMilestone[] = [
   {
-    year: '2024',
-    title: 'Started writing code',
-    description: 'Decided to build software instead of only using it. A few hours a day on programming basics, logic and the tools developers actually use.',
+    year: '7th grade',
+    title: 'Wrote my first web page',
+    description: 'Started teaching myself HTML, CSS and JavaScript at school in Sheikhupura, mostly by breaking things and fixing them.',
     status: 'completed',
   },
   {
-    year: '2025',
-    title: 'Went deep on the web',
-    description: 'JavaScript, React, Node.js and Tailwind. Learned git properly, built responsive interfaces and wired up my first real APIs.',
+    year: '2024',
+    title: 'Matric done, ICS begins',
+    description: 'Finished matriculation (science) and started Intermediate in Computer Science at Government College Civil Lines, Sheikhupura.',
+    status: 'completed',
+  },
+  {
+    year: 'Feb 2026',
+    title: 'First full-stack system',
+    description: 'Built a role-based login and admin dashboard from scratch in PHP and MySQL, with sessions and full CRUD.',
     status: 'completed',
   },
   {
     year: '2026',
-    title: 'Joined NUST SEECS',
-    description: 'Started a BS in Computer Science in Islamabad: algorithms, systems and a lot of maths, alongside my own projects.',
+    title: '93% in ICS, NUST merit 541',
+    description: 'Scored 1116/1200 in ICS and raised my NUST Entry Test score from 120 to 146 across three attempts to earn a BSCS seat at SEECS.',
+    status: 'completed',
+  },
+  {
+    year: 'Sep 2026',
+    title: 'Moved to Islamabad, joined NUST SEECS',
+    description: 'Started BS Computer Science as a hostelite, and competed in my first hackathon (Build with Fastn) in the first month.',
     status: 'current',
   },
   {
-    year: '2026',
-    title: 'Shipped Ab Hogi Parhai',
-    description: 'An AI study workspace that answers from your own lecture slides and cites the page. Live, and still improving.',
+    year: 'Oct–Dec 2026',
+    title: 'Shipping, a lot',
+    description: 'FinDost AI at the AICON’26 hackathon, then Wasooli, SignalMend, HookLabs AI, NUST Concordia and Ab Hogi Parhai, all live.',
     status: 'current',
   },
 ];
@@ -202,34 +214,34 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     title: 'Use every day',
     description: 'What most of my projects are built with.',
     skills: [
-      { name: 'JavaScript', levelDescription: 'Modern ES features, async code, the browser and Node' },
-      { name: 'TypeScript', levelDescription: 'Typed React apps and serverless functions' },
-      { name: 'React', levelDescription: 'Components, hooks, state and data fetching' },
-      { name: 'Tailwind CSS', levelDescription: 'Responsive, accessible interfaces' },
-      { name: 'HTML & CSS', levelDescription: 'Semantic markup, layout, animation' },
-      { name: 'Git & GitHub', levelDescription: 'Branches, pull requests, clean history' },
+      { name: 'TypeScript & JavaScript', levelDescription: 'Strict-mode TypeScript across front end and back end' },
+      { name: 'React & Next.js', levelDescription: 'App Router, server routes, hooks, data fetching' },
+      { name: 'Tailwind CSS', levelDescription: 'Responsive, accessible, mobile-first interfaces' },
+      { name: 'Supabase & PostgreSQL', levelDescription: 'Auth, row-level security, storage, migrations' },
+      { name: 'Gemini API', levelDescription: 'Structured output, OCR, grounded answers' },
+      { name: 'Git, GitHub & Vercel', levelDescription: 'Branches, pull requests, CI, deployments' },
     ],
   },
   {
     title: 'Comfortable with',
     description: 'Used in shipped projects, still getting sharper.',
     skills: [
-      { name: 'Node.js', levelDescription: 'Express servers, REST APIs, CLI scripts' },
-      { name: 'Python', levelDescription: 'Scripting, prototyping, data wrangling' },
-      { name: 'Serverless functions', levelDescription: 'Vercel and Netlify functions, caching, timeouts' },
-      { name: 'LLM APIs', levelDescription: 'Gemini integration, prompting, grounding answers in documents' },
-      { name: 'REST APIs', levelDescription: 'Designing and consuming JSON APIs, error handling' },
-      { name: 'UI / UX', levelDescription: 'Hierarchy, typography, accessibility basics' },
+      { name: 'Firebase', levelDescription: 'Authentication and real-time Cloud Firestore' },
+      { name: 'RAG & pgvector', levelDescription: 'Embeddings, retrieval, page-level citations' },
+      { name: 'Redis', levelDescription: 'Rate limiting, idempotency, locks' },
+      { name: 'Webhooks & REST APIs', levelDescription: 'HMAC verification, Slack OAuth and alerts' },
+      { name: 'PHP & MySQL', levelDescription: 'Sessions, role-based access, CRUD dashboards' },
+      { name: 'Netlify, DNS & domains', levelDescription: 'Namecheap, Zoho mail, custom domains' },
     ],
   },
   {
     title: 'Learning right now',
     description: 'At NUST and on my own time.',
     skills: [
-      { name: 'Data structures & algorithms', levelDescription: 'Trees, graphs, dynamic programming, complexity' },
-      { name: 'System design', levelDescription: 'Caching, scaling, queues, trade-offs' },
-      { name: 'Databases', levelDescription: 'Schema design, SQL, indexing' },
-      { name: 'ML fundamentals', levelDescription: 'Statistics, model evaluation, embeddings' },
+      { name: 'C++ & OOP', levelDescription: 'A dungeon-crawler console game for my CS110 project' },
+      { name: 'Data structures & algorithms', levelDescription: 'Complexity, trees, graphs, dynamic programming' },
+      { name: 'Discrete structures & calculus', levelDescription: 'The maths underneath computer science' },
+      { name: 'Python', levelDescription: 'Scripting, automation and data work' },
     ],
   },
 ];
@@ -292,8 +304,8 @@ export const SOCIAL_LINKS: SocialLink[] = [
 ];
 
 export const NAVIGATION_LINKS = [
-  { name: 'Work', href: '#projects' },
-  { name: 'About', href: '#about' },
-  { name: 'Stack', href: '#stack' },
-  { name: 'Contact', href: '#contact' },
-];
+  { name: 'Work', href: '/projects', section: 'projects' },
+  { name: 'About', href: '/about', section: 'about' },
+  { name: 'Services', href: '/services', section: 'services' },
+  { name: 'Contact', href: '/contact', section: 'contact' },
+] as const;

@@ -3,11 +3,11 @@ import { SKILL_CATEGORIES } from '../data/portfolioData';
 import { Section } from '../components/ui/Section';
 import { Reveal } from '../components/ui/Reveal';
 
-export const SkillsSection: React.FC = () => {
+export const SkillsSection: React.FC<{ number?: string }> = ({ number = '04' }) => {
   return (
     <Section
       id="stack"
-      number="03"
+      number={number}
       eyebrow="Toolbox"
       title={
         <>

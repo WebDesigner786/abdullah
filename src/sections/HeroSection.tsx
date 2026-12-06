@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowDown } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
-import avatarImg from '../assets/abdullah.webp';
+import avatarImg from '../assets/muhammad-abdullah-portrait.webp';
 import { ButtonLink } from '../components/ui/Button';
 import { Container } from '../components/ui/Container';
 
@@ -75,8 +75,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ repositoryCount }) => 
             </h1>
 
             <p className="type-body mt-8 text-lg">
-              I study computer science at NUST SEECS. Outside class I make full-stack web apps and
-              AI tools, and I like getting them online where real people can use them.
+              I&rsquo;m a full-stack developer studying computer science at NUST SEECS in Islamabad.
+              I build web apps, SaaS products and AI tools, and I like getting them online where real
+              people can use them.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
@@ -98,7 +99,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ repositoryCount }) => 
             <div className="rotate-[2.5deg] rounded-[4px] bg-[#E6EDE8] p-2.5 pb-11 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.7)] transition-transform duration-[var(--dur-slow)] ease-[var(--ease-out)] hover:rotate-0">
               <img
                 src={avatarImg}
-                alt="Muhammad Abdullah"
+                alt="Muhammad Abdullah, full-stack developer and computer science student at NUST SEECS"
                 width={768}
                 height={993}
                 fetchPriority="high"
@@ -148,7 +149,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ repositoryCount }) => 
                   Projects worth showing
                 </a>
               )}
-              , picked automatically from my two GitHub accounts.
+              , each with a short case study.
             </p>
           </div>
         </div>

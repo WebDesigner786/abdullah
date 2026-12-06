@@ -30,11 +30,15 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
 
   return (
     <Section
-      id="projects"
-      number="01"
-      eyebrow="Selected work"
-      title={<>Things I&rsquo;ve <em className="text-[var(--accent)]">actually</em> shipped.</>}
-      description="Not every repo makes the cut. This list is pulled from my GitHub and sorted by what holds up: a working deployment, a real README, steady commits. A “Visit site” button only appears after the link has been checked."
+      id="github"
+      number="02"
+      eyebrow="Straight from GitHub"
+      title={
+        <>
+          Ranked <em className="text-[var(--accent)]">automatically.</em>
+        </>
+      }
+      description="This list updates itself. It pulls public repositories from both of my GitHub accounts and sorts them by what holds up: a working deployment, a real README, steady commits. A “Visit site” button only appears after the link has been checked."
       headerRight={
         <div className="flex flex-wrap gap-2">
           {GITHUB_ACCOUNTS.map((account) => (

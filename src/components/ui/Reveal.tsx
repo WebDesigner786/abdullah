@@ -1,5 +1,5 @@
 import React from 'react';
-import { m, useReducedMotion } from 'framer-motion';
+import { m } from 'framer-motion';
 
 interface RevealProps {
   children: React.ReactNode;
@@ -14,12 +14,9 @@ export const Reveal: React.FC<RevealProps> = ({
   delayIndex = 0,
   className = '',
 }) => {
-  const prefersReducedMotion = useReducedMotion();
+  // Always the same element on server and client (no hydration mismatch);
+  // MotionConfig reducedMotion="user" in App drops the movement when asked.
   const cappedIndex = Math.min(Math.max(delayIndex, 0), 7);
-
-  if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
 
   return (
     <m.div
