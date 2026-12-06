@@ -1,0 +1,51 @@
+name: Uptime check
+
+# Checks m-abdullah.me and every live project it links to.
+# Something down → opens (or updates) one "Site down" issue, which GitHub emails to you.
+# Everything back up → comments and closes that issue.
+on:
+  schedule:
+    - cron: '17 */6 * * *' # every 6 hours
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: uptime
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Run checks
+        id: run
+        continue-on-error: true
+        env:
+          REPORT_FILE: report.md
+        run: node scripts/uptime-check.mjs
+      - name: Open, update or close the issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OUTCOME: ${{ steps.run.outcome }}
+        run: |
+          gh label create uptime --color B60205 --description "Automatic uptime alerts" 2>/dev/null || true
+          issue=$(gh issue list --label uptime --state open --json number --jq '.[0].number')
+          if [ "$OUTCOME" = "failure" ]; then
+            if [ -z "$issue" ]; then
+              gh issue create --title "Site down: m-abdullah.me or a live project" --label uptime --assignee "${{ github.repository_owner }}" --body-file report.md
+            else
+              gh issue comment "$issue" --body-file report.md
+            fi
+            exit 1
+          elif [ -n "$issue" ]; then
+            gh issue comment "$issue" --body-file report.md
+            gh issue close "$issue" --reason completed
+          fi
