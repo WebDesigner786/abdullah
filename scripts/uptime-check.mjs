@@ -24,6 +24,7 @@ const checks = [
   { group: 'API', name: 'GitHub repos feed', url: `${SITE}/api/repositories`, expect: [200], json: true },
   // Invalid payloads: rejected before anything is sent or any AI call is made.
   { group: 'API', name: 'Contact form endpoint', url: `${SITE}/api/contact`, method: 'POST', body: { name: 'x', email: 'bad', message: 'short', elapsedMs: 9000 }, expect: [400] },
+  { group: 'API', name: 'Project activity endpoint', url: `${SITE}/api/project-activity?repo=WebDesigner786/wasooli`, expect: [200], json: true },
   { group: 'API', name: 'Mini Abdullah chat endpoint', url: `${SITE}/api/chat`, method: 'GET', expect: [405] },
   ...PROJECTS.filter((p) => p.liveUrl).map((p) => ({ group: 'Live projects', name: p.name, url: p.liveUrl, expect: [200] })),
 ];

@@ -308,3 +308,23 @@ export const PROJECT_FILTERS: { key: string; label: string; match: (p: ProjectCa
   { key: 'firebase', label: 'Firebase', match: (p) => p.stack.some((s) => /firebase|firestore/i.test(s)) },
   { key: 'hackathon', label: 'Hackathon', match: (p) => p.status === 'Hackathon MVP' || /hackathon/i.test(p.category) },
 ];
+
+/**
+ * The two case studies most like this one: shared filters (AI, SaaS, Next.js…)
+ * count most, then shared stack items and category words; newer projects win ties.
+ */
+export const relatedProjects = (project: ProjectCaseStudy, count = 2): ProjectCaseStudy[] => {
+  const words = (p: ProjectCaseStudy) => new Set(p.category.toLowerCase().split(/\s*·\s*/));
+  const stack = (p: ProjectCaseStudy) => new Set(p.stack.map((s) => s.toLowerCase().split(/[\s(]/)[0]));
+  const score = (other: ProjectCaseStudy) => {
+    const filters = PROJECT_FILTERS.filter((f) => f.match(project) && f.match(other)).length * 3;
+    const sharedStack = [...stack(other)].filter((s) => stack(project).has(s)).length;
+    const sharedCategory = [...words(other)].filter((w) => words(project).has(w)).length * 2;
+    return filters + sharedStack + sharedCategory;
+  };
+  return PROJECTS.filter((p) => p.slug !== project.slug)
+    .map((p) => ({ p, s: score(p) }))
+    .sort((a, b) => b.s - a.s || b.p.date.localeCompare(a.p.date))
+    .slice(0, count)
+    .map(({ p }) => p);
+};
