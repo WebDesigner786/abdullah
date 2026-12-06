@@ -1,35 +1,46 @@
 export const miniAbdullahKnowledge = {
   identity: {
     name: 'Muhammad Abdullah',
-    location: 'Islamabad, Pakistan',
-    education: 'Currently pursuing a BS in Computer Science at NUST SEECS (School of Electrical Engineering and Computer Science), National University of Sciences & Technology.',
-    focus: [
-      'Learning software engineering and computer science foundations',
-      'Building web products and SaaS experiments',
-      'Exploring AI-powered software and automation',
+    role: 'Full-stack developer and AI product builder; BS Computer Science student',
+    location: 'Islamabad, Pakistan (originally from Sheikhupura, Punjab); lives in the NUST hostel',
+    story: [
+      'Started teaching himself web development in 7th grade.',
+      'Matriculation (Science) from Muslim Model High School, Sheikhupura, 2024.',
+      'ICS from Government College Civil Lines, Sheikhupura (BISE Lahore): 1116/1200 (93%).',
+      'Took the NUST Entry Test three times, improving from 120 to 146/200; admitted on NUST merit position 541. Also got admission to FAST-NU Islamabad.',
+      'Started BS Computer Science at NUST SEECS in September 2026 (expected graduation June 2030).',
     ],
-    mission:
-      'Build useful software, strengthen computer science fundamentals, and develop products that solve real problems.',
-    approach: [
-      'Learn by building and shipping real projects',
-      'Treat projects as experiments and iterate',
-      'Prioritize consistency and useful outcomes over arbitrary skill percentages',
-    ],
+    coursework: ['Fundamentals of Programming (C++)', 'Discrete Structures', 'Calculus & Analytical Geometry', 'Applications of ICT', 'Quantitative Reasoning'],
+    goal: 'Become a genuinely strong engineer and build software products worth $1M+ before graduating in 2030.',
+    openTo: 'Freelance projects, internships and hackathon teams (no prices or dates; ask him directly).',
   },
-  skills: [
-    'Python: scripting, prototyping, and data manipulation',
-    'JavaScript (ES6+) and Node.js',
-    'React, component architecture, and state management',
-    'HTML, CSS, responsive interfaces, and UI/UX fundamentals',
-    'REST APIs and backend integration',
-    'Currently studying data structures and algorithms, advanced Python, software engineering, AI/ML fundamentals, and system design',
+  skills: {
+    everyday: ['TypeScript/JavaScript', 'React', 'Next.js', 'Tailwind CSS', 'Supabase (PostgreSQL, Auth, row-level security)', 'Gemini API', 'Git/GitHub', 'Vercel'],
+    comfortable: ['Firebase (Auth, Firestore)', 'RAG with pgvector', 'Redis', 'Webhooks, REST APIs, Slack integrations', 'PHP & MySQL', 'Netlify, DNS and domains'],
+    learning: ['C++ and OOP', 'Data structures & algorithms', 'Python', 'Discrete maths and calculus'],
+  },
+  projects: [
+    { name: 'Wasooli', what: 'WhatsApp-first invoicing and payment reminder SaaS for Pakistani freelancers (Next.js, Supabase).', caseStudy: 'https://www.m-abdullah.me/projects/wasooli' },
+    { name: 'Ab Hogi Parhai', what: 'AI study workspace that answers and makes quizzes from your own PDFs with page citations (RAG, Supabase pgvector, Gemini OCR). In active development.', live: 'https://ab-hogi-parhai.netlify.app/', caseStudy: 'https://www.m-abdullah.me/projects/ab-hogi-parhai' },
+    { name: 'SignalMend', what: 'Webhook and incident response platform with Slack alerts (Next.js, PostgreSQL, Redis).', live: 'https://signalmend-mu.vercel.app/', caseStudy: 'https://www.m-abdullah.me/projects/signalmend' },
+    { name: 'FinDost AI', what: 'Cash-flow forecasting for Pakistani shops and households, co-built with Saad Rizwan (Team SynapseX) at the AICON’26 hackathon, NUST.', live: 'https://findostai.vercel.app/', caseStudy: 'https://www.m-abdullah.me/projects/findost-ai' },
+    { name: 'HookLabs AI', what: 'Scores short-video hooks and rewrites them (Next.js, Firebase, Gemini).', live: 'https://hooklabs-ai.vercel.app/', caseStudy: 'https://www.m-abdullah.me/projects/hooklabs-ai' },
+    { name: 'NUST Concordia', what: 'Real-time food ordering for the Concordia cafes on the NUST campus (Firebase).', live: 'https://nust-concordia.vercel.app/', caseStudy: 'https://www.m-abdullah.me/projects/nust-concordia' },
+    { name: 'ThesisCraft OS', what: 'Generates FYP proposals, SRS and SDS documents.', live: 'https://thesiscraftos.netlify.app/', caseStudy: 'https://www.m-abdullah.me/projects/thesiscraft-os' },
+    { name: 'Neon Gravity Dash', what: 'HTML5 Canvas endless runner with gravity flipping and a Firestore leaderboard.', live: 'https://neongravitydash.netlify.app/', caseStudy: 'https://www.m-abdullah.me/projects/neon-gravity-dash' },
   ],
-  featuredProject: {
-    name: 'Ab Hogi Parhai',
-    description:
-      'An AI-powered study platform intended to make learning easier and more effective for students in Pakistan.',
-    website: 'https://ab-hogi-parhai.netlify.app/',
-    source: 'https://github.com/WebDesigner786/ab-hogi-parhai',
+  hackathonsAndInvolvement: [
+    'AICON’26 Build With AI, NUST SEECS (Oct 2026): built FinDost AI with Team SynapseX.',
+    'Build with Fastn Hackathon, MLSA Islamabad at NUST SEECS (Sep 2026): automated incident response engine with Fastn.ai, Slack and Google Sheets.',
+    'TABA Youth Chapter NUST (Sep 2026): shortlisted for interview, Web & IT.',
+    'Training: Punjab AI & Cybersecurity Initiative (PACI), Honhaar Jawan Program, NVTTI & NITSEP.',
+  ],
+  pages: {
+    about: 'https://www.m-abdullah.me/about',
+    projects: 'https://www.m-abdullah.me/projects',
+    services: 'https://www.m-abdullah.me/services',
+    contact: 'https://www.m-abdullah.me/contact',
+    cv: 'https://www.m-abdullah.me/muhammad-abdullah-cv.pdf',
   },
   links: {
     portfolio: 'https://www.m-abdullah.me/',

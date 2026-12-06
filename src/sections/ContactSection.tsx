@@ -18,6 +18,7 @@ import type { ToastVariant } from '../components/Toast';
 
 interface ContactSectionProps {
   onNotify: (message: string, variant?: ToastVariant) => void;
+  number?: string;
 }
 
 interface FieldErrors {
@@ -78,7 +79,7 @@ const validateField = (
   return undefined;
 };
 
-export const ContactSection: React.FC<ContactSectionProps> = ({ onNotify }) => {
+export const ContactSection: React.FC<ContactSectionProps> = ({ onNotify, number = '06' }) => {
   const personalEmailEntry = SOCIAL_LINKS.find((l) => l.name === 'Personal Email');
   const academicEmailEntry = SOCIAL_LINKS.find((l) => l.name === 'NUST / SEECS Email');
   const phoneEntry = SOCIAL_LINKS.find((l) => l.name === 'Phone / WhatsApp');
@@ -212,7 +213,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onNotify }) => {
   return (
     <Section
       id="contact"
-      number="04"
+      number={number}
       eyebrow="Contact"
       title={
         <>

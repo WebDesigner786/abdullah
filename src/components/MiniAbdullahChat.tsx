@@ -453,7 +453,6 @@ export const MiniAbdullahChat: React.FC = () => {
         onClick={() => setIsOpen((open) => !open)}
         aria-expanded={isOpen}
         aria-controls="mini-abdullah-chat-panel"
-        aria-label={isOpen ? 'Mini Abdullah — Close chat' : 'Mini Abdullah — Open chat'}
         className="group flex min-h-[48px] items-center gap-2.5 rounded-pill border border-[var(--border-strong)] bg-[var(--surface-2)] p-1.5 text-left sm:pr-4 shadow-xl shadow-black/50 transition-[background-color,border-color,transform] duration-[var(--dur-fast)] ease-[var(--ease-out)] hover:border-[var(--accent)] active:scale-[0.97]"
       >
         <span className="relative block h-10 w-10 shrink-0 overflow-hidden rounded-full border border-[var(--border-strong)] bg-[var(--bg)]">
@@ -465,11 +464,14 @@ export const MiniAbdullahChat: React.FC = () => {
         </span>
         <span className="hidden flex-col sm:flex">
           <span className="text-xs font-semibold text-[var(--text)]">Mini Abdullah</span>
-          <span aria-hidden="true" className="mt-0.5 flex items-center gap-1 text-xs text-[var(--text-muted)]">
+          <span className="mt-0.5 flex items-center gap-1 text-xs text-[var(--text-muted)]">
             <MessageCircle className="h-3 w-3 text-[var(--accent)]" aria-hidden="true" />
             {copy.launcher}
           </span>
         </span>
+        {/* Name on small screens, where the text above is hidden, plus the action. */}
+        <span className="visually-hidden sm:hidden">Mini Abdullah</span>
+        <span className="visually-hidden">{isOpen ? ', close chat' : ', open chat'}</span>
         <ArrowUpRight
           aria-hidden="true"
           className="ml-0.5 hidden h-3.5 w-3.5 text-[var(--text-muted)] transition-transform sm:block duration-[var(--dur-fast)] group-hover:translate-x-0.5 group-hover:text-[var(--text)]"

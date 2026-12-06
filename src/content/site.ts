@@ -1,0 +1,209 @@
+/** Site-wide SEO content: canonical URL, per-page metadata, services, FAQ, education. */
+
+export const SITE_URL = 'https://www.m-abdullah.me';
+export const SITE_NAME = 'Muhammad Abdullah';
+export const DEFAULT_OG_IMAGE = '/og-image.jpg';
+export const CV_URL = '/muhammad-abdullah-cv.pdf';
+export const PORTRAIT_URL = '/muhammad-abdullah.jpg';
+
+export const PERSON = {
+  name: 'Muhammad Abdullah',
+  alternateName: ['M. Abdullah', 'WebDesigner786', 'itxmeabdullah'],
+  jobTitle: 'Full-Stack Developer & AI Product Builder',
+  email: 'webmasterskp338@gmail.com',
+  telephone: '+92-310-5905246',
+  locality: 'Islamabad',
+  region: 'Islamabad Capital Territory',
+  country: 'PK',
+  sameAs: [
+    'https://github.com/WebDesigner786',
+    'https://github.com/itxmeabdullah',
+    'https://www.linkedin.com/in/muhammad-abdullah-97020624b/',
+    'https://x.com/WebDesigners786',
+  ],
+  knowsAbout: [
+    'Full-stack web development',
+    'React',
+    'Next.js',
+    'TypeScript',
+    'Supabase',
+    'Firebase',
+    'Retrieval-augmented generation (RAG)',
+    'Large language model integration',
+    'Google Gemini API',
+    'Webhooks and REST APIs',
+    'SaaS product development',
+    'C++',
+    'Python',
+  ],
+};
+
+export interface PageMeta {
+  path: string;
+  /** Full <title>, under 60 characters. */
+  title: string;
+  /** Under 155 characters. */
+  description: string;
+  ogImage?: string;
+}
+
+export const PAGES: Record<'home' | 'about' | 'services' | 'projects' | 'contact', PageMeta> = {
+  home: {
+    path: '/',
+    title: 'Muhammad Abdullah | Full-Stack Developer, Islamabad',
+    description:
+      'Muhammad Abdullah is a full-stack developer and AI product builder studying CS at NUST SEECS, Islamabad. See his live work and hire him.',
+  },
+  about: {
+    path: '/about',
+    title: 'About Muhammad Abdullah | NUST SEECS CS Student',
+    description:
+      'The story of Muhammad Abdullah: coding since 7th grade, 93% in ICS, NUST merit 541, and now shipping full-stack and AI products from Islamabad.',
+  },
+  services: {
+    path: '/services',
+    title: 'Web & AI Development Services | Muhammad Abdullah',
+    description:
+      'Hire Muhammad Abdullah for full-stack web apps, MVPs, AI features (Gemini, RAG) and automation. Based in Islamabad, working with clients worldwide.',
+  },
+  projects: {
+    path: '/projects',
+    title: 'Projects | Muhammad Abdullah, Full-Stack Developer',
+    description:
+      'Live SaaS, AI and full-stack projects by Muhammad Abdullah: Wasooli, Ab Hogi Parhai, SignalMend, FinDost AI and more, with case studies and source code.',
+  },
+  contact: {
+    path: '/contact',
+    title: 'Contact Muhammad Abdullah | Hire a Full-Stack Dev',
+    description:
+      'Email or WhatsApp Muhammad Abdullah about freelance projects, internships or hackathon teams. Based in Islamabad, Pakistan, open to remote work.',
+  },
+};
+
+export const SERVICES = [
+  {
+    slug: 'full-stack-web-apps',
+    title: 'Full-stack web apps & MVPs',
+    summary:
+      'From idea to a deployed product: authentication, database, dashboards and payments, built with Next.js or React, Supabase or Firebase, and shipped on Vercel or Netlify.',
+    proof: ['wasooli', 'signalmend'],
+  },
+  {
+    slug: 'ai-features',
+    title: 'AI features & assistants',
+    summary:
+      'Gemini-powered features that are grounded in your data: document Q&A with citations (RAG), OCR of PDFs and receipts, structured AI output and chat assistants.',
+    proof: ['ab-hogi-parhai', 'hooklabs-ai'],
+  },
+  {
+    slug: 'websites-and-landing-pages',
+    title: 'Fast, SEO-ready websites',
+    summary:
+      'Portfolio sites, landing pages and product sites that load fast, rank well and work for everyone: prerendered HTML, structured data, accessibility checks.',
+    proof: [],
+  },
+  {
+    slug: 'automation',
+    title: 'Automation & integrations',
+    summary:
+      'Webhooks, Slack alerts, GitHub Actions and Google Sheets workflows that remove repetitive work and connect the tools a team already uses.',
+    proof: ['signalmend'],
+  },
+];
+
+export const PROCESS = [
+  { title: 'Talk', detail: 'A short call or message thread to understand the problem, the users and the deadline.' },
+  { title: 'Scope', detail: 'A clear, written plan: what gets built first, what waits, and how we will know it works.' },
+  { title: 'Build in the open', detail: 'Regular preview links, so you see real progress instead of status updates.' },
+  { title: 'Launch & hand over', detail: 'Deployment, a README and a walkthrough, so you can run it without me.' },
+];
+
+export const FAQS = [
+  {
+    question: 'Who is Muhammad Abdullah?',
+    answer:
+      'Muhammad Abdullah is a full-stack developer and AI product builder from Pakistan, studying BS Computer Science at NUST SEECS in Islamabad. He builds and deploys web apps, SaaS products and AI tools such as Wasooli, Ab Hogi Parhai and SignalMend.',
+  },
+  {
+    question: 'Is Muhammad Abdullah available for freelance work or internships?',
+    answer:
+      'Yes. He is open to freelance projects, internships and hackathon teams. The fastest way to reach him is email (webmasterskp338@gmail.com) or WhatsApp.',
+  },
+  {
+    question: 'What technologies does he work with?',
+    answer:
+      'Mostly TypeScript and JavaScript with React, Next.js and Tailwind CSS on the front end; Supabase (PostgreSQL), Firebase, Redis and REST APIs on the back end; and the Google Gemini API for AI features. He also writes C++, Python, PHP and SQL.',
+  },
+  {
+    question: 'Can he add AI features to an existing product?',
+    answer:
+      'Yes. He has shipped Gemini-based features including document Q&A with page-level citations (retrieval-augmented generation), OCR of scanned PDFs and receipts, structured AI scoring and multilingual chat assistants in English, Urdu and Roman Urdu.',
+  },
+  {
+    question: 'Does he work with clients outside Pakistan?',
+    answer:
+      'Yes. He is based in Islamabad and can work remotely with clients in any time zone, communicating in English or Urdu.',
+  },
+  {
+    question: 'How much does a website or web app cost?',
+    answer:
+      'It depends on the scope. Send a short description of what you need and your timeline, and he will reply with a clear plan and a quote.',
+  },
+];
+
+export const EDUCATION = [
+  {
+    school: 'National University of Sciences and Technology (NUST), SEECS',
+    place: 'Islamabad',
+    credential: 'BS Computer Science',
+    period: 'Sep 2026 – Jun 2030 (expected)',
+    details: [
+      'Admitted on NUST merit position 541; raised the NUST Entry Test score from 120 to 146/200 across three attempts.',
+      'Also admitted to BSCS at FAST-NU Islamabad.',
+      'Coursework: Fundamentals of Programming (C++), Discrete Structures, Calculus & Analytical Geometry, Applications of ICT, Quantitative Reasoning.',
+    ],
+  },
+  {
+    school: 'Government College Civil Lines',
+    place: 'Sheikhupura',
+    credential: 'Intermediate in Computer Science (ICS), BISE Lahore',
+    period: '2024 – 2026',
+    details: ['1116 / 1200 (93%).'],
+  },
+  {
+    school: 'Muslim Model High School',
+    place: 'Sheikhupura',
+    credential: 'Matriculation (Science)',
+    period: 'Completed 2024',
+    details: ['Started teaching himself web development in 7th grade.'],
+  },
+];
+
+export const ACHIEVEMENTS = [
+  {
+    title: 'AICON’26 Build With AI hackathon',
+    org: 'NUST SEECS',
+    date: 'Oct 2026',
+    detail: 'Co-built and live-demoed FinDost AI with Team SynapseX.',
+    link: '/projects/findost-ai',
+  },
+  {
+    title: 'Build with Fastn hackathon',
+    org: 'MLSA Islamabad at NUST SEECS',
+    date: 'Sep 2026',
+    detail:
+      'Two-day sprint: published an automated incident response and war-room engine connecting Fastn.ai, Slack and Google Sheets.',
+  },
+  {
+    title: 'TABA Youth Chapter, NUST',
+    org: 'Presidential Wing (Web & IT)',
+    date: 'Sep 2026',
+    detail: 'Shortlisted for interview for a directorate / executive role.',
+  },
+  {
+    title: 'Training programmes',
+    org: 'PACI · Honhaar Jawan · NVTTI & NITSEP',
+    date: '',
+    detail: 'Enrolled in the Punjab AI & Cybersecurity Initiative and national technical training programmes.',
+  },
+];

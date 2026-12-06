@@ -3,10 +3,15 @@ import { ArrowRight, Menu, X } from 'lucide-react';
 import { NAVIGATION_LINKS } from '../data/portfolioData';
 import { ButtonLink } from './ui/Button';
 
-export const Navbar: React.FC = () => {
+interface NavbarProps {
+  /** Which top-level page is open, for aria-current. */
+  section: string;
+}
+
+export const Navbar: React.FC<NavbarProps> = ({ section }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
-  const [activeSection, setActiveSection] = useState<string>('');
+  const activeSection = section;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const lastScrollYRef = useRef(0);
@@ -40,41 +45,6 @@ export const Navbar: React.FC = () => {
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, [mobileMenuOpen]);
-
-  // Scrollspy: the active link is the last section whose top has crossed
-  // 35% of the viewport. Cleared while the hero is in view.
-  useEffect(() => {
-    const sectionIds = NAVIGATION_LINKS.map((link) => link.href.replace('#', ''));
-    let frame: number | null = null;
-
-    const update = () => {
-      frame = null;
-      const probeLine = window.innerHeight * 0.35;
-      let current = '';
-      for (const id of sectionIds) {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= probeLine) current = id;
-      }
-      // At the very bottom, the last section may never cross the probe line.
-      const atBottom =
-        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-      if (atBottom && window.scrollY > 0) current = sectionIds[sectionIds.length - 1];
-      setActiveSection(current);
-    };
-
-    const schedule = () => {
-      if (frame === null) frame = requestAnimationFrame(update);
-    };
-
-    update();
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule);
-    return () => {
-      if (frame !== null) cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
-    };
-  }, []);
 
   const closeDrawer = useCallback((restoreFocus = true) => {
     const dialog = dialogRef.current;
@@ -141,7 +111,7 @@ export const Navbar: React.FC = () => {
           <div className="mx-auto flex w-full max-w-[1200px] items-center justify-between px-5 py-2.5 lg:px-8">
             {/* Wordmark (folds Home link) */}
             <a
-              href="#hero"
+              href="/"
               aria-label="Muhammad Abdullah, back to top"
               className="font-serif-display inline-flex min-h-[44px] items-center text-[1.65rem] leading-none text-[var(--text)]"
             >
@@ -154,14 +124,14 @@ export const Navbar: React.FC = () => {
               className="hidden items-center gap-1 md:flex"
             >
               {NAVIGATION_LINKS.map((link, index) => {
-                const targetId = link.href.replace('#', '');
+                const targetId = link.section;
                 const isActive = activeSection === targetId;
 
                 return (
                   <a
                     key={link.name}
                     href={link.href}
-                    aria-current={isActive ? 'location' : undefined}
+                    aria-current={isActive ? 'page' : undefined}
                     className={`group/nav relative inline-flex min-h-[40px] items-baseline gap-1.5 px-3 py-2 text-sm font-medium transition-colors duration-[var(--dur-fast)] ${
                       isActive
                         ? 'text-[var(--text)]'
@@ -186,7 +156,7 @@ export const Navbar: React.FC = () => {
             {/* Primary CTA Pill (desktop) + Mobile Drawer Trigger */}
             <div className="flex items-center gap-2">
               <ButtonLink
-                href="#contact"
+                href="/contact"
                 variant="primary"
                 size="sm"
                 className="hidden md:inline-flex"
@@ -230,7 +200,7 @@ export const Navbar: React.FC = () => {
             <div>
               <div className="flex items-center justify-between border-b border-[var(--border)] pb-4">
                 <a
-                  href="#hero"
+                  href="/"
                   onClick={() => closeDrawer(false)}
                   className="font-serif-display inline-flex min-h-[44px] items-center text-2xl text-[var(--text)]"
                 >
@@ -249,7 +219,7 @@ export const Navbar: React.FC = () => {
 
               <nav aria-label="Mobile primary" className="mt-6 flex flex-col gap-1.5">
                 {NAVIGATION_LINKS.map((link) => {
-                  const targetId = link.href.replace('#', '');
+                  const targetId = link.section;
                   const isActive = activeSection === targetId;
 
                   return (
@@ -257,7 +227,7 @@ export const Navbar: React.FC = () => {
                       key={link.name}
                       href={link.href}
                       onClick={() => closeDrawer(false)}
-                      aria-current={isActive ? 'location' : undefined}
+                      aria-current={isActive ? 'page' : undefined}
                       className={`font-serif-display flex min-h-[56px] items-center justify-between rounded-md px-4 text-3xl transition-colors ${
                         isActive
                           ? 'border border-[var(--border-strong)] bg-[var(--surface-2)] text-[var(--text)]'
@@ -279,7 +249,7 @@ export const Navbar: React.FC = () => {
 
             <div className="border-t border-[var(--border)] pt-5">
               <ButtonLink
-                href="#contact"
+                href="/contact"
                 variant="primary"
                 size="lg"
                 onClick={() => closeDrawer(false)}
