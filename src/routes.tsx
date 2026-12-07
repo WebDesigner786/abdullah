@@ -6,6 +6,7 @@ import {
   breadcrumbSchema,
   faqSchema,
   personSchema,
+  feedProjectSchemas,
   professionalServiceSchema,
   projectSchema,
   websiteSchema,
@@ -15,10 +16,12 @@ import { AboutPage } from './pages/AboutPage';
 import { ServicesPage } from './pages/ServicesPage';
 import { ProjectsPage } from './pages/ProjectsPage';
 import { ProjectPage } from './pages/ProjectPage';
+import { FeedProjectPage } from './pages/FeedProjectPage';
 import { ContactPage } from './pages/ContactPage';
 import { CvPage } from './pages/CvPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import type { PageProps } from './pages/types';
+import type { FeedProject } from './types/projectFeed';
 
 export interface ResolvedRoute {
   /** Normalized path, e.g. "/projects/wasooli". */
@@ -46,7 +49,29 @@ export const STATIC_PATHS: string[] = [
   '/contact',
 ];
 
-export const resolveRoute = (pathname: string): ResolvedRoute => {
+/** Shortens text to `max` characters at a word boundary, adding an ellipsis. */
+export const clip = (text: string, max: number) => {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  const space = cut.lastIndexOf(' ');
+  return `${(space > max * 0.6 ? cut.slice(0, space) : cut).replace(/[\s,;:.–—-]+$/, '')}…`;
+};
+
+/** Page title for a feed project, within the 65-character limit. */
+const feedTitle = (name: string) => {
+  const suffix = ' | Muhammad Abdullah';
+  return `${clip(name, 65 - suffix.length)}${suffix}`;
+};
+
+/** The project slug of a /projects/<slug> path, or null. */
+export const projectSlugOf = (path: string) => normalizePath(path).match(/^\/projects\/([a-z0-9-]+)$/)?.[1] ?? null;
+
+/**
+ * `feedProject`: a validated project from the media feed for this path (from the
+ * build, the project-page function or the page's embedded data). It is used
+ * only when there is no hand-written case study with the same slug.
+ */
+export const resolveRoute = (pathname: string, feedProject?: FeedProject | null): ResolvedRoute => {
   const path = normalizePath(pathname);
 
   switch (path) {
@@ -168,6 +193,32 @@ export const resolveRoute = (pathname: string): ResolvedRoute => {
           breadcrumbSchema([
             { name: 'Projects', path: '/projects' },
             { name: project.name, path },
+          ]),
+        ],
+      },
+    };
+  }
+
+  const slug = projectSlugOf(path);
+  if (slug && feedProject && feedProject.slug === slug) {
+    const description = clip(`${feedProject.tagline} ${feedProject.summary}`, 155);
+    return {
+      path,
+      section: 'projects',
+      render: () => <FeedProjectPage project={feedProject} />,
+      seo: {
+        type: 'article',
+        meta: {
+          path,
+          title: feedTitle(feedProject.displayName),
+          description,
+          ogImage: feedProject.cards.landscape,
+        },
+        jsonLd: [
+          ...feedProjectSchemas(feedProject, description),
+          breadcrumbSchema([
+            { name: 'Projects', path: '/projects' },
+            { name: feedProject.displayName, path },
           ]),
         ],
       },

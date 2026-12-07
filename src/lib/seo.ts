@@ -1,5 +1,6 @@
 import { FAQS, PERSON, PORTRAIT_URL, SITE_NAME, SITE_URL, DEFAULT_OG_IMAGE, PageMeta, EDUCATION } from '../content/site';
 import type { ProjectCaseStudy } from '../content/projects';
+import type { FeedProject } from '../types/projectFeed';
 
 type JsonLd = Record<string, unknown>;
 
@@ -123,6 +124,46 @@ export const projectSchema = (project: ProjectCaseStudy): JsonLd => ({
   inLanguage: 'en',
 });
 
+/** Project from the media feed: a SoftwareApplication, plus its announcement video when there is a thumbnail. */
+export const feedProjectSchemas = (project: FeedProject, description: string): JsonLd[] => {
+  const url = canonicalUrl(`/projects/${project.slug}`);
+  const image = project.cards.landscape ?? project.cards.portrait;
+  const sameAs = [project.liveUrl, project.sourceUrl].filter(Boolean);
+  const app: JsonLd = {
+    '@type': 'SoftwareApplication',
+    '@id': `${url}#app`,
+    name: project.displayName,
+    headline: `${project.displayName}: ${project.tagline}`,
+    description,
+    url: project.liveUrl ?? url,
+    mainEntityOfPage: url,
+    applicationCategory: 'WebApplication',
+    operatingSystem: 'Web browser',
+    datePublished: project.announcedAt.slice(0, 10),
+    author: { '@id': PERSON_ID },
+    creator: { '@id': PERSON_ID },
+    ...(image ? { image } : {}),
+    ...(project.features.length ? { featureList: project.features } : {}),
+    ...(project.stack.length ? { keywords: project.stack.join(', ') } : {}),
+    ...(sameAs.length ? { sameAs } : {}),
+    inLanguage: 'en',
+  };
+  const video = project.media.en?.landscape ?? project.media.en?.vertical ?? project.media.ur?.landscape ?? project.media.ur?.vertical;
+  if (!video || !image) return [app];
+  return [
+    app,
+    {
+      '@type': 'VideoObject',
+      name: `${project.displayName} announcement`,
+      description: project.tagline,
+      thumbnailUrl: image,
+      uploadDate: project.announcedAt,
+      contentUrl: video,
+      about: { '@id': `${url}#app` },
+    },
+  ];
+};
+
 const escapeHtml = (value: string) =>
   value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -148,16 +189,18 @@ export const renderHead = ({ meta, jsonLd, type = 'website', noindex = false }: 
     `<meta property="og:url" content="${url}" />`,
     `<meta property="og:title" content="${title}" />`,
     `<meta property="og:description" content="${description}" />`,
-    `<meta property="og:image" content="${image}" />`,
-    `<meta property="og:image:width" content="1200" />`,
-    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image" content="${escapeHtml(image)}" />`,
+    // Our own cards are 1200×630; feed cards come from the media site at their own size.
+    ...(image.startsWith(SITE_URL)
+      ? [`<meta property="og:image:width" content="1200" />`, `<meta property="og:image:height" content="630" />`]
+      : []),
     `<meta property="og:image:alt" content="${title}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:site" content="@WebDesigners786" />`,
     `<meta name="twitter:creator" content="@WebDesigners786" />`,
     `<meta name="twitter:title" content="${title}" />`,
     `<meta name="twitter:description" content="${description}" />`,
-    `<meta name="twitter:image" content="${image}" />`,
+    `<meta name="twitter:image" content="${escapeHtml(image)}" />`,
     // JSON-LD: escape "<" so no string can close the script element.
     `<script type="application/ld+json">${JSON.stringify(graph).replace(/</g, '\\u003c')}</script>`,
   ].join('\n    ');

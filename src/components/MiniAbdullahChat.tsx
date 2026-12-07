@@ -4,6 +4,7 @@ import { ArrowUpRight, MessageCircle, RotateCcw, Send, X } from 'lucide-react';
 import { MiniAbdullahAvatar } from './MiniAbdullahAvatar';
 import type { MiniAbdullahExpression } from './MiniAbdullahAvatar';
 import { CLIENT_INTENT_PATTERN, ChatLeadForm } from './ChatLeadForm';
+import { OPEN_CHAT_EVENT, type OpenChatDetail } from '../lib/chatEvents';
 
 const MAX_CHAT_MESSAGE_LENGTH = 1600;
 const CHAT_TIMEOUT_MS = 30000;
@@ -146,6 +147,17 @@ export const MiniAbdullahChat: React.FC = () => {
       isMountedRef.current = false;
       abortRef.current?.abort();
     };
+  }, []);
+
+  // Other parts of the page (e.g. project pages) can open the chat with a suggested question.
+  useEffect(() => {
+    const handleOpen = (event: Event) => {
+      const question = (event as CustomEvent<OpenChatDetail>).detail?.question;
+      if (typeof question === 'string' && question.length <= MAX_CHAT_MESSAGE_LENGTH) setInput(question);
+      setIsOpen(true);
+    };
+    window.addEventListener(OPEN_CHAT_EVENT, handleOpen);
+    return () => window.removeEventListener(OPEN_CHAT_EVENT, handleOpen);
   }, []);
 
   useEffect(() => {
