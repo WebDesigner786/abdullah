@@ -261,24 +261,126 @@ describe('campaign (UTM) handling', () => {
   test('reads, keeps for the visit (sessionStorage only) and adds to later page views', async () => {
     const store = new Map();
     globalThis.window = {
-      location: { search: '?utm_source=tiktok&utm_campaign=ab-hogi&fbclid=zzz' },
+      location: { search: '?utm_source=tiktok&utm_campaign=ab-hogi&fbclid=zzz', pathname: '/projects/Ab-Hogi-Parhai', hostname: 'www.m-abdullah.me' },
+      document: { referrer: 'https://www.tiktok.com/@someone/video/123?x=<y>' },
       sessionStorage: { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) },
     };
     const campaign = await import('../src/lib/campaign.ts');
     campaign.rememberCampaign();
     assert.deepEqual(campaign.getCampaign(), { utm_source: 'tiktok', utm_campaign: 'ab-hogi' });
+    assert.deepEqual(campaign.getAttribution(), {
+      utm_source: 'tiktok',
+      utm_campaign: 'ab-hogi',
+      referrer: 'www.tiktok.com', // host only, never the full URL
+      landing: '/projects/ab-hogi-parhai',
+    });
+    assert.equal(campaign.referrerHost('https://www.m-abdullah.me/about', 'www.m-abdullah.me'), undefined);
+    assert.equal(campaign.referrerHost('android-app://com.linkedin', 'x'), undefined);
+    assert.ok(![...store.keys()].some((k) => /cookie/i.test(k)));
     assert.equal(
       campaign.withCampaign('https://www.m-abdullah.me/contact'),
       'https://www.m-abdullah.me/contact?utm_source=tiktok&utm_campaign=ab-hogi',
     );
     assert.equal(campaign.withCampaign('https://www.m-abdullah.me/?utm_source=x'), 'https://www.m-abdullah.me/?utm_source=x');
 
-    // Next page in the same tab: no utm in the URL, the stored campaign is used.
+    // Next page in the same tab: internal referrer, no utm. Everything from the first page is kept.
     globalThis.window.location.search = '';
+    globalThis.window.location.pathname = '/contact';
+    globalThis.window.document.referrer = 'https://www.m-abdullah.me/projects/ab-hogi-parhai';
     campaign.rememberCampaign();
-    assert.deepEqual(campaign.getCampaign(), { utm_source: 'tiktok', utm_campaign: 'ab-hogi' });
+    assert.deepEqual(campaign.getAttribution(), {
+      utm_source: 'tiktok',
+      utm_campaign: 'ab-hogi',
+      referrer: 'www.tiktok.com',
+      landing: '/projects/ab-hogi-parhai',
+    });
     assert.deepEqual(campaign.readCampaign('?utm_source=<script>'), {});
+
+    // Tampered storage is cleaned, not trusted.
+    store.set('ma:campaign', JSON.stringify({ utm_source: '<img src=x>', referrer: 'evil.com/<x>', landing: 'javascript:1' }));
+    globalThis.window.document.referrer = '';
+    campaign.rememberCampaign();
+    assert.deepEqual(campaign.getAttribution(), { landing: '/contact' });
     delete globalThis.window;
+  });
+});
+
+describe('lead attribution in contact emails', () => {
+  test('parseAttribution builds "platform / project" and drops invalid parts', async () => {
+    const { parseAttribution, attributionText } = await import('../api/_lib/attribution.js');
+    assert.equal(parseAttribution({ utm_source: 'linkedin', utm_campaign: 'ab-hogi-parhai' }).label, 'linkedin / ab-hogi-parhai');
+    assert.equal(parseAttribution({ referrer: 'www.linkedin.com', landing: '/projects/ab-hogi-parhai' }).label, 'linkedin.com / ab-hogi-parhai');
+    assert.equal(parseAttribution({ referrer: 'l.facebook.com', landing: '/' }).label, 'facebook.com');
+    const hostile = parseAttribution({ utm_source: '<script>', utm_campaign: 'x'.repeat(65), referrer: 'a b', landing: '/x?<y>' });
+    assert.equal(hostile, null);
+    assert.equal(parseAttribution('linkedin'), null);
+    assert.equal(parseAttribution(['linkedin']), null);
+    assert.equal(attributionText(null), 'Source: direct / unknown');
+    assert.match(attributionText(parseAttribution({ utm_source: 'linkedin', landing: '/projects/x' })), /^Source: linkedin \/ x\nLanding page: https:\/\/www\.m-abdullah\.me\/projects\/x$/);
+  });
+
+  test('email HTML shows the source and escapes every value', async () => {
+    const { buildContactEmail } = await import('../api/_lib/contact-email.js');
+    const html = buildContactEmail({
+      name: 'Ali <b>',
+      email: 'ali@example.com',
+      message: 'Hi </div><script>x</script>',
+      country: 'PK',
+      viaChat: false,
+      attribution: { label: 'linkedin / ab-hogi-parhai', referrer: 'www.linkedin.com', landing: '/projects/ab-hogi-parhai' },
+    });
+    assert.match(html, /<strong>linkedin \/ ab-hogi-parhai<\/strong>/);
+    assert.match(html, /www\.linkedin\.com/);
+    assert.doesNotMatch(html, /<script>x/);
+    assert.doesNotMatch(html, /Ali <b>/);
+    assert.match(buildContactEmail({ name: 'A', email: 'a@b.co', message: 'hello there', country: 'PK', viaChat: true }), /Direct \/ unknown/);
+  });
+
+  test('contact API: sends attribution, keeps the honeypot, timing check and rate limit', async () => {
+    const { default: contact } = await import('../api/contact.js');
+    const sent = [];
+    globalThis.fetch = async (url, init) => (sent.push({ url, body: JSON.parse(init.body) }), new Response('{"id":"1"}'));
+    const previousKey = process.env.RESEND_API_KEY;
+    process.env.RESEND_API_KEY = 'test-key-not-real';
+    const request = (body, ip) => ({ method: 'POST', headers: { 'x-real-ip': ip, 'x-vercel-ip-country': 'PK' }, body });
+    const base = { name: 'Ali Khan', email: 'ali@example.com', message: 'I need an app like this one.', website: '', elapsedMs: 5000 };
+    try {
+      // Form with attribution.
+      let res = mockResponse();
+      await contact(request({ ...base, attribution: { utm_source: 'linkedin', utm_campaign: 'ab-hogi-parhai', referrer: 'www.linkedin.com', landing: '/projects/ab-hogi-parhai' } }, '10.0.0.1'), res);
+      assert.equal(res.statusCode, 200);
+      assert.equal(sent.length, 1);
+      assert.match(sent[0].body.text, /Source: linkedin \/ ab-hogi-parhai/);
+      assert.match(sent[0].body.subject, /\[linkedin \/ ab-hogi-parhai\]$/);
+      assert.match(sent[0].body.html, /linkedin \/ ab-hogi-parhai/);
+
+      // Chat "forward my message" with hostile attribution: message still sent, attribution dropped.
+      res = mockResponse();
+      await contact(request({ ...base, source: 'chat', attribution: { utm_source: '"><img src=x onerror=1>' } }, '10.0.0.2'), res);
+      assert.equal(res.statusCode, 200);
+      assert.match(sent[1].body.text, /Source: direct \/ unknown/);
+      assert.doesNotMatch(sent[1].body.html, /<img src=x/);
+      assert.match(sent[1].body.subject, /\(via Mini Abdullah\)$/);
+
+      // Honeypot and too-fast submissions: "ok" but nothing sent.
+      res = mockResponse();
+      await contact(request({ ...base, website: 'http://spam', attribution: { utm_source: 'x' } }, '10.0.0.3'), res);
+      await contact(request({ ...base, elapsedMs: 100 }, '10.0.0.3'), mockResponse());
+      assert.equal(res.statusCode, 200);
+      assert.equal(sent.length, 2);
+
+      // Rate limit: 5 per hour per connection.
+      const codes = [];
+      for (let i = 0; i < 6; i += 1) {
+        const r = mockResponse();
+        await contact(request(base, '10.0.0.9'), r);
+        codes.push(r.statusCode);
+      }
+      assert.deepEqual(codes, [200, 200, 200, 200, 200, 429]);
+    } finally {
+      if (previousKey === undefined) delete process.env.RESEND_API_KEY;
+      else process.env.RESEND_API_KEY = previousKey;
+    }
   });
 });
 
@@ -314,7 +416,10 @@ describe('pages rendered from the feed (needs build output)', { skip: !fs.exists
     assert.match(html, /href="https:\/\/github\.com\/itxmeabdullah\/abhogiparhai"/);
     assert.match(html, /aria-label="Video language"/);
     assert.match(html, /<video[^>]+src="https:\/\/media\.m-abdullah\.me\/projects\/ab-hogi-parhai-demo\/placeholder-en-landscape\.mp4"/);
-    assert.match(html, /Hire me \/ Contact/);
+    // First call to action: try the app; second: hire me.
+    const tryAt = html.indexOf('Try the live app');
+    const hireAt = html.indexOf('Hire me / Contact');
+    assert.ok(tryAt > 0 && hireAt > tryAt, 'Try the live app comes before Hire me / Contact');
     assert.match(html, /Ask Mini Abdullah/);
     assert.match(html, /id="feed-project-data"/);
   });

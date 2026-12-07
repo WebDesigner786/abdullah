@@ -48,22 +48,25 @@ export const FeedProjectPage: React.FC<{ project: FeedProject }> = ({ project })
         intro={project.tagline}
       >
         {githubRepo && <ProjectActivity repoUrl={githubRepo} />}
-        {(project.liveUrl || project.sourceUrl) && (
-          <div className="mt-8 flex flex-wrap gap-3">
-            {project.liveUrl && (
-              <ButtonLink href={project.liveUrl} external variant="primary" size="lg">
-                <span>Open the live app</span>
-                <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-              </ButtonLink>
-            )}
-            {project.sourceUrl && (
-              <ButtonLink href={project.sourceUrl} external variant="secondary" size="lg">
-                <GithubIcon className="h-4 w-4" />
-                <span>Source code</span>
-              </ButtonLink>
-            )}
-          </div>
-        )}
+        {/* First call to action: try the app. Second: hire me. Source code is secondary to both. */}
+        <div className="mt-8 flex flex-wrap gap-3">
+          {project.liveUrl && (
+            <ButtonLink href={project.liveUrl} external variant="primary" size="lg">
+              <span>Try the live app</span>
+              <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+            </ButtonLink>
+          )}
+          <ButtonLink href="/contact" variant={project.liveUrl ? 'secondary' : 'primary'} size="lg">
+            <span>Hire me / Contact</span>
+            <ArrowRight aria-hidden="true" className="h-4 w-4" />
+          </ButtonLink>
+          {project.sourceUrl && (
+            <ButtonLink href={project.sourceUrl} external variant="ghost" size="lg">
+              <GithubIcon className="h-4 w-4" />
+              <span>Source code</span>
+            </ButtonLink>
+          )}
+        </div>
       </PageHeader>
 
       <Container>
