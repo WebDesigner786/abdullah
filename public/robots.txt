@@ -3,3 +3,4 @@ Allow: /
 Disallow: /api/
 
 Sitemap: https://www.m-abdullah.me/sitemap.xml
+Sitemap: https://www.m-abdullah.me/sitemap-projects.xml

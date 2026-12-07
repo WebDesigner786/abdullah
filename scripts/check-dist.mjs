@@ -54,7 +54,10 @@ for (const file of htmlFiles) {
 
   const ogImage = attr(html, /<meta property="og:image" content="([^"]*)"/);
   if (!ogImage) fail(route, 'missing og:image');
-  else if (!ogImage.startsWith(SITE) || !fs.existsSync(path.join(dist, ogImage.slice(SITE.length)))) fail(route, `og:image not found in build: ${ogImage}`);
+  // Pages built from the media feed use the card image hosted on the media site.
+  else if (ogImage.startsWith('https://media.m-abdullah.me/')) {
+    if (!route.startsWith('/projects/')) fail(route, `og:image on the media host outside a project page: ${ogImage}`);
+  } else if (!ogImage.startsWith(SITE) || !fs.existsSync(path.join(dist, ogImage.slice(SITE.length)))) fail(route, `og:image not found in build: ${ogImage}`);
 
   const jsonLd = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
   if (!jsonLd.length) fail(route, 'no JSON-LD');

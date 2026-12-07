@@ -1,0 +1,21 @@
+{
+  "generatedAt": "2026-12-08T09:00:00Z",
+  "projects": [
+    {
+      "slug": "ab-hogi-parhai",
+      "displayName": "Ab Hogi Parhai",
+      "tagline": "A citation-backed study workspace: answers and quizzes from your own lecture slides, with the page cited.",
+      "announcedAt": "2026-12-05T09:00:00Z",
+      "liveUrl": "https://ab-hogiparhai.netlify.app/",
+      "sourceUrl": "https://github.com/itxmeabdullah/abhogiparhai"
+    },
+    {
+      "slug": "ab-hogi-parhai-demo",
+      "displayName": "Ab Hogi Parhai (feed demo)",
+      "tagline": "A citation-backed study workspace: answers and quizzes from your own lecture slides, with the page cited.",
+      "announcedAt": "2026-12-08T09:00:00Z",
+      "liveUrl": "https://ab-hogiparhai.netlify.app/",
+      "sourceUrl": "https://github.com/itxmeabdullah/abhogiparhai"
+    }
+  ]
+}
