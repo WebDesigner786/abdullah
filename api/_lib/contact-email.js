@@ -33,9 +33,9 @@ const pktTime = (date) =>
   }).format(date) + ' PKT';
 
 /**
- * @param {{ name: string, email: string, message: string, country: string, viaChat: boolean, sentAt?: Date }} input
+ * @param {{ name: string, email: string, message: string, country: string, viaChat: boolean, attribution?: { label: string, referrer?: string, landing?: string } | null, sentAt?: Date }} input
  */
-export const buildContactEmail = ({ name, email, message, country, viaChat, sentAt = new Date() }) => {
+export const buildContactEmail = ({ name, email, message, country, viaChat, attribution = null, sentAt = new Date() }) => {
   const n = escapeHtml(name);
   const e = escapeHtml(email);
   const firstName = escapeHtml(name.split(/\s+/)[0] || name);
@@ -64,6 +64,9 @@ export const buildContactEmail = ({ name, email, message, country, viaChat, sent
 ${row('Name', n)}
 ${row('Email', `<a href="mailto:${e}" style="color:#0E6B45;text-decoration:underline">${e}</a>`)}
 ${row('From', escapeHtml(countryLabel(country)) + ' <span style="color:#9AA8A1">(approx.)</span>')}
+${row('Source', attribution ? `<strong>${escapeHtml(attribution.label)}</strong>` : 'Direct / unknown')}
+${attribution?.referrer ? row('Referrer', escapeHtml(attribution.referrer)) : ''}
+${attribution?.landing ? row('Landed on', `<a href="${SITE}${escapeHtml(attribution.landing)}" style="color:#0E6B45;text-decoration:underline">${escapeHtml(attribution.landing)}</a>`) : ''}
 </table>
 </td></tr>
 
@@ -80,7 +83,7 @@ ${row('From', escapeHtml(countryLabel(country)) + ' <span style="color:#9AA8A1">
 </td></tr>
 
 <tr><td style="padding:18px 32px;background:#F7F9F8;border-top:1px solid #E6ECE8;font:12px/1.6 Arial,Helvetica,sans-serif;color:#8A9891">
-Sent from the ${viaChat ? 'Mini Abdullah chat' : 'contact form'} on <a href="${SITE}/" style="color:#0E6B45;text-decoration:none">m-abdullah.me</a>. Only the name, email and message were shared.
+Sent from the ${viaChat ? 'Mini Abdullah chat' : 'contact form'} on <a href="${SITE}/" style="color:#0E6B45;text-decoration:none">m-abdullah.me</a>. Only the name, email and message were shared, plus how they found the site (campaign tag, referring site, first page).
 </td></tr>
 
 </table>

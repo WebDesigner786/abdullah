@@ -9,6 +9,7 @@
  *                   verified domain when CONTACT_TO is the Resend account email)
  */
 import { buildContactEmail } from './_lib/contact-email.js';
+import { attributionText, parseAttribution } from './_lib/attribution.js';
 
 // Forwarded to Abdullah's Gmail by Namecheap; Gmail then replies from this address.
 const DEFAULT_TO = 'contact@m-abdullah.me';
@@ -114,8 +115,10 @@ export default async function handler(request, response) {
   const viaChat = body?.source === 'chat';
   const origin = viaChat ? 'Mini Abdullah chat' : 'contact form';
   const country = typeof request.headers['x-vercel-ip-country'] === 'string' ? request.headers['x-vercel-ip-country'] : 'unknown';
-  const text = `New message from m-abdullah.me (${origin})\n\nName: ${name}\nEmail: ${email}\nCountry (approx.): ${country}\n\n${message}\n\n— Reply to this email to answer ${name} directly.`;
-  const html = buildContactEmail({ name, email, message, country, viaChat });
+  // Where the lead came from (utm_source / utm_campaign / referrer / landing page); invalid parts are dropped.
+  const attribution = parseAttribution(body?.attribution);
+  const text = `New message from m-abdullah.me (${origin})\n\nName: ${name}\nEmail: ${email}\nCountry (approx.): ${country}\n${attributionText(attribution)}\n\n${message}\n\n— Reply to this email to answer ${name} directly.`;
+  const html = buildContactEmail({ name, email, message, country, viaChat, attribution });
 
   try {
     const result = await fetch('https://api.resend.com/emails', {
@@ -125,7 +128,7 @@ export default async function handler(request, response) {
         from: process.env.CONTACT_FROM || DEFAULT_FROM,
         to: [process.env.CONTACT_TO || DEFAULT_TO],
         reply_to: email,
-        subject: `Portfolio message from ${name}${viaChat ? ' (via Mini Abdullah)' : ''}`.slice(0, 140),
+        subject: `Portfolio message from ${name}${viaChat ? ' (via Mini Abdullah)' : ''}${attribution ? ` [${attribution.label}]` : ''}`.slice(0, 160),
         text,
         html,
       }),

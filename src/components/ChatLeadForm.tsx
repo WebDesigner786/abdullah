@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Check, Mail, X } from 'lucide-react';
+import { getAttribution } from '../lib/campaign';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const CONTACT_EMAIL = 'webmasterskp338@gmail.com';
@@ -46,6 +47,7 @@ export const ChatLeadForm: React.FC<ChatLeadFormProps> = ({ draft, openedAt, isL
           message: message.trim(),
           website,
           source: 'chat',
+          attribution: getAttribution(),
           elapsedMs: Date.now() - openedAt,
         }),
       });
