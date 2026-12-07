@@ -50,6 +50,8 @@ export const miniAbdullahKnowledge = {
     secondaryGithub: 'https://github.com/itxmeabdullah',
     linkedin: 'https://www.linkedin.com/in/muhammad-abdullah-97020624b/',
     x: 'https://x.com/WebDesigners786',
+    upwork: 'https://www.upwork.com/freelancers/~0188c429d840a690e2 (hire him on Upwork)',
+    fiverr: 'https://www.fiverr.com/webdesigners786 (hire him on Fiverr)',
     email: 'webmasterskp338@gmail.com',
     academicEmail: 'muhammab.bscs26seecs@seecs.edu.pk',
   },

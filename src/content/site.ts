@@ -21,6 +21,10 @@ export const PERSON = {
     'https://github.com/itxmeabdullah',
     'https://www.linkedin.com/in/muhammad-abdullah-97020624b/',
     'https://x.com/WebDesigners786',
+    'https://www.upwork.com/freelancers/~0188c429d840a690e2',
+    'https://www.fiverr.com/webdesigners786',
+    'https://www.facebook.com/abdullahskp786',
+    'https://www.facebook.com/profile.php?id=61597095298737',
   ],
   knowsAbout: [
     'Full-stack web development',
@@ -237,3 +241,12 @@ export const CV_SKILLS = [
 
 export const CV_SUMMARY =
   'Computer science undergraduate at NUST SEECS who has been building for the web since 7th grade. Ships full-stack and AI products end to end, from database design to deployment: an invoicing SaaS, an AI study workspace with retrieval-augmented generation, a webhook incident platform and a hackathon fintech MVP, all live. Works mainly in TypeScript, React, Next.js, Supabase and the Gemini API.';
+
+/** Freelance marketplaces, shown as "Hire me on" links (contact page, footer, CV). */
+export const FREELANCE_PROFILES = [
+  { name: 'Upwork', url: 'https://www.upwork.com/freelancers/~0188c429d840a690e2' },
+  { name: 'Fiverr', url: 'https://www.fiverr.com/webdesigners786' },
+] as const;
+
+/** Profiles listed on the CV: professional ones only (no personal social media). */
+export const isProfessionalProfile = (url: string) => !/facebook\.com/i.test(url);

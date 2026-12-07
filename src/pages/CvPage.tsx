@@ -3,7 +3,7 @@ import { Download } from 'lucide-react';
 import { PageHeader } from '../components/PageHeader';
 import { ButtonLink } from '../components/ui/Button';
 import { Container } from '../components/ui/Container';
-import { ACHIEVEMENTS, BUILDER_CV_URL, CV_SKILLS, CV_SUMMARY, CV_URL, EDUCATION, PERSON } from '../content/site';
+import { ACHIEVEMENTS, BUILDER_CV_URL, CV_SKILLS, CV_SUMMARY, CV_URL, EDUCATION, PERSON, isProfessionalProfile } from '../content/site';
 import { PROJECTS } from '../content/projects';
 
 /** Plain, text-first version of the CV: readable by search engines and applicant-tracking systems. */
@@ -128,7 +128,7 @@ export const CvPage: React.FC = () => (
               m-abdullah.me
             </a>
           </li>
-          {PERSON.sameAs.map((url) => (
+          {PERSON.sameAs.filter(isProfessionalProfile).map((url) => (
             <li key={url}>
               <a href={url} className="text-link break-all" target="_blank" rel="noopener noreferrer">
                 {url.replace('https://', '').replace(/\/$/, '')}
