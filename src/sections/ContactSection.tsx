@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
+  ArrowUpRight,
   Download,
   AlertCircle,
   Check,
@@ -9,6 +10,7 @@ import {
   Send,
 } from 'lucide-react';
 import { SOCIAL_LINKS } from '../data/portfolioData';
+import { FREELANCE_PROFILES } from '../content/site';
 import { GithubIcon, LinkedinIcon, XTwitterIcon } from '../components/BrandIcons';
 import { Section } from '../components/ui/Section';
 import { Button, ButtonLink } from '../components/ui/Button';
@@ -320,6 +322,26 @@ Sent via m-abdullah.me`,
                     <Download className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Download CV (PDF)</span>
                   </ButtonLink>
+                </div>
+              </div>
+
+              {/* Freelance marketplaces */}
+              <div className="border-t border-[var(--border)] pt-6">
+                <p className="type-mono-upper mb-3 text-[var(--text-faint)]">Hire me on</p>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  {FREELANCE_PROFILES.map((profile) => (
+                    <a
+                      key={profile.name}
+                      href={profile.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-11 items-center justify-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--bg)] px-3.5 text-sm font-medium text-[var(--text-muted)] transition-colors duration-[var(--dur-fast)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]"
+                    >
+                      {profile.name}
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span className="visually-hidden"> (opens in new tab)</span>
+                    </a>
+                  ))}
                 </div>
               </div>
 

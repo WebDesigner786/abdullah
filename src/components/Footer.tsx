@@ -2,7 +2,7 @@ import React from 'react';
 import { ArrowUp } from 'lucide-react';
 import { NAVIGATION_LINKS, PERSONAL_INFO, SOCIAL_LINKS } from '../data/portfolioData';
 import { PROJECTS } from '../content/projects';
-import { CV_URL } from '../content/site';
+import { CV_URL, FREELANCE_PROFILES } from '../content/site';
 import { GithubIcon, LinkedinIcon, XTwitterIcon } from './BrandIcons';
 import { Container } from './ui/Container';
 
@@ -93,6 +93,19 @@ export const Footer: React.FC = () => {
             </button>
           </div>
         </div>
+
+        <p className="mt-8 text-sm text-[var(--text-muted)]">
+          Hire me on{' '}
+          {FREELANCE_PROFILES.map((profile, index) => (
+            <React.Fragment key={profile.name}>
+              {index > 0 && ' · '}
+              <a href={profile.url} target="_blank" rel="noopener noreferrer" className="text-link">
+                {profile.name}
+                <span className="visually-hidden"> (opens in new tab)</span>
+              </a>
+            </React.Fragment>
+          ))}
+        </p>
 
         <nav aria-label="Case studies" className="mt-10 border-t border-[var(--border)] pt-6">
           <p className="type-mono-upper mb-3 text-[var(--text-faint)]">Case studies</p>
