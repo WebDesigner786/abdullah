@@ -49,7 +49,7 @@
       ]
     },
     {
-      "source": "/(og-image.jpg|muhammad-abdullah.jpg)",
+      "source": "/(og-image.jpg|muhammad-abdullah.jpg|favicon.ico|apple-touch-icon.png|site.webmanifest|icons/.*)",
       "headers": [
         {
           "key": "Cache-Control",

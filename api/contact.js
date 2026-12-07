@@ -114,7 +114,8 @@ export default async function handler(request, response) {
   const origin = viaChat ? 'Mini Abdullah chat' : 'contact form';
   const country = typeof request.headers['x-vercel-ip-country'] === 'string' ? request.headers['x-vercel-ip-country'] : 'unknown';
   const text = `New message from m-abdullah.me (${origin})\n\nName: ${name}\nEmail: ${email}\nCountry (approx.): ${country}\n\n${message}\n\n— Reply to this email to answer ${name} directly.`;
-  const html = `<div style="font-family:system-ui,sans-serif;line-height:1.5;color:#16201B">
+  const html = `<div style="font-family:system-ui,sans-serif;line-height:1.5;color:#16201B;max-width:600px">
+<a href="https://www.m-abdullah.me/" style="display:block;margin:0 0 20px"><img src="https://www.m-abdullah.me/images/brand/email-header.png" width="600" height="96" alt="Abdullah. · m-abdullah.me" style="display:block;width:100%;max-width:600px;height:auto;border:0;border-radius:8px"></a>
 <p style="margin:0 0 12px;color:#0E6B45;font-weight:600">New message from m-abdullah.me (${origin})</p>
 <p style="margin:0"><b>Name:</b> ${escapeHtml(name)}<br><b>Email:</b> ${escapeHtml(email)}<br><b>Country (approx.):</b> ${escapeHtml(country)}</p>
 <p style="white-space:pre-wrap;border-left:3px solid #4FD69A;padding-left:12px;margin:16px 0">${escapeHtml(message)}</p>
