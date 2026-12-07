@@ -58,6 +58,7 @@ export const websiteSchema = (): JsonLd => ({
   alternateName: ['m-abdullah.me', 'Muhammad Abdullah Portfolio'],
   inLanguage: 'en',
   publisher: { '@id': PERSON_ID },
+  image: absolute('/images/brand/logo-512.png'),
 });
 
 export const breadcrumbSchema = (items: { name: string; path: string }[]): JsonLd => ({
@@ -85,6 +86,7 @@ export const professionalServiceSchema = (services: { title: string; summary: st
   name: 'Muhammad Abdullah: Web & AI Development',
   url: canonicalUrl('/services'),
   image: absolute(DEFAULT_OG_IMAGE),
+  logo: absolute('/images/brand/logo-512.png'),
   email: PERSON.email,
   founder: { '@id': PERSON_ID },
   address: {
