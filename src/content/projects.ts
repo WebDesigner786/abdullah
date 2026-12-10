@@ -61,7 +61,6 @@ export const PROJECTS: ProjectCaseStudy[] = [
       'Due dates and ageing are counted as calendar days in Pakistan time (Asia/Karachi).',
     ],
     outcome: ['In development, tested with test data. No customers yet.'],
-    ogImage: '/images/og/project-baqaya.png',
     featured: true,
   },
   {
