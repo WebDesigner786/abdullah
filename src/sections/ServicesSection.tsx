@@ -10,7 +10,7 @@ export const ServiceList: React.FC<{ headingLevel?: 'h2' | 'h3' }> = ({ headingL
   return (
     <ul className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--border)] md:grid-cols-2">
       {SERVICES.map((service, index) => (
-        <li key={service.slug} id={service.slug} className="scroll-mt-28 bg-[var(--bg)] p-7">
+        <li key={service.slug} id={service.slug} className="scroll-mt-28 bg-[var(--bg)] p-7 md:last:odd:col-span-2">
           <Reveal delayIndex={index}>
             <p className="type-mono text-xs text-[var(--accent)]">0{index + 1}</p>
             <Heading className="font-serif-display mt-3 text-3xl leading-tight text-[var(--text)]">{service.title}</Heading>
@@ -62,7 +62,7 @@ export const ServicesSection: React.FC = () => (
         Need something built? <em className="text-[var(--accent)]">I can help.</em>
       </>
     }
-    description="I take on freelance projects for startups, small businesses and students, in Pakistan and remotely worldwide."
+    description="I take on freelance projects for small businesses and startups, in Pakistan and remotely worldwide."
   >
     <ServiceList />
     <Reveal className="mt-12">

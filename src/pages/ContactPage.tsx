@@ -13,7 +13,7 @@ export const ContactPage: React.FC<PageProps> = ({ onNotify }) => (
           Contact Muhammad Abdullah. <em className="text-[var(--accent)]">Say hello.</em>
         </>
       }
-      intro="Freelance projects, internships, hackathon teams or a question about something I built: email is the fastest way to reach me."
+      intro="Websites, web apps, AI features or an app that needs fixing: email is the fastest way to reach me."
     />
     <ContactSection onNotify={onNotify} number="01" />
   </>

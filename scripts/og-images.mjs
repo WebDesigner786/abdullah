@@ -32,10 +32,11 @@ const { PROJECTS } = await import(pathToFileURL(path.join(root, 'src', 'content'
 const cards = [
   { key: 'about', eyebrow: 'About', title: 'Developer, student, <em>builder.</em>', line: 'From 7th-grade web pages to shipping AI products at NUST SEECS.' },
   { key: 'services', eyebrow: 'Services', title: 'Web &amp; AI development, <em>idea to live.</em>', line: 'Full-stack apps, MVPs, AI features and automation. Pakistan and remote.' },
-  { key: 'projects', eyebrow: 'Projects', title: 'Things I’ve <em>actually</em> shipped.', line: 'SaaS, AI and full-stack case studies, all live or demoed live.' },
+  { key: 'projects', eyebrow: 'Projects', title: 'Things I’ve <em>actually</em> built.', line: 'SaaS, AI and full-stack case studies, and where each one stands.' },
   { key: 'contact', eyebrow: 'Contact', title: 'Got an idea? <em>Let’s talk.</em>', line: 'Freelance projects, internships and hackathon teams.' },
   { key: 'cv', eyebrow: 'Curriculum vitae', title: 'Muhammad Abdullah <em>CV</em>', line: 'BS Computer Science, NUST SEECS · Full-stack &amp; AI products.' },
-  ...PROJECTS.map((p) => ({
+  // Projects with their own ogImage ship a hand-made card.
+  ...PROJECTS.filter((p) => !p.ogImage).map((p) => ({
     key: `project-${p.slug}`,
     eyebrow: `Case study · ${p.category.split(" · ")[0]}`,
     title: `${p.name}<em>.</em>`,

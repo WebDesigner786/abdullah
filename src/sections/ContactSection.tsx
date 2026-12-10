@@ -259,10 +259,10 @@ Sent via m-abdullah.me`,
       eyebrow="Contact"
       title={
         <>
-          Got an idea? <em className="text-[var(--accent)]">Let&rsquo;s talk.</em>
+          Need a website or an app? <em className="text-[var(--accent)]">Let&rsquo;s talk.</em>
         </>
       }
-      description="Internships, freelance work, a hackathon team, or just a question about something I built. I read every message."
+      description="Tell me what your business does and what you need. I reply by email with questions or a plan."
     >
       <Reveal>
         <div>
@@ -490,7 +490,7 @@ Sent via m-abdullah.me`,
                     onBlur={(e) => handleBlur('message', e.target.value)}
                     aria-invalid={errors.message ? 'true' : 'false'}
                     aria-describedby={errors.message ? 'contact-message-error' : undefined}
-                    placeholder="Hey Abdullah, I saw your project and…"
+                    placeholder="My business is… and I need…"
                     className={`field-input w-full resize-y rounded-md border bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--text-faint)] transition-colors ${
                       errors.message
                         ? 'user-invalid-fallback border-rose-400'

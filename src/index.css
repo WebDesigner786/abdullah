@@ -282,6 +282,9 @@ body::before {
   .hero-display { font-size: min(var(--fs-display), 15.7cqi); }
 }
 
+/* A full-sentence headline needs a smaller size than the short display line. */
+.hero-display.hero-display-long { font-size: clamp(2.25rem, 1.2rem + 4.2vw, 4.5rem); }
+
 /* Hand-drawn underline under a word in a headline */
 .scribble {
   position: relative;
