@@ -17,7 +17,7 @@ export const ServicesPage: React.FC = () => (
           Web &amp; AI development services, <em className="text-[var(--accent)]">from idea to live.</em>
         </>
       }
-      intro="I build full-stack web apps, MVPs and AI features for startups, small businesses and students, in Pakistan and remotely for clients worldwide. Everything I list here is something I have already shipped."
+      intro="I build full-stack web apps, MVPs and AI features for startups, small businesses and students, in Pakistan and remotely for clients worldwide. Each case study says what was built and where it stands."
     >
       <div className="mt-8 flex flex-wrap gap-3">
         <ButtonLink href="/contact" variant="primary" size="lg">

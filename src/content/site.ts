@@ -98,25 +98,31 @@ export const PAGES: Record<'home' | 'about' | 'services' | 'projects' | 'contact
 
 export const SERVICES = [
   {
+    slug: 'websites-and-landing-pages',
+    title: 'Business websites and booking pages',
+    summary:
+      'A fast, mobile-friendly page that shows your services and lets customers contact or book you on WhatsApp.',
+    proof: [],
+  },
+  {
+    slug: 'fix-and-finish',
+    title: 'Fix and finish your app',
+    summary:
+      'Built it with an AI tool or left it half done? I check login, database access rules and exposed keys, fix the problems and put it online.',
+    proof: [],
+  },
+  {
     slug: 'full-stack-web-apps',
-    title: 'Full-stack web apps & MVPs',
+    title: 'Web apps and MVPs',
     summary:
       'From idea to a deployed product: authentication, database, dashboards and payments, built with Next.js or React, Supabase or Firebase, and shipped on Vercel or Netlify.',
     proof: ['baqaya', 'signalmend'],
   },
   {
     slug: 'ai-features',
-    title: 'AI features & assistants',
-    summary:
-      'Gemini-powered features that are grounded in your data: document Q&A with citations (RAG), OCR of PDFs and receipts, structured AI output and chat assistants.',
+    title: 'AI features and assistants',
+    summary: 'A chatbot or assistant that answers from your own documents, with sources.',
     proof: ['ab-hogi-parhai', 'hooklabs-ai'],
-  },
-  {
-    slug: 'websites-and-landing-pages',
-    title: 'Fast, SEO-ready websites',
-    summary:
-      'Portfolio sites, landing pages and product sites that load fast, rank well and work for everyone: prerendered HTML, structured data, accessibility checks.',
-    proof: [],
   },
   {
     slug: 'automation',
@@ -240,7 +246,7 @@ export const CV_SKILLS = [
 ];
 
 export const CV_SUMMARY =
-  'Computer science undergraduate at NUST SEECS who has been building for the web since 7th grade. Ships full-stack and AI products end to end, from database design to deployment: an invoicing SaaS, an AI study workspace with retrieval-augmented generation, a webhook incident platform and a hackathon fintech MVP, all live. Works mainly in TypeScript, React, Next.js, Supabase and the Gemini API.';
+  'Computer science undergraduate at NUST SEECS who has been building for the web since 7th grade. Ships full-stack and AI products end to end, from database design to deployment: an AI study workspace with retrieval-augmented generation, a webhook incident platform and a hackathon fintech MVP (all live), and a credit-recovery desk in development. Works mainly in TypeScript, React, Next.js, Supabase and the Gemini API.';
 
 /** Freelance marketplaces, shown as "Hire me on" links (contact page, footer, CV). */
 export const FREELANCE_PROFILES = [

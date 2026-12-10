@@ -68,38 +68,34 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ repositoryCount }) => 
               <span className="mb-4 block text-lg font-medium text-[var(--text-muted)] sm:text-xl">
                 Hi, I&rsquo;m {PERSONAL_INFO.name}.
               </span>
-              <span className="hero-display type-display block">
-                I build{' '}
+              <span className="hero-display hero-display-long type-display block">
+                Websites and web apps for your{' '}
                 <span className="scribble">
-                  useful
+                  business,
                   <Scribble />
                 </span>{' '}
-                things
-                <br className="hidden sm:block" /> for the{' '}
-                <em className="text-[var(--accent)]">web.</em>
+                built and put <em className="text-[var(--accent)]">online.</em>
               </span>
             </h1>
 
             <p className="type-body mt-8 text-lg">
-              I&rsquo;m a full-stack developer studying computer science at NUST SEECS in Islamabad.
-              I build web apps, SaaS products and AI tools, and I like getting them online where real
-              people can use them.
+              I build business websites and web apps, add AI features, and fix apps that aren&rsquo;t
+              ready to launch. You get a written scope, preview links while I build, and a handover so
+              you can run it yourself. I&rsquo;m a computer science student at NUST SEECS in Islamabad,
+              working with clients in Pakistan and worldwide.
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
-              <ButtonLink href="#projects" variant="primary" size="lg">
+            <div className="mt-9 flex flex-wrap items-center gap-x-4 gap-y-4">
+              <ButtonLink href="/contact" variant="primary" size="lg">
+                <span>Tell me what you need</span>
+              </ButtonLink>
+              <ButtonLink href="#projects" variant="secondary" size="lg">
                 <span>See my work</span>
                 <ArrowDown
                   aria-hidden="true"
                   className="h-4 w-4 transition-transform duration-[var(--dur-fast)] group-hover:translate-y-0.5"
                 />
               </ButtonLink>
-              <a href="#contact" className="text-link text-base font-medium">
-                or just say hello
-              </a>
-              <a href="/muhammad-abdullah-cv.pdf" download className="text-link text-base font-medium">
-                download CV
-              </a>
             </div>
           </div>
 
@@ -125,19 +121,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ repositoryCount }) => 
         {/* "Now" strip */}
         <div className="mt-16 grid grid-cols-1 gap-6 border-t border-[var(--border)] pt-6 sm:grid-cols-3 lg:mt-24">
           <div>
-            <p className="type-mono-upper text-[var(--text-faint)]">Now</p>
+            <p className="type-mono-upper text-[var(--text-faint)]">How I work</p>
             <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
-              Building{' '}
-              <a
-                href="https://ab-hogiparhai.netlify.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-link"
-              >
-                Ab Hogi Parhai
-                <span className="visually-hidden"> (opens in new tab)</span>
-              </a>
-              , an AI study workspace for Pakistani students.
+              A written scope first, preview links while I build, and a handover at the end.
             </p>
           </div>
           <div>
@@ -147,7 +133,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ repositoryCount }) => 
             </p>
           </div>
           <div>
-            <p className="type-mono-upper text-[var(--text-faint)]">Shipped</p>
+            <p className="type-mono-upper text-[var(--text-faint)]">Work</p>
             <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
               {typeof repositoryCount === 'number' && repositoryCount > 0 ? (
                 <a href="#projects" className="text-link">

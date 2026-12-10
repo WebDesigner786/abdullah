@@ -15,10 +15,10 @@ export const FeaturedWorkSection: React.FC = () => {
       eyebrow="Selected work"
       title={
         <>
-          Things I&rsquo;ve <em className="text-[var(--accent)]">actually</em> shipped.
+          Things I&rsquo;ve <em className="text-[var(--accent)]">actually</em> built.
         </>
       }
-      description="Live products, not tutorials: a fintech SaaS, an AI study workspace, a developer tool and a hackathon build. Each one has a short case study on what I built and why."
+      description="Own products and builds, not client work. Each case study says what I built and where it stands."
     >
       <div className="grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2">
         {featured.map((project, index) => (
