@@ -78,7 +78,7 @@ export const PAGES: Record<'home' | 'about' | 'services' | 'projects' | 'contact
     ogImage: '/images/og/projects.jpg',
     title: 'Projects | Muhammad Abdullah, Full-Stack Developer',
     description:
-      'Live SaaS, AI and full-stack projects by Muhammad Abdullah: Wasooli, Ab Hogi Parhai, SignalMend, FinDost AI and more, with case studies and source code.',
+      'SaaS, AI and full-stack projects by Muhammad Abdullah: Baqaya, Ab Hogi Parhai, SignalMend and more. Each case study says where the project stands.',
   },
   cv: {
     path: '/cv',
@@ -102,7 +102,7 @@ export const SERVICES = [
     title: 'Full-stack web apps & MVPs',
     summary:
       'From idea to a deployed product: authentication, database, dashboards and payments, built with Next.js or React, Supabase or Firebase, and shipped on Vercel or Netlify.',
-    proof: ['wasooli', 'signalmend'],
+    proof: ['baqaya', 'signalmend'],
   },
   {
     slug: 'ai-features',
@@ -138,7 +138,7 @@ export const FAQS = [
   {
     question: 'Who is Muhammad Abdullah?',
     answer:
-      'Muhammad Abdullah is a full-stack developer and AI product builder from Pakistan, studying BS Computer Science at NUST SEECS in Islamabad. He builds and deploys web apps, SaaS products and AI tools such as Wasooli, Ab Hogi Parhai and SignalMend.',
+      'Muhammad Abdullah is a full-stack developer and AI product builder from Pakistan, studying BS Computer Science at NUST SEECS in Islamabad. He builds web apps, SaaS products and AI tools such as Ab Hogi Parhai and SignalMend (live) and Baqaya (in development).',
   },
   {
     question: 'Is Muhammad Abdullah available for freelance work or internships?',

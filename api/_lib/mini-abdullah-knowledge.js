@@ -20,7 +20,7 @@ export const miniAbdullahKnowledge = {
     learning: ['C++ and OOP', 'Data structures & algorithms', 'Python', 'Discrete maths and calculus'],
   },
   projects: [
-    { name: 'Wasooli', what: 'WhatsApp-first invoicing and payment reminder SaaS for Pakistani freelancers (Next.js, Supabase).', caseStudy: 'https://www.m-abdullah.me/projects/wasooli' },
+    { name: 'Baqaya', what: 'Credit-recovery desk for Pakistani distributors (Next.js, Supabase). In development, tested with test data; not live and no customers yet.', caseStudy: 'https://www.m-abdullah.me/projects/baqaya' },
     { name: 'Ab Hogi Parhai', what: 'AI study workspace that answers and makes quizzes from your own PDFs with page citations (RAG, Supabase pgvector, Gemini OCR). In active development.', live: 'https://ab-hogiparhai.netlify.app/', source: 'https://github.com/itxmeabdullah/abhogiparhai', caseStudy: 'https://www.m-abdullah.me/projects/ab-hogi-parhai' },
     { name: 'SignalMend', what: 'Webhook and incident response platform with Slack alerts (Next.js, PostgreSQL, Redis).', live: 'https://signalmend-mu.vercel.app/', caseStudy: 'https://www.m-abdullah.me/projects/signalmend' },
     { name: 'FinDost AI', what: 'Cash-flow forecasting for Pakistani shops and households, co-built with Saad Rizwan (Team SynapseX) at the AICON’26 hackathon, NUST.', live: 'https://findostai.vercel.app/', caseStudy: 'https://www.m-abdullah.me/projects/findost-ai' },

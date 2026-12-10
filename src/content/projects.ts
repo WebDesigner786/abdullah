@@ -29,44 +29,39 @@ export interface ProjectCaseStudy {
   decisions: string[];
   outcome: string[];
   featured?: boolean;
+  /** Share card, when it is not the generated /images/og/project-<slug>.jpg. */
+  ogImage?: string;
 }
 
 export const PROJECTS: ProjectCaseStudy[] = [
   {
-    slug: 'wasooli',
-    name: 'Wasooli',
-    tagline: 'WhatsApp-first invoicing and payment reminders for Pakistani freelancers.',
-    seoTitle: 'Wasooli: WhatsApp Invoice Reminder App',
+    slug: 'baqaya',
+    name: 'Baqaya',
+    tagline: 'A credit-recovery desk for Pakistani distributors: who owes what, and the WhatsApp reminder ready to send.',
+    seoTitle: 'Baqaya: Credit Recovery Desk',
     metaDescription:
-      'Case study: Wasooli, a Next.js and Supabase app that creates PKR invoices and queues polite WhatsApp payment reminders in English, Roman Urdu and Urdu.',
-    date: '2026-11',
-    dateLabel: 'Nov 2026',
-    status: 'Live',
-    role: 'Solo: product, design, full-stack development, deployment',
-    liveUrl: 'https://wasooli-gold.vercel.app/',
-    repoUrl: 'https://github.com/WebDesigner786/wasooli',
-    image: '/images/projects/wasooli-invoice-reminders-app.webp',
-    imageAlt: 'Wasooli landing page: stop chasing late payments on WhatsApp',
+      'Case study: Baqaya, a credit-recovery desk in development for Pakistani distributors: who owes what, and the WhatsApp reminder ready to send.',
+    date: '2026-12',
+    dateLabel: 'Dec 2026',
+    status: 'In active development',
+    role: 'Product and development',
+    image: '/images/projects/baqaya-recovery-desk.svg',
+    imageAlt: 'Baqaya: recovery desk for distributors',
     category: 'B2B SaaS · Fintech',
-    stack: ['Next.js 15', 'TypeScript', 'Supabase (PostgreSQL, Auth, Storage)', 'Tailwind CSS', 'Zod', 'Vitest', 'Vercel'],
-    problem:
-      'Freelancers, consultants and micro-agencies in Pakistan lose hours chasing late payments. Invoices live in chats and notes, and reminding a client feels awkward, so money stays unpaid for weeks.',
+    stack: ['Next.js', 'TypeScript', 'Supabase (PostgreSQL, Auth, Storage)', 'Tailwind CSS', 'Zod', 'Vitest'],
+    problem: 'Distributors supply shops on credit. Balances sit in notebooks and chats, and following up takes time.',
     built: [
-      'PKR invoices in about a minute, shared through a clean public link with Raast QR, IBAN, JazzCash and EasyPaisa details.',
-      'Scheduled reminder sequences in English, Roman Urdu or Urdu, queued for one-tap sending from your own WhatsApp.',
-      'Multi-workspace accounts with Supabase Auth, row-level security on every table and private storage served through short-lived signed URLs.',
-      'Mobile-first PWA interface with 44px touch targets at 360px widths, plus an admin area and manual-receipt billing.',
+      'PKR invoices with Raast, IBAN, JazzCash and Easypaisa payment details.',
+      'Reminders prepared in English, Roman Urdu or Urdu, sent by a person with one tap from their own WhatsApp.',
+      'Separate owner and salesman access, with row-level security.',
     ],
     decisions: [
-      'Assisted sending by default (wa.me one-tap links) instead of automated WhatsApp messages, so users keep control and avoid API costs and spam risk.',
-      'Timestamps stored in UTC but due dates and reminder schedules computed in Asia/Karachi time; amounts stored as exact numeric PKR values.',
-      'Database migrations are immutable once applied; every schema change ships as a new numbered migration.',
-      'Production fails closed: missing Supabase configuration returns HTTP 503 instead of silently falling back to demo data.',
+      'Baqaya does not send WhatsApp messages by itself: it prepares each one and a person taps Send.',
+      'Salesmen are limited to their own routes by database rules, not only by the screen.',
+      'Due dates and ageing are counted as calendar days in Pakistan time (Asia/Karachi).',
     ],
-    outcome: [
-      'Deployed and live on Vercel with a 14-day free trial flow.',
-      'Typed end to end with TypeScript strict mode, validated with Zod and covered by Vitest unit tests.',
-    ],
+    outcome: ['In development, tested with test data. No customers yet.'],
+    ogImage: '/images/og/project-baqaya.png',
     featured: true,
   },
   {
@@ -293,9 +288,11 @@ export const PROJECTS: ProjectCaseStudy[] = [
   },
 ];
 
-/** 480w / 800w / 1200w variants of a screenshot, for <img srcSet>. */
+/** 480w / 800w / 1200w variants of a screenshot, for <img srcSet>. SVG artwork needs none. */
 export const projectImageSrcSet = (image: string) =>
-  [480, 800].map((w) => `${image.replace(/\.webp$/, `-${w}w.webp`)} ${w}w`).concat(`${image} 1200w`).join(', ');
+  image.endsWith('.webp')
+    ? [480, 800].map((w) => `${image.replace(/\.webp$/, `-${w}w.webp`)} ${w}w`).concat(`${image} 1200w`).join(', ')
+    : undefined;
 
 export const getProject = (slug: string) => PROJECTS.find((project) => project.slug === slug);
 

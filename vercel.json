@@ -4,6 +4,13 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/projects/wasooli",
+      "destination": "/projects/baqaya",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

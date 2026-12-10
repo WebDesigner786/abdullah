@@ -21,7 +21,7 @@ import { NotFoundPage } from './pages/NotFoundPage';
 import type { PageProps } from './pages/types';
 
 export interface ResolvedRoute {
-  /** Normalized path, e.g. "/projects/wasooli". */
+  /** Normalized path, e.g. "/projects/baqaya". */
   path: string;
   /** Top-level section for nav highlighting. */
   section: 'home' | 'projects' | 'about' | 'services' | 'contact' | 'none';
@@ -161,7 +161,7 @@ export const resolveRoute = (pathname: string): ResolvedRoute => {
           title: `${project.seoTitle} | Muhammad Abdullah`,
           description: project.metaDescription,
           // Branded 1200×630 card from `npm run og` (JPG: WhatsApp/LinkedIn/Facebook support).
-          ogImage: `/images/og/project-${project.slug}.jpg`,
+          ogImage: project.ogImage ?? `/images/og/project-${project.slug}.jpg`,
         },
         jsonLd: [
           projectSchema(project),

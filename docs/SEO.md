@@ -60,7 +60,7 @@ Last updated: 6 Dec 2026.
 | `/about` | Muhammad Abdullah NUST SEECS | NUST SEECS computer science student, BSCS NUST 2030, developer from Sheikhupura |
 | `/services` | hire full-stack developer Pakistan | freelance web developer Islamabad, AI developer Pakistan, Next.js Supabase developer, MVP developer for startups |
 | `/projects` | Muhammad Abdullah projects | NUST student projects, SaaS projects Pakistan, AI projects portfolio |
-| `/projects/wasooli` | WhatsApp invoice reminder app | invoicing app for freelancers Pakistan, payment reminders Roman Urdu |
+| `/projects/baqaya` | credit recovery app for distributors | udhaar recovery Pakistan, WhatsApp payment reminders Roman Urdu |
 | `/projects/ab-hogi-parhai` | AI study app for students Pakistan | RAG study assistant, chat with lecture PDFs, NUST study tool |
 | `/projects/signalmend` | webhook incident response tool | Slack incident alerts, webhook HMAC verification Next.js |
 | `/projects/findost-ai` | cash flow forecasting app Pakistan | AICON'26 hackathon, khata app with AI, udhaar tracking |
@@ -94,7 +94,7 @@ Done in order. ⭐ = needs you.
    - Set them for `nust-concordia-app`, `thesisCraft` and `neon-gravity-dash`. They're overridden in code now, but the fields help GitHub search.
    - Add a "Built by Muhammad Abdullah, m-abdullah.me" line to each README.
 6. **Directories and profiles with backlinks:**
-   - Peerlist, Read.cv-style portfolio sites, Dev.to, Hashnode, Product Hunt (launch Wasooli or HookLabs), Devpost (post the AICON'26 and Fastn hackathon projects), Polywork and Behance.
+   - Peerlist, Read.cv-style portfolio sites, Dev.to, Hashnode, Product Hunt (launch HookLabs, or Baqaya once it is open), Devpost (post the AICON'26 and Fastn hackathon projects), Polywork and Behance.
    - Freelance: Upwork and Fiverr (link the portfolio in the profile).
 7. **Earned links:**
    - Ask the AICON'26 and MLSA Islamabad organisers to list participant projects.
