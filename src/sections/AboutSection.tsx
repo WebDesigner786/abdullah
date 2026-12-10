@@ -26,7 +26,7 @@ export const AboutStory: React.FC = () => (
         </p>
         <p>
           Since then I&rsquo;ve been shipping: a hackathon in my first month, FinDost AI at AICON&rsquo;26,
-          and products like Wasooli, SignalMend and Ab Hogi Parhai, all live. I work mostly in
+          and products like SignalMend and Ab Hogi Parhai (live) and Baqaya (in development). I work mostly in
           TypeScript, React, Next.js and Supabase, and I use AI where it genuinely helps.
         </p>
         <p>
