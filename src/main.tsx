@@ -8,7 +8,7 @@ import App from './App';
 import { STATIC_PATHS, normalizePath } from './routes';
 import './index.css';
 
-// Vercel paths are case-sensitive: send /projects/Wasooli to /projects/wasooli.
+// Vercel paths are case-sensitive: send /projects/Baqaya to /projects/baqaya.
 const normalized = normalizePath(window.location.pathname);
 if (window.location.pathname !== normalized && STATIC_PATHS.includes(normalized)) {
   window.location.replace(normalized + window.location.search + window.location.hash);
