@@ -38,7 +38,7 @@ const cards = [
   // Projects with their own ogImage ship a hand-made card.
   ...PROJECTS.filter((p) => !p.ogImage).map((p) => ({
     key: `project-${p.slug}`,
-    eyebrow: `Case study · ${p.category.split(" · ")[0]}`,
+    eyebrow: p.status === 'In active development' ? 'Case study · In development' : `Case study · ${p.category.split(" · ")[0]}`,
     title: `${p.name}<em>.</em>`,
     line: p.tagline,
     shot: asset(p.image.replace(/\.webp$/, '-800w.webp')),
