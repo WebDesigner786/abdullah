@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif">
+  <rect width="1200" height="750" fill="#FFFFFF"/>
+  <rect width="1200" height="16" fill="#059669"/>
+  <rect x="80" y="120" width="120" height="120" rx="26" fill="#059669"/>
+  <text x="140" y="212" font-size="84" font-weight="700" fill="#FFFFFF" text-anchor="middle">B</text>
+  <text x="232" y="210" font-size="76" font-weight="700" fill="#0F172A">Baqaya</text>
+  <text x="80" y="390" font-size="52" font-weight="700" fill="#0F172A">Recovery desk for distributors</text>
+  <text x="80" y="460" font-size="34" fill="#334155">Know who owes what, and keep the</text>
+  <text x="80" y="508" font-size="34" fill="#334155">WhatsApp reminder ready to send.</text>
+  <text x="80" y="660" font-size="28" fill="#047857">Made in Pakistan  |  In development</text>
+</svg>

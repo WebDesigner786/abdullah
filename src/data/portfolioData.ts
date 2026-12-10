@@ -22,7 +22,7 @@ export const GITHUB_ACCOUNTS = ['WebDesigner786', 'itxmeabdullah'];
 export const REPOSITORY_DISPLAY_NAMES: Record<string, string> = {
   'ab-hogi-parhai': 'Ab Hogi Parhai',
   abhogiparhai: 'Ab Hogi Parhai',
-  wasooli: 'Wasooli',
+  baqaya: 'Baqaya',
   signalmend: 'SignalMend',
   'findost-ai': 'FinDost AI',
   'hooklabs-ai': 'HookLabs AI',
@@ -56,7 +56,6 @@ export const getRepositoryDisplayName = (name: string): string => {
  * Update it when the ranking changes noticeably.
  */
 const FALLBACK_SHOWCASE: { fullName: string; website?: string }[] = [
-  { fullName: 'WebDesigner786/wasooli' },
   { fullName: 'itxmeabdullah/abhogiparhai', website: 'https://ab-hogiparhai.netlify.app/' },
   { fullName: 'WebDesigner786/signalmend' },
   { fullName: 'WebDesigner786/hooklabs-ai' },
@@ -185,7 +184,7 @@ export const TIMELINE_MILESTONES: TimelineMilestone[] = [
   {
     year: 'Oct–Dec 2026',
     title: 'Shipping, a lot',
-    description: 'FinDost AI at the AICON’26 hackathon, then Wasooli, SignalMend, HookLabs AI, NUST Concordia and Ab Hogi Parhai, all live.',
+    description: 'FinDost AI at the AICON’26 hackathon, then SignalMend, HookLabs AI, NUST Concordia and Ab Hogi Parhai (live) and Baqaya (in development).',
     status: 'current',
   },
 ];
