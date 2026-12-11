@@ -82,7 +82,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ repositoryCount }) => 
               I build business websites and web apps, add AI features, and fix apps that aren&rsquo;t
               ready to launch. You get a written scope, preview links while I build, and a handover so
               you can run it yourself. I&rsquo;m a computer science student at NUST SEECS in Islamabad,
-              working with clients in Pakistan and worldwide.
+              and I take on projects in Pakistan and worldwide.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-x-4 gap-y-4">

@@ -67,7 +67,7 @@ export const ServicesSection: React.FC = () => (
     <ServiceList />
     <Reveal className="mt-12">
       <a href="/services" className="text-link inline-flex items-center gap-2 text-base font-medium">
-        How I work with clients: web and AI development services
+        How a project runs: web and AI development services
         <ArrowRight className="h-4 w-4" aria-hidden="true" />
       </a>
     </Reveal>
