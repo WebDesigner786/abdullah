@@ -116,7 +116,7 @@ export const ProjectPage: React.FC<{ project: ProjectCaseStudy }> = ({ project }
         <Reveal className="mt-6 rounded-lg border border-[var(--border)] bg-[var(--surface-1)] p-8 lg:p-10">
           <h2 className="font-serif-display text-3xl text-[var(--text)]">Want something like {project.name}?</h2>
           <p className="mt-3 max-w-[60ch] text-[var(--text-muted)]">
-            I build full-stack and AI products like this for clients. Tell me what you have in mind.
+            I take on full-stack and AI projects like this. Tell me what you have in mind.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <ButtonLink href="/contact" variant="primary" size="md">

@@ -71,7 +71,7 @@ export const PAGES: Record<'home' | 'about' | 'services' | 'projects' | 'contact
     ogImage: '/images/og/services.jpg',
     title: 'Web & AI Development Services | Muhammad Abdullah',
     description:
-      'Hire Muhammad Abdullah for full-stack web apps, MVPs, AI features (Gemini, RAG) and automation. Based in Islamabad, working with clients worldwide.',
+      'Hire Muhammad Abdullah for full-stack web apps, MVPs, AI features (Gemini, RAG) and automation. Based in Islamabad, open to remote projects worldwide.',
   },
   projects: {
     path: '/projects',
@@ -122,7 +122,7 @@ export const SERVICES = [
     slug: 'ai-features',
     title: 'AI features and assistants',
     summary: 'A chatbot or assistant that answers from your own documents, with sources.',
-    proof: ['ab-hogi-parhai', 'hooklabs-ai'],
+    proof: ['ab-hogi-parhai'],
   },
   {
     slug: 'automation',
@@ -162,9 +162,9 @@ export const FAQS = [
       'Yes. He has shipped Gemini-based features including document Q&A with page-level citations (retrieval-augmented generation), OCR of scanned PDFs and receipts, structured AI scoring and multilingual chat assistants in English, Urdu and Roman Urdu.',
   },
   {
-    question: 'Does he work with clients outside Pakistan?',
+    question: 'Is he available for projects outside Pakistan?',
     answer:
-      'Yes. He is based in Islamabad and can work remotely with clients in any time zone, communicating in English or Urdu.',
+      'Yes. He is based in Islamabad, is open to remote work in any time zone, and communicates in English or Urdu.',
   },
   {
     question: 'How much does a website or web app cost?',
