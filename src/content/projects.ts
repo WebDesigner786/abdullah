@@ -66,10 +66,10 @@ export const PROJECTS: ProjectCaseStudy[] = [
   {
     slug: 'nust-concordia',
     name: 'NUST Concordia',
-    tagline: 'Real-time food ordering for the Concordia cafes on the NUST campus.',
+    tagline: 'A student-built campus food ordering demo for NUST Concordia cafes.',
     seoTitle: 'NUST Concordia: Campus Food Ordering',
     metaDescription:
-      'Case study: NUST Concordia, a Firebase-powered ordering app for the C1, C2 and C3 cafes at NUST Islamabad, with real-time orders and payment checks.',
+      'Case study: NUST Concordia, a student-built demo for browsing cafe menus, placing sample orders and viewing a staff screen, with secured Firebase data.',
     date: '2026-10',
     dateLabel: 'Oct 2026',
     status: 'Live',
@@ -77,21 +77,26 @@ export const PROJECTS: ProjectCaseStudy[] = [
     liveUrl: 'https://nust-concordia.vercel.app/',
     repoUrl: 'https://github.com/WebDesigner786/nust-concordia-app',
     image: '/images/projects/nust-concordia-cafe-ordering-app.webp',
-    imageAlt: 'NUST Concordia ordering app showing the menu for Concordia 1',
+    imageAlt: 'Redesigned NUST Concordia demo with a light, phone-first cafe menu interface',
     category: 'Campus · Real-time web app',
-    stack: ['React', 'Firebase Authentication', 'Cloud Firestore', 'Vercel'],
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Firebase Authentication', 'Cloud Firestore', 'Vercel'],
     problem:
-      'At peak hours, the Concordia cafes at NUST get crowded queues and students waste break time just placing an order.',
+      'The project explores a clearer way to browse Concordia cafe menus, build a cart and prepare an order without presenting a demo as an official or currently used cafe service.',
     built: [
-      'Menus for Concordia 1, 2 and 3 with categories, search and a cart.',
-      'Real-time orders through Cloud Firestore, with student and admin views.',
-      'A payment verification step to reduce fake transfer screenshots.',
+      'A phone-first redesign with a warm light theme, cafe selection, categories, search and a mobile-friendly cart.',
+      'Student sign-in and order views, plus a separate staff screen for order and menu management.',
+      'Sample payment numbers and an honest demo strip; no real payment or public admin access.',
+      'Firebase authentication and Cloud Firestore data, with collection rules tightened to limit order and admin operations.',
     ],
     decisions: [
-      'Firestore real-time listeners instead of polling, so order status updates instantly on both sides.',
-      'Separate portals for students and cafe staff, behind Firebase Authentication.',
+      'The redesign treats the app as a student-built demo: it does not claim that NUST or the cafes operate it.',
+      'Payment references, menu prices and staff data are sample values and are clearly labeled rather than shown as real accounts.',
+      'Staff access comes from an admin profile in Firestore, while Firestore rules independently restrict writes and reads.',
     ],
-    outcome: ['Deployed on Vercel and built around the real C1, C2 and C3 cafes on campus.'],
+    outcome: [
+      'Live demo deployed on Vercel, with a redesigned light interface for desktop and mobile.',
+      'No claim of real users, real orders or cafe adoption.',
+    ],
     featured: true,
   },
   {
