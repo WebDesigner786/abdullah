@@ -118,7 +118,7 @@ Push changes to the existing `WebDesigner786/abdullah` repository to trigger its
 
 ## 🔗 Verified Authentic Links
 
-- **Flagship Project (Ab Hogi Parhai)**: [https://ab-hogi-parhai.netlify.app/](https://ab-hogi-parhai.netlify.app/)
+- **Flagship Project (Ab Hogi Parhai)**: [https://ab-hogiparhai.netlify.app/](https://ab-hogiparhai.netlify.app/)
 - **GitHub**: [https://github.com/WebDesigner786](https://github.com/WebDesigner786)
 - **LinkedIn**: [https://www.linkedin.com/in/muhammad-abdullah-97020624b/](https://www.linkedin.com/in/muhammad-abdullah-97020624b/)
 - **X (Twitter)**: [https://x.com/WebDesigners786](https://x.com/WebDesigners786)

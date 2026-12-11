@@ -275,14 +275,14 @@ export const PROJECTS: ProjectCaseStudy[] = [
     image: '/images/projects/neon-gravity-dash-browser-game.webp',
     imageAlt: 'Neon Gravity Dash title screen with start run and leaderboard buttons',
     category: 'Game · HTML5 Canvas',
-    stack: ['HTML5 Canvas', 'JavaScript', 'Firebase Firestore', 'Netlify'],
+    stack: ['React', 'TypeScript', 'HTML5 Canvas', 'Firebase Firestore', 'Netlify'],
     problem: 'A side project to learn real-time rendering, game loops and online leaderboards from scratch, without a game engine.',
     built: [
       'A Canvas game loop with gravity flipping, laser hazards and collectible coins.',
       'Keyboard and touch controls, so it plays on phones and desktops.',
       'A live global leaderboard stored in Cloud Firestore.',
     ],
-    decisions: ['Plain Canvas and JavaScript instead of an engine, to understand rendering and timing at a low level.'],
+    decisions: ['A hand-written Canvas loop instead of a game engine, to understand rendering and timing at a low level.'],
     outcome: ['Playable in the browser on Netlify.'],
   },
 ];

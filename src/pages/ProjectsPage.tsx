@@ -17,7 +17,7 @@ export const ProjectsPage: React.FC = () => {
             Projects by Muhammad Abdullah: <em className="text-[var(--accent)]">SaaS, AI and full-stack.</em>
           </>
         }
-        intro="Every project below is live or was demoed live. Open one for a short case study: the problem, what I built, the decisions behind it and the stack."
+        intro="Open one for a short case study: where it stands, the problem, what I built, the decisions behind it and the stack."
       />
       <section aria-labelledby="case-studies" className="pb-10">
         <Container>
