@@ -179,7 +179,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     role: 'Co-developer (Team SynapseX)',
     team: 'Built with Saad Rizwan for the AICON’26 Build With AI hackathon at NUST SEECS',
     liveUrl: 'https://findostai.vercel.app/',
-    repoUrl: 'https://github.com/tehsaad/Fin-Dost_AI',
+    repoUrl: 'https://github.com/WebDesigner786/findost-ai',
     image: '/images/projects/findost-ai-cash-flow-forecasting.webp',
     imageAlt: 'FinDost AI landing page: see cash trouble before it happens',
     category: 'AI · Fintech · Hackathon',
