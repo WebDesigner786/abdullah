@@ -103,6 +103,10 @@ export const SERVICES = [
     summary:
       'A fast, mobile-friendly page that shows your services and lets customers contact or book you on WhatsApp.',
     proof: [],
+    sample: {
+      label: 'Sample booking page (a made-up dental clinic, not a client)',
+      url: 'https://shiny-alfajores-08006e.netlify.app',
+    },
   },
   {
     slug: 'fix-and-finish',
