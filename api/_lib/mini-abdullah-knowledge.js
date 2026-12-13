@@ -25,7 +25,7 @@ export const miniAbdullahKnowledge = {
     { name: 'SignalMend', what: 'Webhook and incident response platform with Slack alerts (Next.js, PostgreSQL, Redis).', live: 'https://signalmend-mu.vercel.app/', caseStudy: 'https://www.m-abdullah.me/projects/signalmend' },
     { name: 'FinDost AI', what: 'Cash-flow forecasting for Pakistani shops and households, co-built with Saad Rizwan (Team SynapseX) at the AICON’26 hackathon, NUST.', live: 'https://findostai.vercel.app/', caseStudy: 'https://www.m-abdullah.me/projects/findost-ai' },
     { name: 'HookLabs AI', what: 'Scores short-video hooks and rewrites them (Next.js, Firebase, Gemini).', live: 'https://hooklabs-ai.vercel.app/', caseStudy: 'https://www.m-abdullah.me/projects/hooklabs-ai' },
-    { name: 'NUST Concordia', what: 'Real-time food ordering for the Concordia cafes on the NUST campus (Firebase).', live: 'https://nust-concordia.vercel.app/', caseStudy: 'https://www.m-abdullah.me/projects/nust-concordia' },
+    { name: 'NUST Concordia', what: 'A student-built demo of order-ahead food for the Concordia cafes at NUST (Firebase). Not run by NUST or used by the cafes; payment numbers are samples.', live: 'https://nust-concordia.vercel.app/', caseStudy: 'https://www.m-abdullah.me/projects/nust-concordia' },
     { name: 'ThesisCraft OS', what: 'Generates FYP proposals, SRS and SDS documents.', live: 'https://thesiscraftos.netlify.app/', caseStudy: 'https://www.m-abdullah.me/projects/thesiscraft-os' },
     { name: 'Neon Gravity Dash', what: 'HTML5 Canvas endless runner with gravity flipping and a Firestore leaderboard.', live: 'https://neongravitydash.netlify.app/', caseStudy: 'https://www.m-abdullah.me/projects/neon-gravity-dash' },
   ],

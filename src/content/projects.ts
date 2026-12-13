@@ -66,7 +66,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
   {
     slug: 'nust-concordia',
     name: 'NUST Concordia',
-    tagline: 'A student-built campus food ordering demo for NUST Concordia cafes.',
+    tagline: 'A student-built demo of order-ahead food for the Concordia cafes at NUST.',
     seoTitle: 'NUST Concordia: Campus Food Ordering',
     metaDescription:
       'Case study: NUST Concordia, a student-built demo for browsing cafe menus, placing sample orders and viewing a staff screen, with secured Firebase data.',
@@ -77,26 +77,22 @@ export const PROJECTS: ProjectCaseStudy[] = [
     liveUrl: 'https://nust-concordia.vercel.app/',
     repoUrl: 'https://github.com/WebDesigner786/nust-concordia-app',
     image: '/images/projects/nust-concordia-cafe-ordering-app.webp',
-    imageAlt: 'Redesigned NUST Concordia demo with a light, phone-first cafe menu interface',
+    imageAlt: 'Two phone screens of the NUST Concordia demo: the home screen with cafe choice, and the menu with dish prices',
     category: 'Campus · Real-time web app',
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'Firebase Authentication', 'Cloud Firestore', 'Vercel'],
     problem:
-      'The project explores a clearer way to browse Concordia cafe menus, build a cart and prepare an order without presenting a demo as an official or currently used cafe service.',
+      'At peak hours, cafe queues eat into short breaks. This demo explores ordering ahead: pick a cafe, pay by mobile wallet and collect with a token.',
     built: [
-      'A phone-first redesign with a warm light theme, cafe selection, categories, search and a mobile-friendly cart.',
-      'Student sign-in and order views, plus a separate staff screen for order and menu management.',
-      'Sample payment numbers and an honest demo strip; no real payment or public admin access.',
-      'Firebase authentication and Cloud Firestore data, with collection rules tightened to limit order and admin operations.',
+      'A phone-first redesign with a warm light theme: cafe choice, categories, search and a sticky cart.',
+      'Student sign-up, checkout with an 11-digit transaction ID, and order tracking.',
+      'A staff screen for the order queue and menu editing, with a demo view that saves nothing.',
     ],
     decisions: [
-      'The redesign treats the app as a student-built demo: it does not claim that NUST or the cafes operate it.',
-      'Payment references, menu prices and staff data are sample values and are clearly labeled rather than shown as real accounts.',
-      'Staff access comes from an admin profile in Firestore, while Firestore rules independently restrict writes and reads.',
+      'Labelled as a demo on the page itself: it is not run by NUST or used by the cafes, and the payment numbers are samples.',
+      'Firestore real-time listeners, so order status updates without a refresh.',
+      'Firestore security rules limit students to their own orders and leave order updates and menu writes to staff accounts.',
     ],
-    outcome: [
-      'Live demo deployed on Vercel, with a redesigned light interface for desktop and mobile.',
-      'No claim of real users, real orders or cafe adoption.',
-    ],
+    outcome: ['The redesigned demo is live on Vercel and works on phones and desktops.'],
     featured: true,
   },
   {
