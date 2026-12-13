@@ -101,7 +101,7 @@ export const SERVICES = [
     slug: 'websites-and-landing-pages',
     title: 'Business websites and booking pages',
     summary:
-      'A fast, mobile-friendly page that shows your services and lets customers contact or book you on WhatsApp.',
+      'A fast, mobile-friendly page that shows your services and lets customers contact or book you on WhatsApp. One-page website from $80.',
     proof: [],
     sample: {
       label: 'Sample booking page (a made-up dental clinic, not a client)',
@@ -112,7 +112,7 @@ export const SERVICES = [
     slug: 'fix-and-finish',
     title: 'Fix and finish your app',
     summary:
-      'Built it with an AI tool or left it half done? I check login, database access rules and exposed keys, fix the problems and put it online.',
+      'Built it with an AI tool or left it half done? I check login, database access rules and exposed keys, fix the problems and put it online. App fix from $80 (up to 3 bugs).',
     proof: [],
   },
   {
@@ -125,7 +125,7 @@ export const SERVICES = [
   {
     slug: 'ai-features',
     title: 'AI features and assistants',
-    summary: 'A chatbot or assistant that answers from your own documents, with sources.',
+    summary: 'A chatbot or assistant that answers from your own documents, with sources. One small AI feature (summarise, classify or draft replies) from $90.',
     proof: ['ab-hogi-parhai'],
   },
   {
@@ -173,7 +173,7 @@ export const FAQS = [
   {
     question: 'How much does a website or web app cost?',
     answer:
-      'It depends on the scope. Send a short description of what you need and your timeline, and he will reply with a clear plan and a quote.',
+      'Starting prices in US dollars: a one-page website from $80, fixes to an existing React or Next.js app from $80 (up to 3 bugs) and one small AI feature from $90. The final price depends on the scope. Send a short description of what you need and your timeline, and he will reply with a clear plan and a quote.',
   },
 ];
 
