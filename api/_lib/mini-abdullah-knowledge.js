@@ -29,6 +29,9 @@ export const miniAbdullahKnowledge = {
     { name: 'ThesisCraft OS', what: 'Generates FYP proposals, SRS and SDS documents.', live: 'https://thesiscraftos.netlify.app/', caseStudy: 'https://www.m-abdullah.me/projects/thesiscraft-os' },
     { name: 'Neon Gravity Dash', what: 'HTML5 Canvas endless runner with gravity flipping and a Firestore leaderboard.', live: 'https://neongravitydash.netlify.app/', caseStudy: 'https://www.m-abdullah.me/projects/neon-gravity-dash' },
   ],
+  sampleSites: [
+    { name: 'Booking page sample (demo dental clinic)', what: 'A made-up sample site that shows what a small-business booking page looks like: services, hours and a booking form that continues on WhatsApp. It is labelled on the page as a sample, not a real business and not a client.', live: 'https://shiny-alfajores-08006e.netlify.app', link: 'https://www.m-abdullah.me/services#websites-and-landing-pages' },
+  ],
   hackathonsAndInvolvement: [
     'AICON’26 Build With AI, NUST SEECS (Oct 2026): built FinDost AI with Team SynapseX.',
     'Build with Fastn Hackathon, MLSA Islamabad at NUST SEECS (Sep 2026): automated incident response engine with Fastn.ai, Slack and Google Sheets.',

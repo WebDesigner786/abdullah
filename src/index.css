@@ -4,7 +4,7 @@
 @font-face {
   font-family: 'Instrument Serif Fallback';
   src: local('Times New Roman'), local('TimesNewRomanPSMT'), local('Times'), local('Liberation Serif'), local('Tinos');
-  size-adjust: 83.4%;
+  size-adjust: 84.3%;
   ascent-override: 118.7%;
   descent-override: 37.2%;
   line-gap-override: 0%;
@@ -24,7 +24,7 @@
   font-family: 'Instrument Serif Fallback';
   font-style: italic;
   src: local('Times New Roman Italic'), local('TimesNewRomanPS-ItalicMT'), local('Liberation Serif Italic'), local('Tinos Italic');
-  size-adjust: 89%;
+  size-adjust: 89.9%;
   ascent-override: 111.2%;
   descent-override: 34.8%;
   line-gap-override: 0%;

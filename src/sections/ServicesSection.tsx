@@ -15,6 +15,14 @@ export const ServiceList: React.FC<{ headingLevel?: 'h2' | 'h3' }> = ({ headingL
             <p className="type-mono text-xs text-[var(--accent)]">0{index + 1}</p>
             <Heading className="font-serif-display mt-3 text-3xl leading-tight text-[var(--text)]">{service.title}</Heading>
             <p className="mt-3 leading-relaxed text-[var(--text-muted)]">{service.summary}</p>
+            {'sample' in service && service.sample && (
+              <p className="mt-4 text-sm text-[var(--text-faint)]">
+                Try a sample:{' '}
+                <a href={service.sample.url} className="text-link" target="_blank" rel="noopener noreferrer">
+                  {service.sample.label}
+                </a>
+              </p>
+            )}
             {service.proof.length > 0 && (
               <p className="mt-4 text-sm text-[var(--text-faint)]">
                 See it in:{' '}
