@@ -30,8 +30,8 @@ export default {
         success: 'var(--success)',
       },
       fontFamily: {
-        sans: ['"Geist Variable"', 'Geist', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-        mono: ['"Geist Mono Variable"', '"Geist Mono"', '"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        sans: ['"Geist Variable"', 'Geist', '"Geist Fallback"', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        mono: ['"Geist Mono Variable"', '"Geist Mono"', '"Geist Mono Fallback"', '"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       borderRadius: {
         sm: 'var(--r-sm)',
