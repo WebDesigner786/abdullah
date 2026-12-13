@@ -16,10 +16,10 @@ const { render, STATIC_PATHS } = serverEntry;
 const { buildLlmsTxt } = await import('./llms-txt.mjs');
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 
-// Preload the two text fonts used above the fold (latin subsets).
+// Preload the fonts used above the fold (latin subsets): body, serif, serif italic, mono.
 const assets = fs.readdirSync(path.join(dist, 'assets'));
 const preloadFonts = assets
-  .filter((file) => /^(geist-latin-wght-normal|instrument-serif-latin-400-normal)-.*\.woff2$/.test(file))
+  .filter((file) => /^(geist-latin-wght-normal|geist-mono-latin-wght-normal|instrument-serif-latin-400-normal|instrument-serif-latin-400-italic)-.*\.woff2$/.test(file))
   .map((file) => `<link rel="preload" href="/assets/${file}" as="font" type="font/woff2" crossorigin />`);
 
 const write = (route, file) => {

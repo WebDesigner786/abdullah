@@ -19,6 +19,60 @@
   line-gap-override: 0%;
 }
 
+/* Italic serif ("online." in the hero heading): same idea, measured against Instrument Serif Italic. */
+@font-face {
+  font-family: 'Instrument Serif Fallback';
+  font-style: italic;
+  src: local('Times New Roman Italic'), local('TimesNewRomanPS-ItalicMT'), local('Liberation Serif Italic'), local('Tinos Italic');
+  size-adjust: 89%;
+  ascent-override: 111.2%;
+  descent-override: 34.8%;
+  line-gap-override: 0%;
+}
+
+/* Geist: Arial stand-ins scaled to Geist's width and line metrics per weight (measured in Edge).
+   Arial has no 500 face, so 500 uses Arial Regular at its own scale; 600-700 use Arial Bold.
+   Liberation Sans and Arimo are metric-compatible with Arial. */
+@font-face {
+  font-family: 'Geist Fallback';
+  font-weight: 400;
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Arimo');
+  size-adjust: 102.4%;
+  ascent-override: 98.1%;
+  descent-override: 29.3%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Geist Fallback';
+  font-weight: 500;
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Arimo');
+  size-adjust: 104.5%;
+  ascent-override: 96.2%;
+  descent-override: 28.7%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Geist Fallback';
+  font-weight: 600 700;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Arimo Bold');
+  size-adjust: 100.5%;
+  ascent-override: 100%;
+  descent-override: 29.9%;
+  line-gap-override: 0%;
+}
+
+/* Geist Mono (status line): Courier New and its metric twins are the same width. */
+@font-face {
+  font-family: 'Geist Mono Fallback';
+  src: local('Courier New'), local('CourierNewPSMT'), local('Liberation Mono'), local('Cousine');
+  size-adjust: 100%;
+  ascent-override: 101%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -63,7 +117,7 @@
 
   /* Fluid typography scale */
   --font-serif: 'Instrument Serif', 'Instrument Serif Fallback', 'Instrument Serif Fallback Noto', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
-  --font-mono: 'Geist Mono Variable', 'Geist Mono', 'JetBrains Mono', ui-monospace, monospace;
+  --font-mono: 'Geist Mono Variable', 'Geist Mono', 'Geist Mono Fallback', 'JetBrains Mono', ui-monospace, monospace;
   --fs-display: clamp(3.4rem, 1.9rem + 7vw, 8.25rem);
   --fs-h2:      clamp(2.4rem, 1.6rem + 3.4vw, 4.5rem);
   --fs-h3:      clamp(1.125rem, 1rem + 0.6vw, 1.4rem);
@@ -110,7 +164,7 @@ html {
 body {
   background-color: var(--bg);
   color: var(--text);
-  font-family: 'Geist Variable', 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Geist Variable', 'Geist', 'Geist Fallback', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: var(--fs-body);
   line-height: 1.65;
   overflow-x: clip;
