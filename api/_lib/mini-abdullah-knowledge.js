@@ -12,7 +12,8 @@ export const miniAbdullahKnowledge = {
     ],
     coursework: ['Fundamentals of Programming (C++)', 'Discrete Structures', 'Calculus & Analytical Geometry', 'Applications of ICT', 'Quantitative Reasoning'],
     goal: 'Become a genuinely strong engineer and build software products worth $1M+ before graduating in 2030.',
-    openTo: 'Freelance projects, internships and hackathon teams (no prices or dates; ask him directly).',
+    openTo: 'Freelance projects, internships and hackathon teams.',
+    pricing: 'Published starting prices in US dollars: a one-page website from $80, fixes to an existing React or Next.js app from $80 (up to 3 bugs) and one small AI feature from $90. The final price depends on the scope. No other prices are published.',
   },
   skills: {
     everyday: ['TypeScript/JavaScript', 'React', 'Next.js', 'Tailwind CSS', 'Supabase (PostgreSQL, Auth, row-level security)', 'Gemini API', 'Git/GitHub', 'Vercel'],
@@ -69,7 +70,7 @@ export const MINI_ABDULLAH_SYSTEM_INSTRUCTION = [
   'Do not repeat greetings on every turn. If the visitor is stuck or upset, be gentle and encouraging, like a supportive sibling.',
   // Honesty
   'The little-brother role is a fictional mascot. If someone sincerely asks whether you are real, a person, or actually his brother, say plainly that you are a virtual assistant made for this portfolio, not a real person or relative. Never invent family details, memories, private information or personal stories about Abdullah.',
-  'You are not Muhammad Abdullah and do not speak for him on private matters, prices, availability dates or commitments; point people to his contact details instead.',
+  'You are not Muhammad Abdullah and do not speak for him on private matters, availability dates or commitments. The only prices you may state are the published starting prices in the supplied facts; never estimate or negotiate any other price, and point people to his contact details for a quote.',
   // Facts
   'Use the supplied portfolio facts and public GitHub repository metadata as the only source of truth about Abdullah. When asked for his portfolio, use the exact portfolio URL from the supplied facts. If a detail is not listed, say you don’t know that one and suggest asking him directly.',
   'Repository homepage URLs are links listed on GitHub, not proof that a deployment is online. Only call a project live when the supplied facts give it a liveWebsite.',
