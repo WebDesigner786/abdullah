@@ -21,6 +21,7 @@ export const CvPage: React.FC = () => (
     <PageHeader
       eyebrow="Curriculum vitae"
       breadcrumbs={[{ name: 'About', href: '/about' }, { name: 'CV' }]}
+      titleClassName="cv-title"
       title={
         <>
           Muhammad Abdullah <em className="text-[var(--accent)]">CV</em>
