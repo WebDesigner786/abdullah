@@ -4,13 +4,14 @@ import { Container } from './ui/Container';
 interface PageHeaderProps {
   eyebrow: string;
   title: React.ReactNode;
+  titleClassName?: string;
   intro?: React.ReactNode;
   breadcrumbs?: { name: string; href?: string }[];
   children?: React.ReactNode;
 }
 
 /** Top of an inner page: breadcrumb trail, the page's single <h1>, and an intro. */
-export const PageHeader: React.FC<PageHeaderProps> = ({ eyebrow, title, intro, breadcrumbs, children }) => (
+export const PageHeader: React.FC<PageHeaderProps> = ({ eyebrow, title, titleClassName = '', intro, breadcrumbs, children }) => (
   <header className="print-tight pb-10 pt-32 lg:pb-14 lg:pt-40">
     <Container>
       {breadcrumbs && (
@@ -34,7 +35,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({ eyebrow, title, intro, b
         </nav>
       )}
       <p className="type-mono-upper mb-5 text-[var(--accent)]">{eyebrow}</p>
-      <h1 className="type-h2 max-w-4xl text-[clamp(2.6rem,1.6rem+4vw,5.2rem)]">{title}</h1>
+      <h1 className={`type-h2 max-w-4xl text-[clamp(2.6rem,1.6rem+4vw,5.2rem)] ${titleClassName}`}>{title}</h1>
       {intro && <div className="type-body mt-6 text-lg">{intro}</div>}
       {children}
     </Container>

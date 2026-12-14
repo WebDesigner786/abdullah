@@ -252,6 +252,13 @@ body::before {
   color: var(--text);
 }
 
+/* /cv title stays on one line: on narrow phones the italic fallback for "CV" is wider than the
+   real font, so the title wrapped while fonts loaded and then pulled the page up (CLS 0.24). */
+.cv-title {
+  font-size: min(var(--fs-h2), calc((100vw - 2.5rem) / 8.5));
+  white-space: nowrap;
+}
+
 .type-h3 {
   font-size: var(--fs-h3);
   font-weight: 600;
