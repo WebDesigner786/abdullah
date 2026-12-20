@@ -30,8 +30,8 @@ export const PrivacyPage: React.FC = () => (
       <Section title="This website">
         <p>
           Page views are counted with Vercel Web Analytics, which uses no cookies and stores no personal profile. If you
-          send a message through the contact form, your name, email address and message are emailed to me so that I can
-          reply; they are not sold or shared. If you use the chat assistant, your question is sent to Google&rsquo;s
+          send a message through the contact form, your name, email address, message and approximate country (from your
+          connection) are emailed to me so that I can reply; they are not sold or shared. If you use the chat assistant, your question is sent to Google&rsquo;s
           Gemini API to write the answer.
         </p>
       </Section>
