@@ -52,7 +52,7 @@ export interface PageMeta {
   ogImage?: string;
 }
 
-export const PAGES: Record<'home' | 'about' | 'services' | 'projects' | 'contact' | 'cv', PageMeta> = {
+export const PAGES: Record<'home' | 'about' | 'services' | 'projects' | 'contact' | 'cv' | 'privacy' | 'terms', PageMeta> = {
   home: {
     path: '/',
     title: 'Muhammad Abdullah | Full-Stack Developer, Islamabad',
@@ -93,6 +93,16 @@ export const PAGES: Record<'home' | 'about' | 'services' | 'projects' | 'contact
     title: 'Contact Muhammad Abdullah | Hire a Full-Stack Dev',
     description:
       'Email Muhammad Abdullah about freelance projects, internships or hackathon teams. Based in Islamabad, Pakistan, and open to remote work worldwide.',
+  },
+  privacy: {
+    path: '/privacy',
+    title: 'Privacy policy | Muhammad Abdullah',
+    description: 'Privacy policy for m-abdullah.me and the Learning Crafts Uploader app (YouTube Data API).',
+  },
+  terms: {
+    path: '/terms',
+    title: 'Terms of service | Muhammad Abdullah',
+    description: 'Terms of service for m-abdullah.me and the Learning Crafts Uploader app.',
   },
 };
 

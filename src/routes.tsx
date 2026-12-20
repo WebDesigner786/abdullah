@@ -18,6 +18,7 @@ import { ProjectPage } from './pages/ProjectPage';
 import { ContactPage } from './pages/ContactPage';
 import { CvPage } from './pages/CvPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { PrivacyPage, TermsPage } from './pages/LegalPage';
 import type { PageProps } from './pages/types';
 
 export interface ResolvedRoute {
@@ -44,6 +45,8 @@ export const STATIC_PATHS: string[] = [
   '/cv',
   '/services',
   '/contact',
+  '/privacy',
+  '/terms',
 ];
 
 export const resolveRoute = (pathname: string): ResolvedRoute => {
@@ -142,6 +145,20 @@ export const resolveRoute = (pathname: string): ResolvedRoute => {
             breadcrumbSchema([{ name: 'Contact', path: '/contact' }]),
           ],
         },
+      };
+    case '/privacy':
+      return {
+        path,
+        section: 'none',
+        render: () => <PrivacyPage />,
+        seo: { meta: PAGES.privacy, jsonLd: [breadcrumbSchema([{ name: 'Privacy policy', path: '/privacy' }])] },
+      };
+    case '/terms':
+      return {
+        path,
+        section: 'none',
+        render: () => <TermsPage />,
+        seo: { meta: PAGES.terms, jsonLd: [breadcrumbSchema([{ name: 'Terms of service', path: '/terms' }])] },
       };
     default:
       break;

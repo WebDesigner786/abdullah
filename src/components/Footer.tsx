@@ -138,7 +138,14 @@ export const Footer: React.FC = () => {
             © {new Date().getFullYear()} {PERSONAL_INFO.name}
           </p>
           <p className="type-mono text-xs text-[var(--text-muted)]">
-            Made in Islamabad, Pakistan
+            Made in Islamabad, Pakistan ·{' '}
+            <a href="/privacy" className="hover:text-[var(--text)]">
+              Privacy
+            </a>{' '}
+            ·{' '}
+            <a href="/terms" className="hover:text-[var(--text)]">
+              Terms
+            </a>
           </p>
         </div>
       </Container>
