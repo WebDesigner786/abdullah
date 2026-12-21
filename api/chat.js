@@ -1,7 +1,9 @@
 import {
   MINI_ABDULLAH_SYSTEM_INSTRUCTION,
+  knowledgeWithFeed,
   miniAbdullahKnowledge,
 } from './_lib/mini-abdullah-knowledge.js';
+import { getFeedIndex } from './_lib/project-feed.js';
 import { GEMINI_MODEL, getGeminiText } from './_lib/github.js';
 import { getShowcaseRepositories } from './_lib/ranking.js';
 import { buildAudienceInstruction, detectAudience } from './_lib/audience.js';
@@ -103,14 +105,23 @@ const fetchPublicRepositories = async () => {
   return cachedRepositories;
 };
 
-const generateReply = async (apiKey, messages, repositories, audience) => {
+/** Announced projects from the media site (cached by project-feed.js); [] when unavailable. */
+const fetchAnnouncedProjects = async () => {
+  try {
+    return (await getFeedIndex({ timeoutMs: 2500 })) ?? [];
+  } catch {
+    return [];
+  }
+};
+
+const generateReply = async (apiKey, messages, repositories, audience, knowledge = miniAbdullahKnowledge) => {
   const systemInstruction = [
     MINI_ABDULLAH_SYSTEM_INSTRUCTION,
     '',
     buildAudienceInstruction(audience),
     '',
-    'Verified portfolio facts:',
-    JSON.stringify(miniAbdullahKnowledge),
+    'Verified portfolio facts (projects marked fromAnnouncementFeed come from his own announcement feed; describe them only with the text given):',
+    JSON.stringify(knowledge),
     '',
     'Showcased GitHub projects, best first (liveWebsite was reachable when last checked; null means no working deployment):',
     JSON.stringify(repositories),
@@ -201,12 +212,14 @@ export default async function handler(request, response) {
     return sendJson(response, 400, { error: 'Please enter a message of up to 1,600 characters.' });
   }
 
-  let repositories = [];
-  try {
-    repositories = await fetchPublicRepositories();
-  } catch (error) {
-    console.error('Mini Abdullah could not load public GitHub repositories.', error);
-  }
+  const [repositories, announced] = await Promise.all([
+    fetchPublicRepositories().catch((error) => {
+      console.error('Mini Abdullah could not load public GitHub repositories.', error);
+      return [];
+    }),
+    fetchAnnouncedProjects(),
+  ]);
+  const knowledge = knowledgeWithFeed(announced);
 
   try {
     // First layer: pick tone, language and formality for this visitor.
@@ -215,7 +228,7 @@ export default async function handler(request, response) {
       hints,
       userTexts: messages.filter((message) => message.role === 'user').map((message) => message.parts[0].text),
     });
-    const result = await generateReply(apiKey, messages, repositories, audience);
+    const result = await generateReply(apiKey, messages, repositories, audience, knowledge);
     if (result.reply) return sendJson(response, 200, { reply: result.reply });
 
     if (result.status === 429) {

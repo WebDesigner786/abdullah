@@ -16,6 +16,7 @@ import { Section } from '../components/ui/Section';
 import { Button, ButtonLink } from '../components/ui/Button';
 import { Reveal } from '../components/ui/Reveal';
 import type { ToastVariant } from '../components/Toast';
+import { getAttribution } from '../lib/campaign';
 
 interface ContactSectionProps {
   onNotify: (message: string, variant?: ToastVariant) => void;
@@ -213,6 +214,7 @@ Sent via m-abdullah.me`,
           email: email.trim(),
           message: message.trim(),
           website: honeypot,
+          attribution: getAttribution(),
           elapsedMs: startedAtRef.current === null ? 0 : Date.now() - startedAtRef.current,
         }),
       });

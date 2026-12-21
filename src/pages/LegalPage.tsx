@@ -2,7 +2,7 @@ import React from 'react';
 import { PageHeader } from '../components/PageHeader';
 import { Container } from '../components/ui/Container';
 
-const UPDATED = '20 December 2026';
+const UPDATED = '22 December 2026';
 
 const Section: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
   <section className="mt-10">
@@ -31,7 +31,10 @@ export const PrivacyPage: React.FC = () => (
         <p>
           Page views are counted with Vercel Web Analytics, which uses no cookies and stores no personal profile. If you
           send a message through the contact form, your name, email address, message and approximate country (from your
-          connection) are emailed to me so that I can reply; they are not sold or shared. If you use the chat assistant, your question is sent to Google&rsquo;s
+          connection) are emailed to me so that I can reply; they are not sold or shared. That email also says how you found
+          the site, when known: a campaign tag in the link, the name of the site that linked here and the first page you
+          opened. These are kept in your browser&rsquo;s session storage until you close the tab, and a campaign tag is
+          also added to the page-view counts. If you use the chat assistant, your question is sent to Google&rsquo;s
           Gemini API to write the answer.
         </p>
       </Section>

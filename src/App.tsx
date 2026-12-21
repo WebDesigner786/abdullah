@@ -5,6 +5,8 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { Toast, ToastVariant } from './components/Toast';
 import { resolveRoute } from './routes';
+import type { FeedProject } from './types/projectFeed';
+import { withCampaign } from './lib/campaign';
 
 // The chat widget isn't needed for first paint; load it as a separate chunk.
 const MiniAbdullahChat = lazy(() =>
@@ -14,10 +16,12 @@ const MiniAbdullahChat = lazy(() =>
 interface AppProps {
   /** Current pathname: from window.location in the browser, from the prerenderer at build time. */
   path: string;
+  /** Validated project from the media feed, for /projects/<slug> pages without a case study. */
+  feedProject?: FeedProject | null;
 }
 
-export const App: React.FC<AppProps> = ({ path }) => {
-  const route = resolveRoute(path);
+export const App: React.FC<AppProps> = ({ path, feedProject }) => {
+  const route = resolveRoute(path, feedProject);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [toastVariant, setToastVariant] = useState<ToastVariant>('success');
   const [isToastVisible, setIsToastVisible] = useState(false);
@@ -69,8 +73,8 @@ export const App: React.FC<AppProps> = ({ path }) => {
             </Suspense>
           )}
 
-          {/* Vercel Web Analytics: cookieless page views; mounted after hydration. */}
-          {chatReady && <Analytics />}
+          {/* Vercel Web Analytics: cookieless page views; mounted after hydration. Keeps the visit's utm_source/utm_campaign. */}
+          {chatReady && <Analytics beforeSend={(event) => ({ ...event, url: withCampaign(event.url) })} />}
           {/* Vercel Speed Insights: Core Web Vitals from real visitors. */}
           {chatReady && <SpeedInsights />}
         </div>
