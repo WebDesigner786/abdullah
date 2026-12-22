@@ -30,7 +30,7 @@ export const PrivacyPage: React.FC = () => (
       <Section title="This website">
         <p>
           Page views are counted with Vercel Web Analytics, which uses no cookies and stores no personal profile. If you
-          send a message through the contact form, your name, email address, message and approximate country (from your
+          send a message through the contact form (on a page or inside the chat), your name, email address, message and approximate country (from your
           connection) are emailed to me so that I can reply; they are not sold or shared. That email also says how you found
           the site, when known: a campaign tag in the link, the name of the site that linked here and the first page you
           opened. These are kept in your browser&rsquo;s session storage until you close the tab, and a campaign tag is
