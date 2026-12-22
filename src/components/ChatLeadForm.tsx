@@ -130,7 +130,7 @@ export const ChatLeadForm: React.FC<ChatLeadFormProps> = ({ draft, openedAt, isL
       >
         {status === 'sending' ? 'Sending…' : <><Check className="h-4 w-4" aria-hidden="true" /> Send to {brother}</>}
       </button>
-      <p className="text-[11px] leading-snug text-[var(--text-faint)]">Only your name, email and this message are sent. Nothing else from the chat.</p>
+      <p className="text-[11px] leading-snug text-[var(--text-faint)]">Your name, email and message are sent, plus how you found the site and your approximate country. Nothing else from the chat.</p>
     </form>
   );
 };

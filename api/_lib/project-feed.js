@@ -14,19 +14,42 @@ const ERROR_TTL_MS = 60 * 1000;
 const MAX_BYTES = { index: 256 * 1024, project: 64 * 1024 };
 const DEFAULT_TIMEOUT_MS = 4000;
 
+const MAX_CACHE_ENTRIES = 200;
+
 const cache = new Map();
 
 /** For tests. */
 export const clearFeedCache = () => cache.clear();
+/** For tests. */
+export const feedCacheSize = () => cache.size;
 
-/** GET a JSON file; null on any failure (HTTP error, timeout, too large, not JSON). */
-export const fetchFeedJson = async (url, { maxBytes, timeoutMs = DEFAULT_TIMEOUT_MS, fetchImpl = fetch } = {}) => {
+/** Returned by fetchFeedJson when the file is gone (404/410): never serve a stale copy for it. */
+export const FEED_GONE = Symbol('feed-gone');
+
+const remember = (key, entry, now) => {
+  cache.delete(key);
+  if (cache.size >= MAX_CACHE_ENTRIES) {
+    for (const [k, v] of cache) if (v.expiresAt <= now) cache.delete(k);
+    while (cache.size >= MAX_CACHE_ENTRIES) cache.delete(cache.keys().next().value);
+  }
+  cache.set(key, entry);
+};
+
+/** GET a JSON file; null on any failure (HTTP error incl. 404, timeout, too large, not JSON). */
+export const fetchFeedJson = async (url, options = {}) => {
+  const raw = await fetchFeedJsonOrGone(url, options);
+  return raw === FEED_GONE ? null : raw;
+};
+
+/** Like fetchFeedJson, but FEED_GONE on 404/410 so a taken-down project is not served from cache. */
+const fetchFeedJsonOrGone = async (url, { maxBytes, timeoutMs = DEFAULT_TIMEOUT_MS, fetchImpl = fetch } = {}) => {
   try {
     const response = await fetchImpl(url, {
       headers: { Accept: 'application/json', 'User-Agent': 'Muhammad-Abdullah-Portfolio' },
       redirect: 'error',
       signal: AbortSignal.timeout(timeoutMs),
     });
+    if (response.status === 404 || response.status === 410) return FEED_GONE;
     if (!response.ok) return null;
     const declared = Number(response.headers?.get?.('content-length'));
     if (Number.isFinite(declared) && declared > maxBytes) return null;
@@ -43,17 +66,23 @@ const cached = async (key, load, now = Date.now()) => {
   // `now` is injectable for tests.
   const hit = cache.get(key);
   if (hit && hit.expiresAt > now) return hit.value;
-  const value = await load();
+  const loaded = await load();
+  if (loaded === FEED_GONE) {
+    // Taken down: drop any last good copy.
+    remember(key, { value: null, expiresAt: now + ERROR_TTL_MS }, now);
+    return null;
+  }
+  const value = loaded;
   if (value !== null) {
-    cache.set(key, { value, expiresAt: now + TTL_MS });
+    remember(key, { value, expiresAt: now + TTL_MS }, now);
     return value;
   }
   if (hit?.value != null) {
     // Keep serving the last good copy; retry after a short pause.
-    cache.set(key, { value: hit.value, expiresAt: now + ERROR_TTL_MS });
+    remember(key, { value: hit.value, expiresAt: now + ERROR_TTL_MS }, now);
     return hit.value;
   }
-  cache.set(key, { value: null, expiresAt: now + ERROR_TTL_MS });
+  remember(key, { value: null, expiresAt: now + ERROR_TTL_MS }, now);
   return null;
 };
 
@@ -75,8 +104,8 @@ export const getFeedIndex = (options = {}) =>
 export const getFeedProject = (slug, options = {}) => {
   if (typeof slug !== 'string' || !SLUG_PATTERN.test(slug) || slug.length > 60) return Promise.resolve(null);
   return cached(`project:${slug}`, async () => {
-    const raw = await fetchFeedJson(`${FEED_BASE_URL}/${slug}.json`, { maxBytes: MAX_BYTES.project, ...options });
-    if (raw === null) return null;
+    const raw = await fetchFeedJsonOrGone(`${FEED_BASE_URL}/${slug}.json`, { maxBytes: MAX_BYTES.project, ...options });
+    if (raw === null || raw === FEED_GONE) return raw;
     const result = validateFeedProject(raw, slug);
     if (!result.ok) {
       console.warn(`Project feed "${slug}" rejected: ${result.errors.join('; ')}`);

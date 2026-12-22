@@ -26,8 +26,9 @@ const preloadFonts = assets
 const write = (route, file, feedProject) => {
   const { html, head } = render(route, feedProject);
   const page = template
-    .replace('<!--app-head-->', [head, ...preloadFonts].join('\n    '))
-    .replace('<div id="root"><!--app-html-->', `<div id="root" data-route="${route}">${html}`);
+    // Replacer functions: a replacement string would expand $$, $&, $` and $' found in page text.
+    .replace('<!--app-head-->', () => [head, ...preloadFonts].join('\n    '))
+    .replace('<div id="root"><!--app-html-->', () => `<div id="root" data-route="${route}">${html}`);
   const target = path.join(dist, file);
   fs.mkdirSync(path.dirname(target), { recursive: true });
   fs.writeFileSync(target, page);

@@ -45,8 +45,9 @@ export default async function handler(request, response) {
     if (notFound) return sendNotFound(response);
 
     const page = shell.template
-      .replace('<!--app-head-->', head)
-      .replace('<div id="root"><!--app-html-->', `<div id="root" data-route="${route}">${html}`);
+      // Replacer functions: a replacement string would expand $$, $&, $` and $' found in feed text.
+      .replace('<!--app-head-->', () => head)
+      .replace('<div id="root"><!--app-html-->', () => `<div id="root" data-route="${route}">${html}`);
     response.statusCode = 200;
     response.setHeader('Content-Type', 'text/html; charset=utf-8');
     response.setHeader('Cache-Control', 'public, max-age=0, s-maxage=300, stale-while-revalidate=86400');

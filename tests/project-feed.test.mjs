@@ -19,6 +19,7 @@ import {
   getFeedProject,
   getFeedProjects,
   clearFeedCache,
+  feedCacheSize,
   campaignQuery,
 } from '../api/_lib/project-feed.js';
 import { mergeFeedProjects, knowledgeWithFeed, miniAbdullahKnowledge } from '../api/_lib/mini-abdullah-knowledge.js';
@@ -191,6 +192,27 @@ describe('fetch and fallbacks', () => {
     assert.equal(calls, 1);
     assert.equal((await getFeedIndex({ fetchImpl: down, now: t0 + 10 * 60 * 1000 })).length, 2); // stale copy
     assert.equal(calls, 2);
+  });
+
+  test('a project taken down (404/410) is dropped, not served from the last good copy (QA T-0342 #4)', async () => {
+    const t0 = Date.now();
+    const slug = 'ab-hogi-parhai-demo';
+    assert.ok(await getFeedProject(slug, { fetchImpl: fixtureFetch(), now: t0 }));
+    for (const status of [404, 410]) {
+      const gone = async () => new Response('gone', { status });
+      assert.equal(await getFeedProject(slug, { fetchImpl: gone, now: t0 + 10 * 60 * 1000 }), null, String(status));
+      clearFeedCache();
+      assert.ok(await getFeedProject(slug, { fetchImpl: fixtureFetch(), now: t0 }));
+    }
+    // A 503 still serves the last good copy.
+    const down = async () => new Response('down', { status: 503 });
+    assert.ok(await getFeedProject(slug, { fetchImpl: down, now: t0 + 10 * 60 * 1000 }));
+  });
+
+  test('the cache stays bounded when random slugs are requested (QA T-0342 #3)', async () => {
+    const missing = async () => new Response('Not found', { status: 404 });
+    for (let i = 0; i < 450; i++) await getFeedProject(`random-${i}`, { fetchImpl: missing, now: 1000 + i });
+    assert.ok(feedCacheSize() <= 200, `cache size ${feedCacheSize()}`);
   });
 
   test('getFeedIndex → null when the index is missing or the wrong shape', async () => {
@@ -459,6 +481,18 @@ describe('pages rendered from the feed (needs build output)', { skip: !fs.exists
       assert.match(res.body, /This page doesn’t exist/);
       assert.match(res.body, /noindex/);
     }
+
+    // `$` patterns in feed text must reach the page literally (QA T-0342 #2).
+    clearFeedCache();
+    const dollar = { ...fixture('ab-hogi-parhai-demo.json'), tagline: 'Plans from $$5 $& more $\' and $` end' };
+    globalThis.fetch = fixtureFetch({ 'ab-hogi-parhai-demo.json': dollar });
+    const money = mockResponse();
+    await projectPage({ method: 'GET', query: { slug: 'ab-hogi-parhai-demo' }, url: '/api/project-page?slug=ab-hogi-parhai-demo' }, money);
+    assert.equal(money.statusCode, 200);
+    assert.ok(money.body.includes('$$5'), 'keeps $$ literally');
+    assert.ok(!money.body.includes('<!--app-head-->'), 'no template marker spliced back in by $&');
+    assert.equal(money.body.split('<div id="root"').length, 2, 'root div appears once');
+    globalThis.fetch = fixtureFetch({ 'evil-project.json': fixture('invalid-http-link.json') });
 
     const upper = mockResponse();
     await projectPage({ method: 'GET', query: { slug: 'Ab-Hogi-Parhai-Demo', utm_source: 'x' }, url: '/api/project-page?slug=Ab-Hogi-Parhai-Demo&utm_source=x' }, upper);
