@@ -255,7 +255,7 @@ export const CV_SKILLS = [
   { label: 'AI', items: 'Gemini API (structured output, Vision OCR), RAG pipelines, LLM integration, Fastn.ai' },
   {
     label: 'Tooling',
-    items: 'Git/GitHub, GitHub Actions, Vercel, Netlify, Slack API, DNS (Namecheap, Zoho), Vitest, Claude Code, Cursor',
+    items: 'Git/GitHub, GitHub Actions, Vercel, Netlify, Slack API, DNS (Namecheap, Zoho), Vitest',
   },
 ];
 
