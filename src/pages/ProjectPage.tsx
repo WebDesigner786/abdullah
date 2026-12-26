@@ -90,7 +90,7 @@ export const ProjectPage: React.FC<{ project: ProjectCaseStudy }> = ({ project }
           <Block title="The problem">
             <p>{project.problem}</p>
           </Block>
-          <Block title="What I built">
+          <Block title={project.status === 'Demo' ? 'What is in it' : 'What I built'}>
             <Bullets items={project.built} />
           </Block>
           <Block title="Key decisions">

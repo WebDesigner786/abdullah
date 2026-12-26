@@ -15,7 +15,7 @@ export interface ProjectCaseStudy {
   seoTitle: string;
   date: string; // ISO yyyy-mm
   dateLabel: string;
-  status: 'Live' | 'In active development' | 'Hackathon MVP' | 'Course project';
+  status: 'Live' | 'In active development' | 'Hackathon MVP' | 'Course project' | 'Demo';
   role: string;
   team?: string;
   liveUrl?: string;
@@ -166,6 +166,109 @@ export const PROJECTS: ProjectCaseStudy[] = [
       'Built for NUST students first, with sample course material so it can be tried without uploading anything.',
     ],
     featured: true,
+  },
+  {
+    slug: 'wrong-customer-test',
+    name: 'The Wrong-Customer Test',
+    tagline: 'Can one of your customers open another customer’s data? A small demo with 12 planted leaks, a fix for each, and what two free tools reported.',
+    seoTitle: 'The Wrong-Customer Test: Demo',
+    metaDescription:
+      'Demo project: a small app with 12 planted data leaks between customers, a fix for each, and what two free checking tools reported.',
+    date: '2026-12',
+    dateLabel: 'Dec 2026',
+    status: 'Demo',
+    role: 'My demo project; Claude Code (an AI coding tool) wrote the code',
+    repoUrl: 'https://github.com/WebDesigner786/wrong-customer-test',
+    image: '/images/projects/wrong-customer-test-demo.svg',
+    imageAlt: 'Title card: The Wrong-Customer Test, 12 planted data leaks between customers and a fix for each',
+    category: 'Database security · Demo',
+    stack: ['TypeScript', 'PostgreSQL (in memory)', 'Row-level security', 'Vitest', 'splinter', 'Semgrep Community Edition'],
+    problem:
+      'If many client companies share your database, a big client will ask whether one of your customers can open another customer’s data.',
+    built: [
+      'The demo is a made-up repair-shop app shared by two made-up companies.',
+      'It has 12 real leaks: in each, someone at company A truly reads or changes company B’s data. There is a fix for each.',
+      'It has 12 look-alikes: code that looks dangerous and is safe, to count false alarms.',
+    ],
+    decisions: [
+      'Two free tools were tried with default settings: splinter (Supabase) and Semgrep Community Edition (for Semgrep: three rule packs chosen for this demo, without an account).',
+      'The method file that defines caught, missed and false alarm was committed before the first tool run.',
+    ],
+    outcome: [
+      'splinter caught 5 of the 11 leaks in its reach (it cannot see server code). Two of its six misses, L02 and L09, are kinds of rule it skips by design.',
+      'It flagged 2 safe look-alikes: one note and one warning, both factually true but intended here.',
+      'Semgrep reported nothing on the app. It has no SQL parser, so only 1 leak was in its reach, and its Next.js rule pack came back empty without an account. This says little about Semgrep.',
+      'What showed all 12 here: tests that sign in as one company and try to reach the other. They were written by the same author who planted the leaks, so this is no contest between tests and tools.',
+      'This is a small demo, not a benchmark, and not a certified penetration test. Supabase itself is only imitated.',
+      'Not client work. The code was written by Claude Code, an AI coding tool.',
+    ],
+  },
+  {
+    slug: 'color-book-pipeline',
+    name: 'Personalised Colouring Book Pipeline',
+    tagline: 'A demo that turns a paid shop order into print-ready colouring book PDFs. Lulu and Shopify are simulated.',
+    seoTitle: 'Colouring Book Order Pipeline: Demo',
+    metaDescription:
+      'Demo project: a paid shop order becomes a print-ready personalised colouring book in PDF. Lulu and Shopify are simulated.',
+    date: '2026-12',
+    dateLabel: 'Dec 2026',
+    status: 'Demo',
+    role: 'My demo project; Claude Code (an AI coding tool) wrote the code',
+    repoUrl: 'https://github.com/WebDesigner786/color-book-pipeline',
+    image: '/images/projects/colouring-book-pipeline-demo.webp',
+    imageAlt: 'Sample covers and pages made by the demo: personalised colouring books for two made-up names',
+    category: 'E-commerce · Print automation',
+    stack: ['TypeScript', 'Node.js', 'SQLite', 'pdf-lib'],
+    problem:
+      'A shop sells a personalised colouring book. When an order is paid, someone has to make the pages, send them to the printer and mark the order as shipped.',
+    built: [
+      'Order intake that checks Shopify’s signature and reads the child’s name, hair, glasses, outfit and dedication.',
+      'A 52 page interior and a cover in print-ready PDF, with story pages drawn in code.',
+      'Sending to a pretend Lulu printing service, saving the tracking number and marking the order as shipped in a pretend shop.',
+    ],
+    decisions: [
+      'One book per order line: a unique key in the database, so repeated or out-of-order webhooks do not make a second book.',
+      'Retries with growing gaps, a dead state after 6 tries and an alert written to a file.',
+      'Names the book cannot print are refused with the reason.',
+    ],
+    outcome: [
+      'A demo, not client work. The code was written by Claude Code, an AI coding tool.',
+      'Nothing was ever sent to Lulu or Shopify: both are simulated on the computer that runs it. No printed proof was ordered.',
+      'The shop page where a customer picks the avatar is not built.',
+    ],
+  },
+  {
+    slug: 'wp-one-layout',
+    name: 'Thornlake',
+    tagline: 'A WordPress demo theme with one master layout for every page type.',
+    seoTitle: 'Thornlake: WordPress Demo Theme',
+    metaDescription:
+      'Demo project: a WordPress theme for an invented outdoor contractor, with one layout for every page type and a quote form without a plugin.',
+    date: '2026-12',
+    dateLabel: 'Dec 2026',
+    status: 'Demo',
+    role: 'My demo project; Claude Code (an AI coding tool) wrote the code',
+    repoUrl: 'https://github.com/WebDesigner786/wp-one-layout',
+    image: '/images/projects/thornlake-wordpress-demo-theme.webp',
+    imageAlt: 'Home page of the Thornlake demo theme for an invented outdoor contractor',
+    category: 'WordPress · Theme',
+    stack: ['WordPress', 'PHP', 'CSS', 'WordPress Playground'],
+    problem:
+      'Small business sites often grow by copying pages. Later, every page has its own header spacing, its own buttons and its own version of the contact block.',
+    built: [
+      'One layout and reusable parts for home, service, town, case study, blog post, contact, list and 404 pages.',
+      'Adding a town is one form in the admin, not a copied page.',
+      'A quote form without a plugin, with server-side validation and a request limit.',
+    ],
+    decisions: [
+      'No JavaScript or jQuery on the front end, and no external fonts or CDNs.',
+      'A 301 redirect map for old addresses that passes the query string on unchanged.',
+    ],
+    outcome: [
+      'A demo, not client work: the business, its towns, projects and contact details are invented.',
+      'The code was written by Claude Code, an AI coding tool.',
+      'Run in WordPress Playground only; never installed on a real host.',
+    ],
   },
   {
     slug: 'findost-ai',

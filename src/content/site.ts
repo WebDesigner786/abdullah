@@ -260,7 +260,7 @@ export const CV_SKILLS = [
 ];
 
 export const CV_SUMMARY =
-  'Computer science undergraduate at NUST SEECS who has been building for the web since 7th grade. Ships full-stack and AI products end to end, from database design to deployment: an AI study workspace with retrieval-augmented generation, a webhook incident platform and a hackathon fintech MVP (all live), and a credit-recovery desk in development. Works mainly in TypeScript, React, Next.js, Supabase and the Gemini API.';
+  'Computer science undergraduate at NUST SEECS who has been building for the web since 7th grade. Ships full-stack and AI products end to end, from database design to deployment: an AI study workspace with retrieval-augmented generation (in development), a webhook incident platform and a hackathon fintech MVP (both live), and a credit-recovery desk in development. Works mainly in TypeScript, React, Next.js, Supabase and the Gemini API.';
 
 /** Freelance marketplaces, shown as "Hire me on" links (contact page, footer, CV). */
 export const FREELANCE_PROFILES = [

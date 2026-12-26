@@ -30,6 +30,9 @@ export const REPOSITORY_DISPLAY_NAMES: Record<string, string> = {
   'social-autopilot': 'Social Autopilot',
   NUST_SEECS_HMS: 'NUST SEECS HMS',
   thesisCraft: 'ThesisCraft',
+  'wrong-customer-test': 'The Wrong-Customer Test',
+  'color-book-pipeline': 'Colouring Book Pipeline',
+  'wp-one-layout': 'Thornlake',
 };
 
 const UPPERCASE_WORDS = new Set(['ai', 'api', 'nust', 'seecs', 'hms', 'ict', 'ui', 'ux', 'saas', 'css', 'html']);

@@ -38,9 +38,14 @@ const cards = [
   // Projects with their own ogImage ship a hand-made card.
   ...PROJECTS.filter((p) => !p.ogImage).map((p) => ({
     key: `project-${p.slug}`,
-    eyebrow: p.status === 'In active development' ? 'Case study · In development' : `Case study · ${p.category.split(" · ")[0]}`,
+    eyebrow:
+      p.status === 'In active development'
+        ? 'Case study · In development'
+        : `Case study · ${p.status === 'Demo' ? 'Demo' : p.category.split(' · ')[0]}`,
     title: `${p.name}<em>.</em>`,
     line: p.tagline,
+    // A long name wraps to three lines and would push the text into the footer.
+    long: p.name.length > 28,
     shot: asset(p.image.replace(/\.webp$/, '-800w.webp')),
   })),
 ];
@@ -54,7 +59,7 @@ const html = (card) => `<!doctype html><html><head><meta charset="utf-8"><style>
 .glow{position:absolute;inset:0;background:radial-gradient(620px 420px at 88% 18%,rgba(79,214,154,.15),transparent 70%)}
 .text{position:absolute;left:80px;top:88px;width:${card.shot ? 560 : 900}px}
 .eyebrow{font-family:'Geist Mono Card';font-size:21px;letter-spacing:3px;text-transform:uppercase;color:#4FD69A}
-h1{font-family:'Instrument Serif Card';font-weight:400;font-size:${card.shot ? 96 : 92}px;line-height:1.02;margin:26px 0 0;letter-spacing:-.5px}
+h1{font-family:'Instrument Serif Card';font-weight:400;font-size:${card.long ? 76 : card.shot ? 96 : 92}px;line-height:1.02;margin:26px 0 0;letter-spacing:-.5px}
 h1 em{color:#4FD69A}
 p{font-size:27px;line-height:1.4;color:#9FADA6;margin:26px 0 0}
 .foot{position:absolute;left:80px;right:80px;bottom:58px;display:flex;justify-content:space-between;align-items:center;font-family:'Geist Mono Card';font-size:22px}

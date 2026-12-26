@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif">
+  <rect width="1200" height="750" fill="#FFFFFF"/>
+  <rect width="1200" height="16" fill="#059669"/>
+  <text x="80" y="200" font-size="72" font-weight="700" fill="#0F172A">The Wrong-Customer Test</text>
+  <text x="80" y="330" font-size="42" font-weight="700" fill="#0F172A">Can one of your customers open</text>
+  <text x="80" y="386" font-size="42" font-weight="700" fill="#0F172A">another customer&#8217;s data?</text>
+  <text x="80" y="500" font-size="34" fill="#334155">A small demo app with 12 planted leaks</text>
+  <text x="80" y="548" font-size="34" fill="#334155">and a fix for each.</text>
+  <text x="80" y="660" font-size="28" fill="#047857">Demo  |  Not a certified penetration test</text>
+</svg>
