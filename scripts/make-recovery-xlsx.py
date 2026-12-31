@@ -37,10 +37,10 @@ for r in range(2, LAST + 1):
         for col, value in enumerate([shop, area, man, f"=TODAY()-{days}", bill, got], 1):
             ws.cell(r, col, value)
     ws.cell(r, 7, f'=IF(E{r}="","",E{r}-F{r})')
-    ws.cell(r, 8, f'=IF(OR(D{r}="",E{r}="",G{r}<=0),"",MAX(0,TODAY()-D{r}))')
+    ws.cell(r, 8, f'=IF(OR(D{r}="",E{r}="",G{r}<=0),-1,MAX(0,TODAY()-D{r}))')  # -1 is hidden: paid and empty rows sort last
     ws.cell(r, 9, f'=IF(E{r}="","",IF(G{r}<=0,"Clear",IF(D{r}="","No date",IF(H{r}<=7,"0-7 days",IF(H{r}<=15,"8-15 days",IF(H{r}<=30,"16-30 days","30+ days"))))))')
     ws.cell(r, 4).number_format = "dd-mmm-yyyy"
-    ws.cell(r, 8).number_format = "0"
+    ws.cell(r, 8).number_format = "0;;0"
     for col in (5, 6, 7):
         ws.cell(r, col).number_format = "#,##0"
     for col in range(1, 11):

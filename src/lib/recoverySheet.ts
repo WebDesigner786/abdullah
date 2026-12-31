@@ -41,26 +41,37 @@ export const ageInDays = (billDate: string, today: string): number | null => {
 export const bucketOf = (age: number | null): Bucket =>
   age === null ? 'no date' : age <= 7 ? '0-7' : age <= 15 ? '8-15' : age <= 30 ? '16-30' : '30+';
 
-/** "Rs 12,500/-" -> 12500. Null when it is not one clear positive amount. */
+/**
+ * "Rs 12,500/-" and "1,20,000" are read. Null when it is not one clear positive
+ * amount: "12.500" or "1,5" could mean two things, so they are refused.
+ */
 export const parseAmount = (text: string): number | null => {
-  const clean = text.replace(/^\s*(?:rs\.?|pkr)\s*/i, '').replace(/\/-\s*$/, '').replace(/[,\s]/g, '');
-  if (!/^\d+(\.\d+)?$/.test(clean)) return null;
-  const n = Math.round(Number(clean));
+  const clean = text.replace(/^\s*(?:rs\.?|pkr)\s*/i, '').replace(/\/-\s*$/, '').replace(/\s/g, '');
+  if (!/^(\d+|\d{1,3}(,\d{2,3})*,\d{3})(\.\d{1,2})?$/.test(clean)) return null;
+  const n = Math.round(Number(clean.replace(/,/g, '')));
   return n > 0 && n <= 1_000_000_000 ? n : null;
 };
 
-/** Accepts 2027-01-05, 5/1/2027, 05-01-27 (day first, as written in Pakistan). '' when unreadable. */
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+
+/** Accepts 2027-01-05, 5/1/2027, 05-01-27 (day first, as written in Pakistan) and 05-Jan-2027. '' when unreadable. */
 export const parseDate = (text: string): string => {
   const t = text.trim();
   if (toUtc(t) !== null) return t;
-  const m = /^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4}|\d{2})$/.exec(t);
+  const named = t.replace(/^(\d{1,2})[\s/.-]([a-z]{3})[a-z]*[\s/.-](\d{4}|\d{2})$/i, (all, d, name, y) => {
+    const month = MONTHS.indexOf(name.toLowerCase()) + 1;
+    return month ? `${d}/${month}/${y}` : all;
+  });
+  const m = /^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4}|\d{2})$/.exec(named);
   if (!m) return '';
   const iso = `${m[3].length === 2 ? `20${m[3]}` : m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
   return toUtc(iso) === null ? '' : iso;
 };
 
 /**
- * Rows copied from Excel (tab separated): shop, salesman, amount, bill date.
+ * Rows copied from Excel (tab separated): shop, salesman, amount, bill date, or
+ * the first columns of our own Excel file (shop, area, salesman, bill date, bill,
+ * received, balance).
  * A line without a shop or a clear amount is counted as skipped, never guessed.
  */
 export const parsePaste = (text: string): { rows: SheetRow[]; skipped: number; badDates: number } => {
@@ -71,7 +82,8 @@ export const parsePaste = (text: string): { rows: SheetRow[]; skipped: number; b
     .split(/\r?\n/)
     .filter((line) => line.trim() !== '')
     .forEach((line, index) => {
-      const [shop = '', salesman = '', amountText = '', dateText = ''] = line.split('\t').map((cell) => cell.trim());
+      const cells = line.split('\t').map((cell) => cell.trim());
+      const [shop = '', salesman = '', amountText = '', dateText = ''] = cells.length >= 7 ? [cells[0], cells[2], cells[6], cells[3]] : cells;
       const amount = parseAmount(amountText);
       if (index === 0 && amount === null && /amount|raqam|baqaya|balance/i.test(amountText)) return; // heading line
       if (!shop || amount === null) {

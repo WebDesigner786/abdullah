@@ -40,7 +40,7 @@ const MESSAGES = [
   },
   {
     when: '7 din baad',
-    text: 'Assalam-o-Alaikum. Aap ka [raqam] baqaya hai, bill [tareekh] ka hai. Agar payment kar chuke hain to receipt bhej dein, warna bata dein kis din salesman bhej dein. Shukriya.',
+    text: 'Assalam-o-Alaikum. Aap ka [raqam] baqaya hai, bill [tareekh] ka hai. Agar payment kar chuke hain to receipt bhej dein, warna bata dein ke salesman kis din aaye. Shukriya.',
   },
   {
     when: '15 din baad',
@@ -55,6 +55,9 @@ export const RecoverySheetPage: React.FC<PageProps> = ({ onNotify }) => {
   const [isExample, setIsExample] = React.useState(true);
   const [draft, setDraft] = React.useState({ shop: '', salesman: '', amount: '', billDate: '' });
   const [paste, setPaste] = React.useState('');
+  /** The list before the last removal, so one wrong tap can be undone. */
+  const [undo, setUndo] = React.useState<SheetRow[] | null>(null);
+  const undoRef = React.useRef<HTMLButtonElement>(null);
   const [error, setError] = React.useState<string | null>(null);
   const shopRef = React.useRef<HTMLInputElement>(null);
 
@@ -89,6 +92,7 @@ export const RecoverySheetPage: React.FC<PageProps> = ({ onNotify }) => {
       return false;
     }
     setError(null);
+    setUndo(null);
     save([...own, ...added]);
     return true;
   };
@@ -123,11 +127,15 @@ export const RecoverySheetPage: React.FC<PageProps> = ({ onNotify }) => {
     }
   };
 
-  const clearAll = () => {
-    save([]);
+  const removeTo = (next: SheetRow[]) => {
+    setUndo(rows);
     setError(null);
-    shopRef.current?.focus();
+    save(next);
   };
+  // Focus goes to Undo, never to the next shop's Remove button.
+  React.useEffect(() => {
+    if (undo) undoRef.current?.focus();
+  }, [undo]);
 
   const downloadCsv = () => {
     if (!today) return;
@@ -156,7 +164,7 @@ export const RecoverySheetPage: React.FC<PageProps> = ({ onNotify }) => {
           }
           intro={
             <>
-              <p>
+              <p lang="ur-Latn">
                 Kis dukan ka kitna udhaar hai, kitne din purana hai, aur aaj kaun sa salesman kahan jaye. List banayein, print karein,
                 salesman ko dein.
               </p>
@@ -214,7 +222,7 @@ export const RecoverySheetPage: React.FC<PageProps> = ({ onNotify }) => {
             <details className="mt-4">
               <summary className="cursor-pointer py-2 text-sm text-[var(--accent)]">Paste a list from Excel</summary>
               <label className="mt-2 block text-sm text-[var(--text-muted)]">
-                Four columns, in this order: shop, salesman, amount, bill date (day/month/year).
+                Four columns, in this order: shop, salesman, amount, bill date (day/month/year). Rows from our Excel file also work: copy from Shop to Baqaya.
                 <textarea rows={4} className={`${field} type-mono mt-1`} value={paste} onChange={(e) => setPaste(e.target.value)} />
               </label>
               <Button variant="secondary" className="mt-2" onClick={addPasted}>
@@ -224,6 +232,23 @@ export const RecoverySheetPage: React.FC<PageProps> = ({ onNotify }) => {
             <p role="alert" className="mt-3 min-h-[1.5rem] text-sm text-[var(--text)]">
               {error}
             </p>
+            {undo && (
+              <p className="mt-2 flex flex-wrap items-center gap-3 text-sm text-[var(--text-muted)]">
+                <span role="status">{undo.length - rows.length} removed.</span>
+                <Button
+                  ref={undoRef}
+                  size="md"
+                  variant="secondary"
+                  onClick={() => {
+                    save(undo);
+                    setUndo(null);
+                    shopRef.current?.focus();
+                  }}
+                >
+                  Undo / Wapas layein
+                </Button>
+              </p>
+            )}
           </div>
 
           {today && (
@@ -286,7 +311,7 @@ export const RecoverySheetPage: React.FC<PageProps> = ({ onNotify }) => {
                                 <button
                                   type="button"
                                   aria-label={`Remove ${row.shop}`}
-                                  onClick={() => save(rows.filter((r) => r !== row))}
+                                  onClick={() => removeTo(rows.filter((r) => r !== row))}
                                   className="inline-flex h-11 w-11 items-center justify-center rounded-md text-[var(--text-muted)] hover:text-[var(--text)]"
                                 >
                                   <Trash2 className="h-4 w-4" aria-hidden="true" />
@@ -312,7 +337,7 @@ export const RecoverySheetPage: React.FC<PageProps> = ({ onNotify }) => {
                     <span>Download for Excel (CSV)</span>
                   </Button>
                   {!isExample && (
-                    <Button variant="ghost" onClick={clearAll}>
+                    <Button variant="ghost" onClick={() => removeTo([])}>
                       Clear the whole list
                     </Button>
                   )}
@@ -325,11 +350,11 @@ export const RecoverySheetPage: React.FC<PageProps> = ({ onNotify }) => {
         <div className="no-print mt-20 space-y-16">
           <section aria-labelledby="use-h">
             <H2 id="use-h">Rozana istemal ka tareeqa</H2>
-            <ol className="mt-5 max-w-[70ch] list-decimal space-y-3 pl-5 text-[var(--text-muted)]">
+            <ol lang="ur-Latn" className="mt-5 max-w-[70ch] list-decimal space-y-3 pl-5 text-[var(--text-muted)]">
               <li>Subah list print karein: pehla page aap ka summary, phir har salesman ka alag page, sab se purana baqaya upar.</li>
               <li>Salesman har dukan par “Received” mein wasool ki hui raqam likhe. Paise na milein to agli tareekh likhe.</li>
               <li>Shaam ko cash ko sheet se milayein, phir list update karein: jo dukan clear ho gayi, usay hata dein.</li>
-              <li>30 din se purane baqaye par “!” lagta hai. Us dukan ko agla maal dene se pehle khud baat karein.</li>
+              <li>30 din se purane baqaye par “!” lagta hai. Agla maal dene se pehle us dukan se khud baat karein.</li>
             </ol>
           </section>
 
@@ -348,7 +373,7 @@ export const RecoverySheetPage: React.FC<PageProps> = ({ onNotify }) => {
               {MESSAGES.map((message) => (
                 <li key={message.when} className="rounded-md border border-[var(--border)] bg-[var(--surface-1)] p-5">
                   <h3 className="font-medium text-[var(--text)]">{message.when}</h3>
-                  <p className="mt-2 select-all text-[var(--text-muted)]">{message.text}</p>
+                  <p lang="ur-Latn" className="mt-2 select-all text-[var(--text-muted)]">{message.text}</p>
                 </li>
               ))}
             </ul>

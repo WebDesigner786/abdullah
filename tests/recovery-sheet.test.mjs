@@ -23,11 +23,21 @@ test('today is the local calendar date, also just after midnight', () => {
 
 test('amounts: common ways of writing rupees, and nothing guessed', () => {
   assert.deepEqual(['12,500', 'Rs 12,500/-', 'PKR 900', '1,20,000', '99.6'].map(parseAmount), [12500, 12500, 900, 120000, 100]);
-  assert.deepEqual(['', '0', '-500', 'abc', '12 days', '1e5', '1.2.3', '9999999999'].map(parseAmount), Array(8).fill(null));
+  assert.deepEqual(['', '0', '-500', 'abc', '12 days', '1e5', '1.2.3', '9999999999', '12.500', '1,5', '1,2,3'].map(parseAmount), Array(11).fill(null));
 });
 
 test('dates are day first', () => {
   assert.deepEqual(['5/1/2027', '05-01-27', '2027-01-05', '31/2/2027', 'kal'].map(parseDate), ['2027-01-05', '2027-01-05', '2027-01-05', '', '']);
+});
+
+test('dates with a month name, as our Excel file shows them', () => {
+  assert.deepEqual(['01-Jan-2027', '5-Jan-27', '5 January 2027', '31-Feb-2027', '5-Foo-2027'].map(parseDate), ['2027-01-01', '2027-01-05', '2027-01-05', '', '']);
+});
+
+test('rows copied from our own Excel file use its balance column', () => {
+  const r = parsePaste('Shop / Dukan\tArea / Route\tSalesman\tBill date\tBill amount\tReceived\tBaqaya\tDays\tAge\nAli Store\tRoute 1\tAhmed\t01-Jan-2027\t20,000\t1,500\t18,500\t9\t8-15 days\nPaid\tRoute 1\tAhmed\t01-Jan-2027\t500\t500\t0\t\tClear');
+  assert.deepEqual(r.rows, [{ shop: 'Ali Store', salesman: 'Ahmed', amount: 18500, billDate: '2027-01-01' }]);
+  assert.equal(r.skipped, 1);
 });
 
 test('pasted rows: heading ignored, bad lines counted, unreadable dates reported', () => {
