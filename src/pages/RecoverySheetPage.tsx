@@ -134,7 +134,7 @@ export const RecoverySheetPage: React.FC<PageProps> = ({ onNotify }) => {
   };
   // Focus goes to Undo, never to the next shop's Remove button.
   React.useEffect(() => {
-    if (undo) undoRef.current?.focus();
+    if (undo) undoRef.current?.focus({ preventScroll: true });
   }, [undo]);
 
   const downloadCsv = () => {
@@ -233,7 +233,7 @@ export const RecoverySheetPage: React.FC<PageProps> = ({ onNotify }) => {
               {error}
             </p>
             {undo && (
-              <p className="mt-2 flex flex-wrap items-center gap-3 text-sm text-[var(--text-muted)]">
+              <p className="fixed bottom-4 left-4 z-40 flex items-center gap-3 rounded-md border border-[var(--border-strong)] bg-[var(--surface-2)] p-2 pl-4 text-sm text-[var(--text)]">
                 <span role="status">{undo.length - rows.length} removed.</span>
                 <Button
                   ref={undoRef}
@@ -242,7 +242,7 @@ export const RecoverySheetPage: React.FC<PageProps> = ({ onNotify }) => {
                   onClick={() => {
                     save(undo);
                     setUndo(null);
-                    shopRef.current?.focus();
+                    shopRef.current?.focus({ preventScroll: true });
                   }}
                 >
                   Undo / Wapas layein

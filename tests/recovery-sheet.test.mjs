@@ -40,6 +40,12 @@ test('rows copied from our own Excel file use its balance column', () => {
   assert.equal(r.skipped, 1);
 });
 
+test('a wide line from another file is skipped, not guessed', () => {
+  const r = parsePaste('X1\tAli Store\tAhmed\t01-Jan-2027\t20,000\tcash\t12\tok\nBeta\tR\tBilal\t01-Jan-2027\t700\t\t700');
+  assert.deepEqual(r.rows, [{ shop: 'Beta', salesman: 'Bilal', amount: 700, billDate: '2027-01-01' }]);
+  assert.equal(r.skipped, 1);
+});
+
 test('pasted rows: heading ignored, bad lines counted, unreadable dates reported', () => {
   const r = parsePaste('Shop\tSalesman\tAmount\tDate\r\nAli Store\tAhmed\t1,500\t1/1/2027\nNo amount\tAhmed\t\t\n\nBeta\t\t200\tsoon\n');
   assert.deepEqual(r.rows, [

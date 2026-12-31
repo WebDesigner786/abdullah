@@ -68,6 +68,13 @@ export const parseDate = (text: string): string => {
   return toUtc(iso) === null ? '' : iso;
 };
 
+/** True when bill - received = balance, so the line really comes from our Excel file. */
+const isOwnExcelRow = (cells: string[]) => {
+  const bill = parseAmount(cells[4]);
+  const received = /^0?$/.test(cells[5]) ? 0 : parseAmount(cells[5]);
+  return bill !== null && received !== null && parseAmount(cells[6]) === bill - received;
+};
+
 /**
  * Rows copied from Excel (tab separated): shop, salesman, amount, bill date, or
  * the first columns of our own Excel file (shop, area, salesman, bill date, bill,
@@ -86,7 +93,8 @@ export const parsePaste = (text: string): { rows: SheetRow[]; skipped: number; b
       const [shop = '', salesman = '', amountText = '', dateText = ''] = cells.length >= 7 ? [cells[0], cells[2], cells[6], cells[3]] : cells;
       const amount = parseAmount(amountText);
       if (index === 0 && amount === null && /amount|raqam|baqaya|balance/i.test(amountText)) return; // heading line
-      if (!shop || amount === null) {
+      // A wide line from some other file: its columns are unknown, so it is not read.
+      if (!shop || amount === null || (cells.length >= 7 && !isOwnExcelRow(cells))) {
         skipped += 1;
         return;
       }
