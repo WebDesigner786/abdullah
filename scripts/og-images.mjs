@@ -35,6 +35,7 @@ const cards = [
   { key: 'projects', eyebrow: 'Projects', title: 'Things I’ve <em>actually</em> built.', line: 'SaaS, AI and full-stack case studies, and where each one stands.' },
   { key: 'contact', eyebrow: 'Contact', title: 'Got an idea? <em>Let’s talk.</em>', line: 'Freelance projects, internships and hackathon teams.' },
   { key: 'cv', eyebrow: 'Curriculum vitae', title: 'Muhammad Abdullah <em>CV</em>', line: 'BS Computer Science, NUST SEECS · Full-stack &amp; AI products.' },
+  { key: 'recovery-sheet', eyebrow: 'Free tool', title: 'Distributor <em>recovery sheet.</em>', line: 'Kis dukan ka kitna udhaar, aur kab se. Print karein ya Excel mein chalayein.' },
   // Projects with their own ogImage ship a hand-made card.
   ...PROJECTS.filter((p) => !p.ogImage).map((p) => ({
     key: `project-${p.slug}`,

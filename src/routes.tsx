@@ -19,6 +19,7 @@ import { ProjectPage } from './pages/ProjectPage';
 import { FeedProjectPage } from './pages/FeedProjectPage';
 import { ContactPage } from './pages/ContactPage';
 import { CvPage } from './pages/CvPage';
+import { RecoverySheetPage } from './pages/RecoverySheetPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { PrivacyPage, TermsPage } from './pages/LegalPage';
 import type { PageProps } from './pages/types';
@@ -48,6 +49,7 @@ export const STATIC_PATHS: string[] = [
   '/cv',
   '/services',
   '/contact',
+  '/recovery-sheet',
   '/privacy',
   '/terms',
 ];
@@ -168,6 +170,29 @@ export const resolveRoute = (pathname: string, feedProject?: FeedProject | null)
           jsonLd: [
             { '@type': 'ContactPage', name: PAGES.contact.title, url: 'https://www.m-abdullah.me/contact' },
             breadcrumbSchema([{ name: 'Contact', path: '/contact' }]),
+          ],
+        },
+      };
+    case '/recovery-sheet':
+      return {
+        path,
+        section: 'none',
+        render: (props) => <RecoverySheetPage {...props} />,
+        seo: {
+          meta: PAGES.recoverySheet,
+          jsonLd: [
+            {
+              '@type': 'WebApplication',
+              name: 'Distributor recovery sheet',
+              url: 'https://www.m-abdullah.me/recovery-sheet',
+              description: PAGES.recoverySheet.description,
+              applicationCategory: 'BusinessApplication',
+              operatingSystem: 'Any (web browser)',
+              isAccessibleForFree: true,
+              offers: { '@type': 'Offer', price: '0', priceCurrency: 'PKR' },
+              author: personSchema(),
+            },
+            breadcrumbSchema([{ name: 'Recovery sheet', path: '/recovery-sheet' }]),
           ],
         },
       };

@@ -16,7 +16,7 @@ export const buildLlmsTxt = ({ FEED_PROJECTS = [], PROJECTS, SERVICES, FAQS, PAG
     '',
     '## Pages',
     '',
-    ...['about', 'projects', 'services', 'cv', 'contact'].map((key) => `- [${PAGES[key].title}](${url(PAGES[key].path)}): ${PAGES[key].description}`),
+    ...['about', 'projects', 'services', 'cv', 'contact', 'recoverySheet'].map((key) => `- [${PAGES[key].title}](${url(PAGES[key].path)}): ${PAGES[key].description}`),
     '',
     '## Projects (case studies)',
     '',

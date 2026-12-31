@@ -52,7 +52,14 @@ export interface PageMeta {
   ogImage?: string;
 }
 
-export const PAGES: Record<'home' | 'about' | 'services' | 'projects' | 'contact' | 'cv' | 'privacy' | 'terms', PageMeta> = {
+export const PAGES: Record<'home' | 'about' | 'services' | 'projects' | 'contact' | 'cv' | 'recoverySheet' | 'privacy' | 'terms', PageMeta> = {
+  recoverySheet: {
+    path: '/recovery-sheet',
+    ogImage: '/images/og/recovery-sheet.jpg',
+    title: 'Free Recovery Sheet for Distributors (Excel) | Udhaar List',
+    description:
+      'Free daily recovery sheet for distributors in Pakistan: udhaar by shop, by age and by salesman. Make it online and print it, or download the Excel file.',
+  },
   home: {
     path: '/',
     title: 'Muhammad Abdullah | Full-Stack Developer, Islamabad',

@@ -629,7 +629,7 @@ body::before {
 }
 
 /* ---------- Print (mainly /cv): black on white, no chrome, tight spacing ---------- */
-.print-only { display: none; }
+.print-only, .print-cell { display: none; }
 
 @media print {
   @page { size: A4; margin: 14mm 14mm 16mm; }
@@ -650,6 +650,13 @@ body::before {
   html, body { background: #fff !important; color: #111 !important; font-size: 9.75pt; }
   body::before, .no-print, .skip-link { display: none !important; }
   .print-only { display: block; }
+  .print-cell { display: table-cell; border-left: 1px solid #bdbdbd; min-width: 30mm; }
+  .recovery-sheet { padding-bottom: 0 !important; }
+  .recovery-sheet tr { break-inside: avoid; height: 9mm; }
+  /* Owner's summary first, then one page per salesman, so each gets only his own list. */
+  .recovery-group { break-before: page; margin-top: 0 !important; }
+  .recovery-group table { table-layout: fixed; }
+  .recovery-group h3 { break-after: avoid; }
 
   /* Reveal animations may not have run: show everything as-is. */
   * { animation: none !important; transition: none !important; opacity: 1 !important; box-shadow: none !important; text-shadow: none !important; }

@@ -121,6 +121,11 @@ export const Footer: React.FC = () => {
               </li>
             ))}
             <li>
+              <a href="/recovery-sheet" className="text-sm text-[var(--accent)] hover:text-[var(--accent-strong)]">
+                Free recovery sheet
+              </a>
+            </li>
+            <li>
               <a href="/cv" className="text-sm text-[var(--accent)] hover:text-[var(--accent-strong)]">
                 CV
               </a>

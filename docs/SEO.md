@@ -68,6 +68,7 @@ Last updated: 6 Dec 2026.
 | `/projects/nust-concordia` | NUST Concordia food ordering | NUST cafe app, campus ordering app |
 | `/projects/thesiscraft-os` | SRS SDS generator | FYP proposal generator, final year project documentation tool |
 | `/projects/neon-gravity-dash` | gravity flip browser game | HTML5 canvas endless runner |
+| `/recovery-sheet` | recovery sheet for distributors | salesman recovery sheet Excel, udhaar list, outstanding aging sheet Pakistan |
 | `/contact` | contact Muhammad Abdullah | hire web developer Islamabad |
 
 **Rules:**

@@ -2,7 +2,7 @@ import React from 'react';
 import { PageHeader } from '../components/PageHeader';
 import { Container } from '../components/ui/Container';
 
-const UPDATED = '22 December 2026';
+const UPDATED = '31 December 2026';
 
 const Section: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
   <section className="mt-10">
@@ -36,6 +36,10 @@ export const PrivacyPage: React.FC = () => (
           opened. These are kept in your browser&rsquo;s session storage until you close the tab, and a campaign tag is
           also added to the page-view counts. If you use the chat assistant, your question is sent to Google&rsquo;s
           Gemini API to write the answer.
+        </p>
+        <p>
+          The <a href="/recovery-sheet" className="text-link">recovery sheet</a> keeps the list you type in your own
+          browser&rsquo;s storage until you clear it. The sheet does not send that list to me or anyone else.
         </p>
       </Section>
       <Section title="Learning Crafts Uploader (YouTube)">
